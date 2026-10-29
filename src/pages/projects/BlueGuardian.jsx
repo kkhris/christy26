@@ -55,7 +55,7 @@ export default function BlueGuardian() {
           </div>
           <div>
             <dt>Team</dt>
-            <dd>1 Designer, 2 Developer, 1 Product Designer</dd>
+            <dd>1 Designer, 2 Developers, 1 Product Manager</dd>
           </div>
           <div>
             <dt>Timeline</dt>
