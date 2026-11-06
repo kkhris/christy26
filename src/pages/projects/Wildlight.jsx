@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Link, useOutletContext } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import ArrowIcon from "../../components/ArrowIcon";
 import { FooterArrow, SpotifyIcon } from "../../components/CaseFooterIcons";
 import useCaseSectionNavigation from "../../hooks/useCaseSectionNavigation";
@@ -452,10 +452,10 @@ export default function Wildlight() {
             <SpotifyIcon />
           </p>
 
-          <Link className="case-footer-link case-footer-link-next" to="/projects/blue-guardian">
+          <a className="case-footer-link case-footer-link-next" href="/projects/blue-guardian">
             <span>Blue Guardian</span>
             <FooterArrow />
-          </Link>
+          </a>
         </div>
         </article>
       </div>

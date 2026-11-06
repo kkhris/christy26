@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { RESUME_URL } from "./constants/site";
 import AppShell from "./layouts/AppShell";
+import UnlockPreview from "./pages/UnlockPreview";
 
 function ResumeRedirect() {
   if (typeof window !== "undefined") {
@@ -24,6 +25,7 @@ export default function AppRoutes({ components }) {
 
   return (
     <Routes>
+      <Route path="/unlock" element={<UnlockPreview />} />
       <Route path="/" element={<AppShell />}>
         <Route index element={<Home />} />
         <Route path="about" element={<Navigate to="/" replace />} />

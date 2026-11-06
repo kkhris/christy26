@@ -17,6 +17,7 @@ const basePath = (() => {
 
 const routes = [
   { url: `${basePath}/`, output: "index.html" },
+  { url: `${basePath}/unlock`, output: "unlock/index.html" },
   { url: `${basePath}/about`, output: "about/index.html" },
   { url: `${basePath}/resume`, output: "resume/index.html" },
   { url: `${basePath}/projects/wildlight`, output: "projects/wildlight/index.html" },

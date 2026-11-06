@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "dev:4181": "vite --host 127.0.0.1 --port 4181",
-    "build": "vite build && vite build --ssr src/entry-prerender.jsx --outDir dist/server && node scripts/prerender.mjs",
+    "build": "vite build --manifest && vite build --ssr src/entry-prerender.jsx --outDir dist/server && node scripts/prerender.mjs && node scripts/prepare-vercel.mjs",
+    "build:vercel": "npm run build",
     "preview": "vite preview",
     "preview:4181": "vite preview --host 127.0.0.1 --port 4181"
   },

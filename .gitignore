@@ -2,3 +2,7 @@ node_modules/
 dist/
 dist-verify*/
 .DS_Store
+.vercel/
+.private-site/
+.env*
+!.env.example

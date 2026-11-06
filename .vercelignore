@@ -1,0 +1,14 @@
+archive/
+exports/
+dist/
+.private-site/
+dist-verify*/
+node_modules/
+.github/
+.agents/
+.codex/
+.aws/
+.env*
+!.env.example
+public/assets/archive/
+**/* 2.*

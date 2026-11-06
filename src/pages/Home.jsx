@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useOutletContext } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import usePageReveal from "../hooks/usePageReveal";
-import { loadBlueGuardian, loadNusIss, loadWildlight } from "../routeLoaders";
 import { assetPath } from "../utils/paths";
 
 const HOME_ENHANCED_MEDIA_DELAY_MS = 1500;
@@ -136,18 +135,16 @@ export default function Home() {
           </article>
 
           <article className="project-card">
-            <Link
+            <a
               className="project-media concept-media concept-accenture-artifact"
-              to="/projects/wildlight/"
+              href="/projects/wildlight/"
               aria-label="Open Wildlight AI at Accenture"
               onClick={rememberHomeScrollPosition}
               onPointerEnter={() => {
                 primeEnhancedMedia();
-                void loadWildlight();
               }}
               onFocus={() => {
                 primeEnhancedMedia();
-                void loadWildlight();
               }}
             >
               <div className="concept-layer concept-layer-cover accenture-reveal-base"></div>
@@ -235,24 +232,23 @@ export default function Home() {
                   />
                 </div>
               ) : null}
-            </Link>
+            </a>
             <h2>Accenture, Wildlight AI</h2>
+            <span className="project-access">Password required</span>
             <p>Make ecological restoration accessible to homeowners.</p>
           </article>
 
           <article className="project-card">
-            <Link
+            <a
               className="project-media neutral-product-media neutral-product-b2b"
-              to="/projects/blue-guardian/"
+              href="/projects/blue-guardian/"
               aria-label="Open Blue Guardian"
               onClick={rememberHomeScrollPosition}
               onPointerEnter={() => {
                 primeEnhancedMedia();
-                void loadBlueGuardian();
               }}
               onFocus={() => {
                 primeEnhancedMedia();
-                void loadBlueGuardian();
               }}
             >
               <picture>
@@ -281,24 +277,23 @@ export default function Home() {
                   />
                 </picture>
               ) : null}
-            </Link>
+            </a>
             <h2>Blue Guardian, Conversational AI</h2>
+            <span className="project-access">Password required</span>
             <p>Build trust in the first 30 seconds of AI support.</p>
           </article>
 
           <article className="project-card">
-            <Link
+            <a
               className="project-media concept-media concept-nus"
-              to="/projects/nus-iss/"
+              href="/projects/nus-iss/"
               aria-label="Open Design and Research at NUS-ISS"
               onClick={rememberHomeScrollPosition}
               onPointerEnter={() => {
                 primeEnhancedMedia();
-                void loadNusIss();
               }}
               onFocus={() => {
                 primeEnhancedMedia();
-                void loadNusIss();
               }}
             >
               <div className="concept-layer concept-layer-cover">
@@ -345,8 +340,9 @@ export default function Home() {
                   </div>
                 </div>
               ) : null}
-            </Link>
+            </a>
             <h2>NUS, Blended Learning Programmes</h2>
+            <span className="project-access">Password required</span>
             <p>Optimize professional training for global learners.</p>
           </article>
         </section>

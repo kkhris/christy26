@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { Link, useOutletContext } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import ArrowIcon from "../../components/ArrowIcon";
 import { FooterArrow, SpotifyIcon } from "../../components/CaseFooterIcons";
 import useCaseSectionNavigation from "../../hooks/useCaseSectionNavigation";
@@ -353,10 +353,10 @@ export default function BlueGuardian() {
         </section>
 
         <div className="case-footer" aria-label="Case study footer">
-          <Link className="case-footer-link case-footer-link-prev" to="/projects/wildlight/">
+          <a className="case-footer-link case-footer-link-prev" href="/projects/wildlight/">
             <FooterArrow direction="left" />
             <span>Wildlight</span>
-          </Link>
+          </a>
 
           <p className="case-footer-meta">
             Last updated Jun 4 · Listening to{" "}
@@ -371,10 +371,10 @@ export default function BlueGuardian() {
             <SpotifyIcon />
           </p>
 
-          <Link className="case-footer-link case-footer-link-next" to="/projects/nus-iss/">
+          <a className="case-footer-link case-footer-link-next" href="/projects/nus-iss/">
             <span>NUS-ISS</span>
             <FooterArrow />
-          </Link>
+          </a>
         </div>
       </article>
     </main>
