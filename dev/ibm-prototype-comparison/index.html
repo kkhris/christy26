@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IBM prototype container comparison</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="comparison-heading">
+        <div>
+          <h1>Prototype container comparison</h1>
+          <p>Compare the same Before and After prototypes in two container styles.</p>
+        </div>
+        <label class="appearance">Appearance
+          <select id="appearance">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </header>
+      <div class="comparison-grid">
+        <section class="variant" aria-labelledby="version-a">
+          <header class="variant-heading">
+            <h2 id="version-a">Version A</h2>
+            <p>Original blue icon design</p>
+          </header>
+          <iframe id="variant-a" title="Version A: Before and After prototypes" sandbox="allow-scripts"></iframe>
+        </section>
+        <section class="variant" aria-labelledby="version-b">
+          <header class="variant-heading">
+            <h2 id="version-b">Version B</h2>
+            <p>Minimal icon design</p>
+          </header>
+          <iframe id="variant-b" title="Version B: Before and After prototypes" sandbox="allow-scripts"></iframe>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

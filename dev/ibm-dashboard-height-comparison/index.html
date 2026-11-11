@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>IBM prototype height comparison · Local only</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="ibm-height-comparison">
+      <header>
+        <h1>IBM prototype height comparison</h1>
+        <p>Local only · Identical outer dimensions, with and without prototype headers.</p>
+      </header>
+      <div class="case-comparison-toolbar">
+        <div class="case-comparison-toggle" role="group" aria-label="Prototype layout version">
+          <button type="button" class="is-active" data-variant="a" aria-pressed="true" aria-controls="variant-a">A · Current design</button>
+          <button type="button" data-variant="b" aria-pressed="false" aria-controls="variant-b">B · Header removed</button>
+        </div>
+      </div>
+      <div id="variant-a" class="variant">
+        <iframe title="Version A: current Before and After prototypes" sandbox="allow-scripts"></iframe>
+      </div>
+      <div id="variant-b" class="variant" hidden>
+        <iframe title="Version B: headerless Before and After prototypes" sandbox="allow-scripts"></iframe>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
