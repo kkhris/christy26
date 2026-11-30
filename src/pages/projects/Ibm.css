@@ -1,20 +1,47 @@
 .ibm-page {
   --ibm-blue: #0f62fe;
   --ibm-blue-rgb: 15, 98, 254;
+  --case-accent-foreground: light-dark(#0043ce, #78a9ff);
+  --case-toc-foreground: var(--ibm-blue);
 }
 
 .ibm-page .case-meta > div:first-child dd {
   white-space: nowrap;
 }
 
-.ibm-page .case-nav-index,
-.ibm-page .case-video-link-flower {
-  color: var(--ibm-blue);
+.ibm-page #overview .case-inline-link {
+  color: inherit;
+}
+
+.ibm-page .case-outcome-feature-label {
+  background: rgba(var(--ibm-blue-rgb), 0.08);
+}
+
+.ibm-page .case-reflection::before {
+  background: var(--ibm-blue);
+}
+
+.ibm-page .case-video-link-flower,
+.ibm-page .nested-problem-statement span,
+.ibm-page .nested-problem-columns > div > span {
+  color: var(--case-accent-foreground);
 }
 
 .ibm-page .case-kicker {
   --wildlight-green: var(--ibm-blue);
   --wildlight-green-rgb: var(--ibm-blue-rgb);
+}
+
+.ibm-page .case-nav a.case-nav-child {
+  gap: 11px;
+  padding-left: 13px;
+}
+
+.ibm-page .case-nav .ibm-nav-arrow {
+  width: 8px;
+  flex: 0 0 8px;
+  font-size: 10px;
+  font-weight: 400;
 }
 
 .ibm-page .ibm-review-demo {
@@ -29,8 +56,8 @@
 }
 
 .ibm-page .ibm-demo-disclosure {
-  --wildlight-green-line: rgba(var(--ibm-blue-rgb), .45);
-  margin: 0 0 40px;
+  --wildlight-green-line: color-mix(in srgb, var(--ibm-blue) 12%, var(--bg));
+  margin: 28px 0 44px;
 }
 
 .ibm-page .ibm-demo-disclosure p {
@@ -43,15 +70,20 @@
   text-wrap: pretty;
 }
 
+.ibm-page .ibm-testing-intro p {
+  margin-bottom: 0;
+}
+
 .ibm-page .ibm-testing-intro p + p {
   margin-top: 24px;
 }
 
 .ibm-page .ibm-story-heading {
+  scroll-margin-top: 56px;
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin: 72px 0 30px;
+  margin: 64px 0 24px;
   font-size: 20px;
   font-weight: 650;
   line-height: 1.45;
@@ -60,20 +92,196 @@
 
 .ibm-page .ibm-story-heading > span {
   flex: none;
-  color: var(--ibm-blue);
+  color: var(--case-accent-foreground);
   font-size: 18px;
   font-weight: 400;
 }
 
-.ibm-page #decision-01 > p + .ibm-review-demo {
-  margin-top: 44px;
+.ibm-page .ibm-results-intro p {
+  margin-bottom: 0;
+  text-wrap: pretty;
 }
 
-.ibm-page .ibm-testing-intro + .ibm-demo-disclosure {
+.ibm-page .ibm-results-intro + .ibm-review-demo {
   margin-top: 64px;
-  margin-bottom: 36px;
 }
 
 .ibm-page .ibm-demo-disclosure + .ibm-story-heading {
   margin-top: 0;
+}
+
+.ibm-page .ibm-results-conclusion {
+  margin: 40px 0 0;
+}
+
+.ibm-page .ibm-nested-case {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.ibm-page .ibm-nested-case .ibm-story-heading {
+  margin-top: 0;
+}
+
+.ibm-page .ibm-path-comparison {
+  margin: 32px 0 0;
+}
+
+.ibm-page .ibm-path-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 10px;
+  background: #f7f7f7;
+  box-shadow: 0 0 0 1px rgba(29, 44, 26, .06);
+}
+
+.ibm-page .ibm-path-panel {
+  min-width: 0;
+  padding: 22px 26px 24px;
+}
+
+.ibm-page .ibm-path-panel + .ibm-path-panel {
+  border-left: 1px solid var(--line);
+}
+
+.ibm-page .ibm-path-panel h4 {
+  margin: 0 0 24px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ibm-page .ibm-path-panel h4 span {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  opacity: .75;
+}
+
+.ibm-page .ibm-path-flat,
+.ibm-page .ibm-path-tree {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ibm-page .ibm-path-flat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ibm-page .ibm-path-tree,
+.ibm-page .ibm-path-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ibm-page .ibm-path-tree ul {
+  margin-left: 7px;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.ibm-page .ibm-path-tree li {
+  position: relative;
+}
+
+.ibm-page .ibm-path-tree li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 3px 0;
+  padding: 2px 6px;
+}
+
+.ibm-page .ibm-path-tree ul > li::before {
+  position: absolute;
+  top: 18px;
+  left: -20px;
+  width: 20px;
+  border-top: 1px solid var(--line);
+  content: "";
+}
+
+.ibm-page .ibm-path-selection {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #d0e2ff;
+  color: #0043ce;
+  font-weight: 600;
+}
+
+.ibm-page .ibm-path-selected-label {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.ibm-page .ibm-path-comparison figcaption {
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.65;
+  opacity: .75;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ibm-page {
+    --ibm-blue: #78a9ff;
+    --ibm-blue-rgb: 120, 169, 255;
+  }
+
+  .ibm-page .ibm-demo-disclosure {
+    --wildlight-green-line: color-mix(in srgb, var(--ibm-blue) 15%, var(--bg));
+  }
+
+  .ibm-page .ibm-path-selection {
+    background: #3a3a3a;
+    color: var(--ibm-blue);
+  }
+
+  .ibm-page .case-kicker {
+    --wildlight-green: #78a9ff;
+    --wildlight-green-rgb: 120, 169, 255;
+  }
+
+  .ibm-page .ibm-path-panels {
+    background: rgba(254, 246, 228, .045);
+  }
+
+  .ibm-page .ibm-path-panels {
+    box-shadow: 0 0 0 1px rgba(254, 246, 228, .09);
+  }
+}
+
+@media (max-width: 600px) {
+  .ibm-page .ibm-story-heading {
+    margin-top: 48px;
+  }
+
+  .ibm-page .ibm-results-intro + .ibm-review-demo {
+    margin-top: 48px;
+  }
+
+  .ibm-page .ibm-nested-case {
+    margin-top: 56px;
+    padding-top: 40px;
+  }
+
+  .ibm-page .ibm-path-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .ibm-page .ibm-path-panel {
+    padding: 22px;
+  }
+
+  .ibm-page .ibm-path-panel + .ibm-path-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }

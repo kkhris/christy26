@@ -23,6 +23,7 @@ const routes = [
   { url: `${basePath}/projects/wildlight`, output: "projects/wildlight/index.html" },
   { url: `${basePath}/projects/blue-guardian`, output: "projects/blue-guardian/index.html" },
   { url: `${basePath}/projects/nus-iss`, output: "projects/nus-iss/index.html" },
+  { url: `${basePath}/projects/ibm`, output: "projects/ibm/index.html" },
 ];
 
 const { render } = await import(pathToFileURL(serverEntryPath).href);

@@ -1,0 +1,19 @@
+/* Shared source-caption styling, also used inside the isolated IBM prototype. */
+.case-section .case-source,
+#document-review-demo .prototype-caption {
+  margin: 18px 0 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--wildlight-card-border, rgba(29, 44, 26, 0.065));
+  color: var(--text, var(--sketch-ink));
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  .case-section .case-source,
+  #document-review-demo .prototype-caption {
+    color: rgba(237, 237, 237, 0.82);
+    border-color: rgba(254, 246, 228, 0.1);
+  }
+}

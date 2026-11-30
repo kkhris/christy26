@@ -1,0 +1,21 @@
+/* Preserve the original orange hue and background palette. Saturation and
+   lightness are adjusted only for foreground contrast on each surface. */
+.case-page.nus-iss-page {
+  --nus-accent-vivid: hsl(from var(--wildlight-green) h 100% 35.5%);
+  --case-accent-foreground: hsl(from var(--wildlight-green) h 100% 32.5%);
+  --case-toc-foreground: var(--nus-accent-vivid);
+}
+
+.case-page.nus-iss-page :is(
+  .case-compare-column:last-child h3,
+  .case-compare-column:last-child .case-compare-list svg
+) {
+  color: var(--nus-accent-vivid);
+}
+
+@media (prefers-color-scheme: dark) {
+  .case-page.nus-iss-page {
+    --nus-accent-vivid: var(--wildlight-green);
+    --case-accent-foreground: var(--nus-accent-vivid);
+  }
+}

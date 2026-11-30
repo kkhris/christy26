@@ -3,15 +3,16 @@
     <section aria-label="Before prototype">
       <div class="prototype-section-heading">
         <p class="prototype-context"><span class="before">Before</span></p>
-        <h2 class="prototype-section-title">Combined overview</h2>
+        <span aria-hidden="true">·</span>
+        <h2 class="prototype-section-title">Visualizing Results as a Flow</h2>
       </div>
-      <p class="prototype-description">The original workflow brought validation results and detailed checks into a single view.</p>
+      <p class="prototype-description">The original approach used an alluvial diagram to show how documents and checks connected to their outcomes.</p>
       <div class="prototype-card">
         <header class="prototype-heading">
           <span class="prototype-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3 11 21 14 14 21 11Z"/></svg></span>
           <div class="prototype-copy">
             <h3 id="before-prototype-title">Interactive prototype</h3>
-            <p>Select a batch or document to explore the prototype.</p>
+            <p>Select a view from the prototype sidebar to explore!</p>
           </div>
         </header>
         <div class="prototype-viewport" role="region" aria-label="Before interactive prototype" tabindex="0">
@@ -23,18 +24,40 @@
         <div><h3>Best viewed on desktop</h3><p>This interactive prototype is designed for larger screens. Please visit on a desktop to explore it.</p></div>
       </div>
     </section>
+    <section class="case-insight prototype-review-concerns" aria-label="The Problem">
+      <p class="prototype-review-label">The Problem</p>
+      <p class="prototype-review-statement">During a cross-functional review with the product and engineering teams, we found that the diagram showed how documents connected, but <span>made it harder to understand results at a glance.</span></p>
+      <div class="case-process case-process--grouped prototype-review-columns">
+        <div>
+          <span class="prototype-review-number">01</span>
+          <h3>Unclear Hierarchy</h3>
+          <p>Overview and batch pages looked too similar to distinguish their roles.</p>
+        </div>
+        <div>
+          <span class="prototype-review-number">02</span>
+          <h3>Scalability Concerns</h3>
+          <p>The diagram risked becoming unreadable as more documents and checks were added.</p>
+        </div>
+        <div>
+          <span class="prototype-review-number">03</span>
+          <h3>Missing Action Cues</h3>
+          <p>The diagram did not clearly surface which documents needed review.</p>
+        </div>
+      </div>
+    </section>
     <section aria-label="After prototype">
       <div class="prototype-section-heading">
         <p class="prototype-context"><span class="after">After</span></p>
-        <h2 class="prototype-section-title">Layered workflow</h2>
+        <span aria-hidden="true">·</span>
+        <h2 class="prototype-section-title">A Clearer Path to Review</h2>
       </div>
-      <p class="prototype-description">I proposed separating high-level results from detailed investigation, allowing users to progressively explore issues.</p>
+      <p class="prototype-description">The proposed approach shifts from a flow diagram to a summary-first layout, combining an overview of results, a batch-level table, and review markers to help users identify documents needing attention.</p>
       <div class="prototype-card">
         <header class="prototype-heading">
           <span class="prototype-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3 11 21 14 14 21 11Z"/></svg></span>
           <div class="prototype-copy">
             <h3 id="after-prototype-title">Interactive prototype</h3>
-            <p>Select a batch or document to explore the prototype.</p>
+            <p>Select a view from the prototype sidebar to explore!</p>
           </div>
         </header>
         <div class="prototype-viewport" role="region" aria-label="After interactive prototype" tabindex="0">
@@ -49,20 +72,36 @@
   </div>
 </div>
 <style>
-#document-review-demo{--sketch-paper:light-dark(#fff,#222326);--sketch-ink:light-dark(#333333,#ededed);--sketch-muted:light-dark(#666666,#b5b5bd);--sketch-rule:light-dark(#dde1e7,#444951);--sketch-soft:light-dark(#f2f2f5,#2a2c31);--sketch-blue:light-dark(#0f62fe,#78a9ff);--sketch-selected:#d0e2ff;--sketch-selected-text:#0043ce;--sketch-hover:light-dark(#dde2e8,#484b52);--sketch-sidebar:var(--sketch-neutral);--sketch-divider:light-dark(#c8ccd6,#666b75);--sketch-neutral:light-dark(#f7f7f7,#2a2a2a);--sketch-purple:light-dark(#b5a5e4,#9385bd);--sketch-teal:light-dark(#86c1cb,#6b9ea6);--sketch-amber:light-dark(#e5c286,#b39764);font:13px/1.55 "Open Sans",Arial,sans-serif;color:var(--sketch-ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;container-type:inline-size;container-name:prototype-comparison}
+#document-review-demo{--sketch-paper:light-dark(#fff,#222326);--sketch-ink:light-dark(#333333,#ededed);--sketch-muted:light-dark(#666666,#b5b5bd);--sketch-rule:light-dark(#dde1e7,#444951);--sketch-soft:light-dark(#f2f2f5,#2a2c31);--sketch-blue:light-dark(#0f62fe,#78a9ff);--sketch-selected:#e5e5e5;--sketch-selected-text:#0043ce;--sketch-hover:light-dark(#efefef,#303030);--sketch-sidebar:var(--sketch-neutral);--sketch-divider:light-dark(#c8ccd6,#666b75);--sketch-neutral:light-dark(#f7f7f7,#2a2a2a);--sketch-purple:light-dark(#b5a5e4,#9385bd);--sketch-teal:light-dark(#86c1cb,#6b9ea6);--sketch-amber:light-dark(#e5c286,#b39764);font:13px/1.55 "Open Sans",Arial,sans-serif;color:var(--sketch-ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;container-type:inline-size;container-name:prototype-comparison}
 #document-review-demo *{box-sizing:border-box;font-family:inherit}
 #document-review-demo button:not(:disabled){cursor:pointer}
 #document-review-demo button:focus-visible{outline:2px solid var(--sketch-blue);outline-offset:2px}
 #document-review-demo{--sketch-pass:light-dark(#198038,#8dd5a7);--sketch-fail:light-dark(#c21e2d,#f49da5);--sketch-alert:light-dark(#fceff0,#39282c)}
 #document-review-demo .sketch-comparison{display:grid;grid-template-columns:1fr;gap:32px}
 #document-review-demo section{min-width:0;display:flex;flex-direction:column}
-#document-review-demo .prototype-section-heading{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-#document-review-demo .prototype-context{display:flex;flex:none;margin:0;font-size:12px;font-weight:400;line-height:18px}
-#document-review-demo .prototype-context span{display:inline-block;padding:4px 9px;border:1px solid var(--sketch-rule);border-radius:4px;color:var(--sketch-muted);background:var(--sketch-neutral)}
-#document-review-demo .prototype-context .before{color:var(--sketch-fail);background:var(--sketch-alert);border-color:color-mix(in srgb,var(--sketch-fail) 20%,var(--sketch-rule))}
-#document-review-demo .prototype-context .after{color:var(--sketch-pass);background:color-mix(in srgb,var(--sketch-pass) 6%,var(--sketch-paper));border-color:color-mix(in srgb,var(--sketch-pass) 20%,var(--sketch-rule))}
+#document-review-demo .prototype-section-heading{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+#document-review-demo .prototype-context{display:flex;flex:none;margin:0;font-size:16px;font-weight:400;line-height:1.45;color:var(--sketch-muted)}
+#document-review-demo .prototype-context span{display:inline-block}
 #document-review-demo .prototype-section-title{margin:0;font-size:18px;font-weight:600;line-height:1.45}
-#document-review-demo .prototype-description{margin:0 0 20px;font-size:14px;line-height:1.65;color:var(--sketch-ink)}
+#document-review-demo .prototype-description,#document-review-demo .prototype-review-statement{margin:0 0 20px;font-size:16px;font-weight:500;line-height:1.78;color:var(--sketch-ink)}
+/* Reuse the portfolio's .case-insight treatment from global.css inside the isolated iframe. */
+#document-review-demo .case-insight{margin:0 0 32px;padding:26px 28px;border-radius:6px;background:light-dark(#f7f7f7,rgba(254,246,228,.045));box-shadow:0 0 0 1px light-dark(rgba(29,44,26,.06),rgba(254,246,228,.09))}
+#document-review-demo .prototype-review-label{margin:0 0 12px;color:color-mix(in srgb,var(--sketch-muted) 80%,var(--sketch-ink));font-size:12px;font-weight:400;line-height:1.4}
+#document-review-demo .prototype-review-statement{max-width:none;margin:0}
+/* Reuse Accenture/Wildlight's .case-insight highlight typography, padding,
+   and radius from global.css, with Carbon Blue 20/70 colors. */
+#document-review-demo .prototype-review-statement span{display:inline;padding:1px 5px 2px;border-radius:4px;background:rgba(208,226,255,.5);color:#0043ce;font-size:17px;font-weight:600;line-height:1.72;white-space:nowrap}
+/* Reuse the numbered-column pattern inside the iframe. Default editorial spacing
+   gives independent content room; grouped points use a compact contextual variant.
+   Wildlight's existing shared styles remain unchanged. */
+#document-review-demo .case-process{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,3.2vw,46px);margin:var(--case-process-leading-space,48px) 0 0}
+#document-review-demo .case-process--grouped{--case-process-leading-space:24px;--case-process-rule-inset:14px;--case-process-number-gap:12px}
+#document-review-demo .case-process>div{min-width:0;padding:var(--case-process-rule-inset,22px) 4px 0;border-top:1px solid light-dark(rgba(29,44,26,.065),rgba(254,246,228,.105));border-radius:0;background:transparent;box-shadow:none}
+#document-review-demo .case-process>div>span{display:block;margin:0 0 var(--case-process-number-gap,22px);color:var(--sketch-blue);font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.04em;text-transform:uppercase}
+#document-review-demo .case-process h3{margin:0 0 16px;color:var(--sketch-ink);font-size:16px;font-weight:600;line-height:1.38}
+#document-review-demo .case-process p{margin:0;color:light-dark(rgba(51,51,51,.72),rgba(237,237,237,.76));font-size:15px;font-weight:400;line-height:1.72}
+@container prototype-comparison (width < 600px){#document-review-demo .case-insight{padding-inline:18px}#document-review-demo .case-process{grid-template-columns:1fr}#document-review-demo .prototype-review-statement span{white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
+@container prototype-comparison (width >= 820px){#document-review-demo .prototype-review-columns{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #document-review-demo .prototype-card{min-width:0;padding:0 12px 12px;border-radius:8px;background:var(--sketch-neutral)}
 #document-review-demo .prototype-heading{--prototype-icon-size:calc(21px + 2px + 19px);display:grid;grid-template-columns:var(--prototype-icon-size) minmax(0,1fr);align-items:center;column-gap:9px;padding:12px 0;margin-bottom:12px;border-bottom:1px solid var(--sketch-divider)}
 #document-review-demo .prototype-icon{display:flex;align-items:center;justify-content:center;width:var(--prototype-icon-size);height:var(--prototype-icon-size);border-radius:6px;color:var(--sketch-blue);background:light-dark(#e8f0ff,#243b60)}
@@ -83,7 +122,7 @@
 #document-review-demo .sketch-nav>.nav-model{margin-top:8px;color:var(--sketch-ink);font-weight:500}
 #document-review-demo .sketch-nav>.nav-case{padding-left:16px;color:var(--sketch-muted)}
 #document-review-demo .sketch-nav>button:not(.active):hover{background:var(--sketch-hover);color:var(--sketch-ink)}
-#document-review-demo .sketch-nav>.active{background:var(--sketch-selected);color:var(--sketch-selected-text);font-weight:600}
+#document-review-demo .sketch-nav>.active{background:var(--sketch-selected);color:var(--sketch-selected-text);font-weight:600;box-shadow:none}
 #document-review-demo .sketch-nav>button,#document-review-demo .sketch-nav>span{display:flex;gap:6px;align-items:center}
 #document-review-demo .status-mark{display:inline-block;width:7px;height:7px;flex:none;background:var(--sketch-muted);border-radius:50%}
 #document-review-demo .status-mark.diamond{border-radius:0;transform:rotate(45deg)}
@@ -113,11 +152,9 @@
 #document-review-demo .failure-notice::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v6m0%204h.01%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v6m0%204h.01%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 #document-review-demo .sketch-table .failure-row td:first-child{box-shadow:inset 3px 0 var(--sketch-fail)}
 #document-review-demo .row-link{display:inline-flex;align-items:center;gap:6px}
-#document-review-demo .overview-summary ~ .reference-table .failure-row td:first-child{box-shadow:none}
 #document-review-demo .row-summary{font-size:12px;line-height:1.5}
 #document-review-demo .screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:40px;margin-bottom:14px}
 #document-review-demo .screen-heading h4{margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#document-review-demo .run-control{font:inherit;font-size:13px;padding:7px 10px;color:var(--sketch-blue);border:1px solid var(--sketch-blue);border-radius:3px;background:transparent;opacity:1}
 #document-review-demo .overview-summary{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto 19px;gap:8px 12px;padding:12px 0 16px;border-top:1px solid var(--sketch-rule);margin-bottom:16px;align-items:center}
 #document-review-demo .overview-counts{display:grid;gap:0;grid-column:1;grid-row:1}
 #document-review-demo .overview-counts>div{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -137,7 +174,8 @@
 #document-review-demo .model-counts>div{display:flex;align-items:baseline;gap:5px;min-width:0}
 #document-review-demo .model-counts strong{font-size:18px;font-weight:400;line-height:24px;flex:none;font-variant-numeric:tabular-nums}
 #document-review-demo .model-counts span{font-size:12px;color:var(--sketch-muted);line-height:24px;white-space:nowrap}
-#document-review-demo .result-badge{display:inline-block;font-size:12px;padding:3px 5px;border-radius:2px;color:var(--sketch-muted);background:var(--sketch-soft);white-space:nowrap}
+#document-review-demo .result-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 8px;border-radius:16px;font-size:12px;font-weight:400;line-height:16px;vertical-align:middle;color:var(--sketch-muted);background:var(--sketch-soft);white-space:nowrap}
+#document-review-demo .result-badge svg{display:block;flex:none;width:16px;height:16px}
 #document-review-demo .result-badge.failed{color:var(--sketch-fail);background:var(--sketch-alert)}
 #document-review-demo .result-badge.passed{color:var(--sketch-pass);background:var(--sketch-soft)}
 #document-review-demo .reference-table th,#document-review-demo .reference-table td{font-size:13px;padding:10px 4px;vertical-align:middle}
@@ -160,7 +198,54 @@
 #document-review-demo .omitted-details{display:inline-block;width:26px;height:5px;border-radius:3px;background:var(--sketch-rule);vertical-align:middle}
 
 @media(pointer:coarse){#document-review-demo .row-link,#document-review-demo .sketch-nav>button{min-height:44px}}
+@media (prefers-color-scheme: dark) {
+  #document-review-demo {
+    --sketch-selected: #3a3a3a;
+    --sketch-selected-text: var(--sketch-blue);
+    --sketch-hover: #303030;
+  }
+  #document-review-demo .prototype-review-statement span {
+    background: color-mix(in srgb, var(--sketch-blue) 12%, var(--sketch-soft));
+    color: var(--sketch-blue);
+  }
+  #document-review-demo .sketch-nav > .active .status-mark { background: var(--sketch-muted); }
+  #document-review-demo .sketch-nav > .active .status-mark.passed { background: var(--sketch-pass); }
+  #document-review-demo .sketch-nav > .active .status-mark.failed { background: var(--sketch-fail); }
+}
 </style>
+<!--
+Lucide Check and X SVGs: https://lucide.dev (derived from Feather).
+ISC License
+Copyright (c) 2026 Lucide Icons and Contributors
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+The MIT License (MIT) for the Feather-derived icons above
+Copyright (c) 2013-present Cole Bemis
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <script>
 (()=>{
  const root=document.getElementById('document-review-demo');
@@ -178,11 +263,11 @@
  function totals(n,legacy=false){return '<div class="sketch-totals '+(legacy?'legacy-totals':'')+'">'+(legacy?'<div><strong>'+n.total+'</strong><span>Documents</span></div>':'')+'<div><strong class="passed">'+n.passed+'</strong><span>Valid</span></div><div><strong class="failed">'+n.failed+'</strong><span>Needs review</span></div><div><strong class="not-run">'+n.notRun+'</strong><span>Not checked</span></div></div>'}
  function overviewSummary(){const n=count(modelIds.flatMap(cases));const values={passed:n.passed,failed:n.failed,'not-run':n.notRun};const statuses=['passed','failed','not-run'];return '<div class="overview-summary"><div class="overview-counts" style="grid-template-columns:'+statuses.map(s=>values[s]+'fr').join(' ')+'">'+statuses.map(s=>'<div class="'+s+'"><span>'+labels[s]+'</span><strong>'+values[s]+'</strong></div>').join('')+'</div><div class="overall-rate"><strong aria-label="'+passRate(modelIds.flatMap(cases))+' of checked documents are valid">'+passRate(modelIds.flatMap(cases))+'</strong></div><div class="overview-bar" role="img" aria-label="'+n.total+' documents: '+n.passed+' valid, '+n.failed+' need review, '+n.notRun+' not checked">'+statuses.map(s=>'<i class="'+s+'" data-count="'+values[s]+'" style="width:'+(n.total?values[s]/n.total*100:0)+'%" aria-hidden="true"></i>').join('')+'</div><span class="document-count">'+n.total+' documents</span></div>'}
  function modelSummary(selection=state){const n=count(cases(selection.model));const rate=passRate(cases(selection.model));return '<div class="model-summary"><div class="model-rate"><strong>'+(rate||'—')+'</strong><span>Validity</span>'+(!rate?'<span>Not checked</span>':'')+'</div><div class="model-counts">'+[['Documents','',n.total],['Valid','passed',n.passed],['Review','failed',n.failed],['Not checked','not-run',n.notRun]].map(([label,cls,value])=>'<div><strong class="'+cls+'">'+value+'</strong><span>'+label+'</span></div>').join('')+'</div></div>'}
- function badge(s){return '<span class="result-badge '+s+'">'+(s==='failed'?'× ':s==='passed'?'✓ ':'')+labels[s]+'</span>'}
- function heading(title,run,s){return '<div class="screen-heading"><h4>'+title+(s?' '+badge(s):'')+'</h4><button type="button" class="run-control" disabled aria-label="'+run+'; inactive in this schematic">'+run+'</button></div>'}
+ function badge(s){const paths=s==='failed'?'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>':s==='passed'?'<path d="M20 6 9 17l-5-5"/>':'';const icon=paths?'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths+'</svg>':'';return '<span class="result-badge '+s+'">'+icon+'<span>'+labels[s]+'</span></span>'}
+ function heading(title,s){return '<div class="screen-heading"><h4>'+title+(s?' '+badge(s):'')+'</h4></div>'}
  function referenceTable(headers,widths,rows){return '<table class="sketch-table reference-table" aria-label="'+headers[0]+'"><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'}
  function modelStatus(id){const n=count(cases(id));return n.failed?'failed':n.notRun?'not-run':'passed'}
- function modelRows(){return modelIds.map(id=>{const n=count(cases(id));const s=modelStatus(id);return '<tr class="'+(s==='failed'?'failure-row':'')+'"><td><button type="button" class="row-link demo-interaction" data-action="model" data-value="'+id+'">Batch '+id+' ›</button></td><td class="metric-cell">'+n.total+'</td><td class="metric-cell '+(n.passed?'passed':'')+'">'+n.passed+'</td><td class="metric-cell '+(n.failed?'failed':'')+'">'+n.failed+'</td><td class="metric-cell not-run">'+n.notRun+'</td><td class="metric-cell '+(s==='failed'?'':s)+'">'+(passRate(cases(id))||'Not checked')+'</td></tr>'}).join('')}
+ function modelRows(){return modelIds.map(id=>{const n=count(cases(id));const s=modelStatus(id);return '<tr class="'+(s==='failed'?'failure-row':'')+'"><td><button type="button" class="row-link demo-interaction" data-action="model" data-value="'+id+'">Batch '+id+' ›</button></td><td class="metric-cell">'+n.total+'</td><td class="metric-cell '+(n.passed?'passed':'')+'">'+n.passed+'</td><td class="metric-cell '+(n.failed?'failed':'')+'">'+n.failed+'</td><td class="metric-cell not-run">'+n.notRun+'</td><td class="metric-cell '+(s==='failed'?'failed':s==='not-run'?'not-run':'')+'">'+(passRate(cases(id))||'Not checked')+'</td></tr>'}).join('')}
  function caseRows(list){return list.map(c=>{const s=status(c);const value=c.checks.filter(a=>a===s).length;return '<tr class="'+(s==='failed'?'failure-row':'')+'"><td><button type="button" class="row-link demo-interaction" data-action="case" data-value="'+c.id+'">Doc '+c.id+' ›</button></td><td class="'+s+'">'+(s==='not-run'?'Not checked':value+' of '+c.checks.length+' '+(s==='failed'?(value===1?'needs review':'need review'):'valid'))+'</td><td>'+badge(s)+'</td></tr>'}).join('')}
  function assertionRows(c,enhanced=true){return c.checks.map((s,i)=>'<tr class="'+(enhanced&&s==='failed'?'failure-row':'')+'"><td><span'+(enhanced?' class="row-link"':'')+'>Check '+(i+1)+'</span></td><td><span class="omitted-details" role="img" aria-label="Output path omitted"></span></td><td>=</td><td><span class="omitted-details" role="img" aria-label="Expected value omitted"></span></td></tr>').join('')}
  function notice(text){return '<div class="failure-notice">'+text+'</div>'}
@@ -190,13 +275,13 @@
  function navigation(enhanced,selection=enhanced?state:beforeState){const side=enhanced?'after':'before';let nav=navButton('Overview','overview',null,!selection.model?'active':'',side);modelIds.forEach(id=>{const label=(enhanced?mark(modelStatus(id),true):'')+'Batch '+id;const cls='nav-model '+(selection.model===id&&!selection.testCase?'active':'');nav+=navButton(label,'model',id,cls,side);cases(id).forEach(c=>{const label=mark(status(c))+'Doc '+c.id;const cls='nav-case '+(selection.testCase===c.id?'active':'');nav+=navButton(label,'case',c.id,cls,side)})});return nav}
  function proposedMarkup(selection){
   const current=selection.model?cases(selection.model):modelIds.flatMap(cases);const n=count(current);let body='';
-  if(!selection.model){body=heading('Overview','Check all')+overviewSummary()+notice('A batch needs review — open it to investigate')+referenceTable(['Batch','Docs','Valid','Review','Unchecked','Rate'],[30,14,14,14,14,14],modelRows())}
-  else if(!selection.testCase){body=heading('Batch '+selection.model,'Check batch')+modelSummary(selection)+(n.failed?notice(n.failed+' document needs review — select it below'):'')+referenceTable(['Documents','Checks','Result'],[38,35,27],caseRows(current))}
-  else{const c=current.find(c=>c.id===selection.testCase);const failures=c.checks.filter(s=>s==='failed').length;body=heading('Doc '+selection.testCase,'Check document',status(c))+(failures?notice(failures+' of '+c.checks.length+' checks '+(failures===1?'needs':'need')+' review'):'')+referenceTable(['Check','Field','Rule','Target'],[27,27,18,28],assertionRows(c))}
+  if(!selection.model){body=heading('Overview')+overviewSummary()+notice('A batch needs review — open it to investigate')+referenceTable(['Batch','Docs','Valid','Review','Unchecked','Rate'],[30,14,14,14,14,14],modelRows())}
+  else if(!selection.testCase){body=heading('Batch '+selection.model)+modelSummary(selection)+(n.failed?notice(n.failed+' document needs review — select it below'):'')+referenceTable(['Documents','Checks','Result'],[38,35,27],caseRows(current))}
+  else{const c=current.find(c=>c.id===selection.testCase);const failures=c.checks.filter(s=>s==='failed').length;body=heading('Doc '+selection.testCase,status(c))+(failures?notice(failures+' of '+c.checks.length+' checks '+(failures===1?'needs':'need')+' review'):'')+referenceTable(['Check','Field','Rule','Target'],[27,27,18,28],assertionRows(c))}
   return '<nav class="sketch-nav" aria-label="Proposed workflow navigation">'+navigation(true,selection)+'</nav><div class="sketch-main">'+body+'</div>';
  }
  function renderProposed(){root.querySelector('#proposed-structure-screen').innerHTML=proposedMarkup(state)}
- function beforeMarkup(selection){const current=selection.model?cases(selection.model):modelIds.flatMap(cases);let body=heading(selection.testCase?'Doc '+selection.testCase:selection.model?'Batch '+selection.model:'Overview',selection.testCase?'Check document':selection.model?'Check batch':'Check all');if(selection.testCase){const c=current.find(c=>c.id===selection.testCase);body+='<div class="tiny-context">'+labels[status(c)]+'</div>'+referenceTable(['Check','Field','Rule','Target'],[27,27,18,28],assertionRows(c,false))}else{body+=totals(count(current),true)+'<svg class="sketch-flow" style="height:240px" role="img" aria-label="Document validity checks and review results. Flow widths represent check counts; document counts appear in source labels."></svg>'}return '<nav class="sketch-nav" aria-label="Earlier workflow navigation">'+navigation(false,selection)+'</nav><div class="sketch-main">'+body+'</div>'}
+ function beforeMarkup(selection){const current=selection.model?cases(selection.model):modelIds.flatMap(cases);let body=heading(selection.testCase?'Doc '+selection.testCase:selection.model?'Batch '+selection.model:'Overview');if(selection.testCase){const c=current.find(c=>c.id===selection.testCase);body+='<div class="tiny-context">'+labels[status(c)]+'</div>'+referenceTable(['Check','Field','Rule','Target'],[27,27,18,28],assertionRows(c,false))}else{body+=totals(count(current),true)+'<svg class="sketch-flow" style="height:240px" role="img" aria-label="Document validity checks and review results. Flow widths represent check counts; document counts appear in source labels."></svg>'}return '<nav class="sketch-nav" aria-label="Earlier workflow navigation">'+navigation(false,selection)+'</nav><div class="sketch-main">'+body+'</div>'}
  function renderBefore(){root.querySelector('#earlier-structure-screen').innerHTML=beforeMarkup(beforeState);renderFlow()}
  root.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b||!root.contains(b))return;const {action,value}=b.dataset;const before=b.dataset.side==='before';const selection=before?beforeState:state;if(action==='overview'){selection.model=null;selection.testCase=null}else if(action==='model'){selection.model=value;selection.testCase=null}else if(action==='case'){selection.model=value[0];selection.testCase=value}if(before)renderBefore();else renderProposed();const screen=root.querySelector(before?'#earlier-structure-screen':'#proposed-structure-screen');const selector='.sketch-nav button[data-action="'+action+'"]'+(value?'[data-value="'+value+'"]':'');screen.querySelector(selector)?.focus({preventScroll:true});});
  function renderFlow(){

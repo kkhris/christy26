@@ -3,8 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
+    "check:auth": "node scripts/check-password-protection.mjs",
+    "check:navigation": "node scripts/check-case-navigation.mjs",
     "dev": "vite",
+    "dev:local": "node scripts/dev-local.mjs",
     "dev:4181": "vite --host 127.0.0.1 --port 4181",
     "build": "vite build --manifest && vite build --ssr src/entry-prerender.jsx --outDir dist/server && node scripts/prerender.mjs && node scripts/prepare-vercel.mjs",
     "build:vercel": "npm run build",
@@ -12,12 +18,15 @@
     "preview:4181": "vite preview --host 127.0.0.1 --port 4181"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.0",
+    "@vercel/analytics": "^2.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.1"
+    "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.1",
-    "vite": "^5.4.10"
+    "@electric-sql/pglite": "^0.5.15",
+    "@vitejs/plugin-react": "^6.2.1",
+    "vite": "^8.3.6"
   }
 }

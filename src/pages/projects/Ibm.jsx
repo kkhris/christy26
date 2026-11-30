@@ -2,10 +2,11 @@ import CaseLink from "../../components/CaseLink";
 import { useMemo, useRef } from "react";
 import { useOutletContext } from "react-router-dom";
 import ArrowIcon from "../../components/ArrowIcon";
-import { FooterArrow } from "../../components/CaseFooterIcons";
+import { FooterArrow, SpotifyIcon } from "../../components/CaseFooterIcons";
 import useCaseSectionNavigation from "../../hooks/useCaseSectionNavigation";
 import usePageReveal from "../../hooks/usePageReveal";
 import DocumentReviewDemo from "../../components/ibm/DocumentReviewDemo";
+import NestedDataDemo from "../../components/ibm/NestedDataDemo";
 import "./Ibm.css";
 
 export default function Ibm() {
@@ -14,10 +15,10 @@ export default function Ibm() {
   const sectionLinks = useMemo(
     () => [
       { id: "overview", label: "Overview" },
-      { id: "decision-01", label: "Testing Experience", index: "01" },
-      { id: "decision-02", label: "Customer Research", index: "02" },
-      { id: "decision-03", label: "AI Dashboard", index: "03" },
-      { id: "outcome", label: "Outcome" },
+      { id: "decision-01", label: "Lost in Layers" },
+      { id: "results-review", label: "Results Overview", child: true },
+      { id: "nested-data", label: "Level by Level", child: true },
+      { id: "outcome", label: "The Outcome" },
       { id: "reflections", label: "Reflections" },
     ],
     [],
@@ -61,15 +62,16 @@ export default function Ibm() {
         style={{ "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }}
         aria-label="Case study sections"
       >
-        {sectionLinks.map(({ id, label, index }) => (
+        {sectionLinks.map(({ id, label, index, child }) => (
           <a
             key={id}
-            className={`${index ? "case-nav-child " : ""}${activeSection === id ? "is-active" : ""}`.trim()}
+            className={`${child ? "case-nav-child " : ""}${activeSection === id ? "is-active" : ""}`.trim()}
             href={`#${id}`}
             aria-current={activeSection === id ? "location" : undefined}
             onClick={(event) => handleSectionNavigation(event, id)}
           >
             {index ? <span className="case-nav-index">{index}</span> : null}
+            {child ? <span className="case-nav-index ibm-nav-arrow" aria-hidden="true">↳</span> : null}
             <span>{label}</span>
           </a>
         ))}
@@ -94,7 +96,7 @@ export default function Ibm() {
             as a Product Manager Intern, working on enterprise software that helps business users build, test, and manage decision logic.
           </p>
           <p>
-            Working with product and engineering teams, I’ve led delivery of a business-rule testing feature serving 30+ enterprise customers, reducing review time by 40%. My work spans product development, customer validation, and market positioning across multiple release cycles. 
+            Working with product and engineering teams, I helped deliver a new testing capability and explored 2 workflow improvements across Q3 and Q4 2026. Beyond delivery, I help shape what we build and how we bring it to market.
           </p>
 
           <figure className="case-video">
@@ -120,31 +122,47 @@ export default function Ibm() {
         </section>
 
         <section id="decision-01" className="case-section">
-          <p className="case-kicker">Highlight 01</p>
-          <h2>Simplifying Business-Led Testing</h2>
+          <h2>Lost in the Layers</h2>
           <div className="ibm-testing-intro">
             <p>
-              Business users need to know what to check, what the results mean, and where to investigate. I clarified user needs and translated the team’s identified workflow issues into requirements and proposed solutions.
+              When banks update loan approval rules or insurers change claims criteria, they need to check that decisions still match expectations. Our testing feature lets users run these checks before putting changes into use.
             </p>
             <p>
-              My work focused on reviewing validation results and selecting nested data for validity checks. I used prototypes to work through both workflows with design and engineering.
+              I helped deliver 2 workflow improvements across the Q3 and Q4 2026 releases.
             </p>
           </div>
 
           <div className="case-notice ibm-demo-disclosure">
             <p>
-              The following conceptual prototypes use fictional data to illustrate the design approach. They do not represent IBM's actual product interface.
+              Some details are under NDA. I’ve created conceptual prototypes to share the thinking behind the work.
             </p>
           </div>
 
-          <h3 className="ibm-story-heading"><span aria-hidden="true">↳</span>Separating Results from Investigation</h3>
-          <p>
-            The example below uses fictional documents and validity checks to illustrate how users can review results and investigate issues.
+          <h3 id="results-review" className="ibm-story-heading"><span aria-hidden="true">↳</span>Results in One Place</h3>
+          <div className="ibm-results-intro">
+            <p>
+              After checking a batch of documents, users need to understand the overall result: what percentage is valid, what needs review, and what hasn’t been checked. They also need to quickly identify and navigate to documents that require attention.
+            </p>
+          </div>
+          <DocumentReviewDemo />
+
+          <p className="ibm-results-conclusion">
+            The proposed approach resolved a key design blocker and gained alignment through 2 rounds of internal review, allowing the engineering team to move forward with implementation.
           </p>
-          <DocumentReviewDemo label="Version A · Current design" simplifyCopy />
-          <DocumentReviewDemo variant="b" label="Version B · Header removed" simplifyCopy />
+
+          <div className="ibm-nested-case">
+            <h3 id="nested-data" className="ibm-story-heading"><span aria-hidden="true">↳</span>One Level at a Time</h3>
+            <p>
+              When setting up a test, users need to choose which data field to check. As these fields are organized across multiple levels, finding the right one can be challenging.
+            </p>
+            <NestedDataDemo />
+          </div>
+          <p className="ibm-results-conclusion">
+            Both improvements addressed the same underlying challenge: helping users navigate complex information without losing sight of what matters. One brought results into focus; the other made it easier to find the right field.
+          </p>
         </section>
 
+        {/* Retained for future reuse: Customer Research and AI Dashboard.
         <section id="decision-02" className="case-section">
           <p className="case-kicker">Highlight 02</p>
           <h2>Customer Validation</h2>
@@ -156,15 +174,73 @@ export default function Ibm() {
           <h2>Feedback Dashboard</h2>
           <p className="case-source">Decision, supporting evidence, and visuals to be added.</p>
         </section>
+        */}
 
         <section id="outcome" className="case-section case-outcome">
           <h2>The Outcome</h2>
-          <p className="case-source">Project outcomes to be added.</p>
+          <p>
+            The updated results overview shipped in October 2026 as part of IBM Decision Intelligence's business-led testing capabilities. Further improvements to assertion navigation are planned for the January 2027 release.
+          </p>
+
+          <div className="case-outcome-story" aria-label="IBM outcome story">
+            <a
+              className="case-outcome-feature"
+              href="https://community.ibm.com/community/user/blogs/prince-maria-benziger/2026/10/21/ibm-decision-intelligence-saas-october-2026-release-update"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Read the IBM Decision Intelligence October 2026 release announcement"
+            >
+              <span className="case-outcome-feature-label">PRODUCT RELEASE</span>
+              <h3>Business-led Regression Testing with Faster Time to Value</h3>
+              <p>IBM Community, October 2026</p>
+              <span className="case-inline-link case-outcome-feature-cta">
+                Read announcement
+                <ArrowIcon />
+              </span>
+            </a>
+
+            <div className="case-outcome-stats case-outcome-stats-stack" aria-label="IBM outcome metrics">
+              <div>
+                <strong>30+</strong>
+                <span>enterprise customers with access to business-led testing</span>
+              </div>
+              <div>
+                <strong>40%</strong>
+                <span>estimated reduction in review time</span>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="reflections" className="case-section case-reflections">
           <h2>Reflections</h2>
-          <p className="case-source">Learnings and reflections to be added.</p>
+
+          <div className="case-reflection">
+            <div>
+              <h3>Understand the logic before simplifying it.</h3>
+              <p>
+                Making a complex product easier to use starts with understanding how it works. Some options may seem unnecessary at first, but they exist to support specific business needs.
+              </p>
+            </div>
+          </div>
+
+          <div className="case-reflection">
+            <div>
+              <h3>Good information helps users take action.</h3>
+              <p>
+                When reviewing test results, users need more than a pass or fail. They need to know what requires attention, where to look, and what to do next.
+              </p>
+            </div>
+          </div>
+
+          <div className="case-reflection">
+            <div>
+              <h3>What to build and when to build it are different decisions.</h3>
+              <p>
+                An important improvement doesn't always belong in the next release. Smaller changes can address immediate needs while the team works toward a more complete solution.
+              </p>
+            </div>
+          </div>
         </section>
 
         <div className="case-footer" aria-label="Case study footer">
@@ -172,7 +248,18 @@ export default function Ibm() {
             <FooterArrow direction="left" />
             <span>NUS-ISS</span>
           </CaseLink>
-          <p className="case-footer-meta">Case study in progress</p>
+          <p className="case-footer-meta">
+            Last updated Nov 17 · Listening to{" "}
+            <a
+              className="case-footer-soundtrack"
+              href="https://open.spotify.com/track/63gCdrDtZlt1PMIGrzYEqt"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="case-footer-soundtrack-title">연애의 조건 by 베스티</span>
+            </a>
+            <SpotifyIcon />
+          </p>
           <CaseLink className="case-footer-link case-footer-link-next" href="/projects/wildlight/">
             <span>Wildlight</span>
             <FooterArrow />

@@ -3,14 +3,13 @@ import demoHtml from "./document-review-demo.html?raw";
 import { headerlessVariant, simplifyPrototypeCopy } from "./documentReviewVariants";
 
 // Keep the illustrative interface isolated from the portfolio's global table styles.
-export default function DocumentReviewDemo({ variant = "a", label, simplifyCopy = false }) {
+export default function DocumentReviewDemo() {
   const frameRef = useRef(null);
   const [height, setHeight] = useState(1220);
   const html = useMemo(() => {
     if (typeof DOMParser === "undefined") return demoHtml;
-    const source = variant === "b" ? headerlessVariant(demoHtml) : demoHtml;
-    return simplifyCopy ? simplifyPrototypeCopy(source) : source;
-  }, [variant, simplifyCopy]);
+    return simplifyPrototypeCopy(headerlessVariant(demoHtml));
+  }, []);
 
   useEffect(() => {
     function resize(event) {
@@ -25,10 +24,9 @@ export default function DocumentReviewDemo({ variant = "a", label, simplifyCopy 
 
   return (
     <figure className="ibm-review-demo">
-      {label ? <figcaption className="case-comparison-toolbar">{label}</figcaption> : null}
       <iframe
         ref={frameRef}
-        title={label ? `${label}: conceptual Before and After prototypes` : "Interactive before and after: fictional document review"}
+        title="Interactive before and after: fictional document review"
         srcDoc={html}
         sandbox="allow-scripts"
         style={{ height }}

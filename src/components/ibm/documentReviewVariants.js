@@ -1,3 +1,5 @@
+import caseSourceStyles from "../../styles/case-source.css?raw";
+
 // Reuse the original document, including its data, scripts and height measurement.
 // B reclaims its header space inside the same outer dimensions as A.
 export function headerlessVariant(sourceHtml) {
@@ -44,19 +46,21 @@ export function headerlessVariant(sourceHtml) {
   return `<!doctype html>${doc.documentElement.outerHTML}`;
 }
 
-// Case-study copy only: leave the original A HTML and its dashboard intact.
+// Keep the shared case-study captions and label colors isolated from the dashboard.
 export function simplifyPrototypeCopy(sourceHtml) {
   const doc = new DOMParser().parseFromString(sourceHtml, "text/html");
-  doc.querySelectorAll(".prototype-description").forEach(description => description.remove());
   doc.querySelectorAll(".prototype-card").forEach(card => {
     const caption = doc.createElement("p");
     caption.className = "prototype-caption";
-    caption.textContent = "Interactive prototype · Click the sidebar to explore.";
+    caption.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 4.3 19.1 9.6q.9.4 0 .8l-6 2.2a1 1 0 0 0-.6.6l-2.2 6q-.4.9-.8 0L4.3 5.2q-.5-1.4.9-.9Z"/></svg><span>Interactive prototype. Select a view from the prototype sidebar to explore!</span>`;
     card.after(caption);
   });
   const style = doc.createElement("style");
-  style.textContent = `
-    #document-review-demo .prototype-caption { margin: 12px 0 0; color: var(--sketch-muted); font-size: 12px; line-height: 19px; }
+  style.textContent = caseSourceStyles + `
+    #document-review-demo .prototype-caption { display: flex; align-items: center; gap: 6px; }
+    #document-review-demo .prototype-caption svg { flex: none; color: #78a9ff; }
+    #document-review-demo .prototype-context .before { color: light-dark(#9f2532, #f49da5); }
+    #document-review-demo .prototype-context .after { color: light-dark(#176b32, #8dd5a7); }
     @container prototype-comparison (width < 706px) {
       #document-review-demo .prototype-caption { display: none; }
     }

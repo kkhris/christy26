@@ -1,3 +1,4 @@
+import CaseLink from "../../components/CaseLink";
 import { useMemo, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import ArrowIcon from "../../components/ArrowIcon";
@@ -429,15 +430,13 @@ export default function Wildlight() {
         </section>
 
         <div className="case-footer" aria-label="Case study footer">
-          <a
+          <CaseLink
             className="case-footer-link case-footer-link-prev"
-            href="https://www.ibm.com/products/decision-intelligence"
-            target="_blank"
-            rel="noreferrer"
+            href="/projects/ibm/"
           >
             <FooterArrow direction="left" />
             <span>IBM</span>
-          </a>
+          </CaseLink>
 
           <p className="case-footer-meta">
             Last updated May 30 · Listening to{" "}
@@ -452,10 +451,10 @@ export default function Wildlight() {
             <SpotifyIcon />
           </p>
 
-          <a className="case-footer-link case-footer-link-next" href="/projects/blue-guardian">
+          <CaseLink className="case-footer-link case-footer-link-next" href="/projects/blue-guardian">
             <span>Blue Guardian</span>
             <FooterArrow />
-          </a>
+          </CaseLink>
         </div>
         </article>
       </div>

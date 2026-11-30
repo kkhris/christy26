@@ -1,0 +1,16 @@
+/* Reset only artwork, keeping card links clickable during history restoration. */
+.home-reset-hover .project-media .project-image-cover,
+.home-reset-hover .project-media .concept-layer-cover {
+  opacity: 1;
+}
+.home-reset-hover .project-media .concept-layer-hover,
+.home-reset-hover .project-media .wildlight-component,
+.home-reset-hover .project-media .nus-research-card,
+.home-reset-hover .project-media .ibm-artifact,
+.home-reset-hover .project-media .ibm-watson-pill {
+  opacity: 0;
+}
+.home-reset-hover .project-media,
+.home-reset-hover .project-media * {
+  transition: none !important;
+}

@@ -1,0 +1,157 @@
+.ibm-page .ibm-nested-case {
+  container: nested-data / inline-size;
+  --nested-ink: light-dark(#333333, #ededed);
+  --nested-muted: light-dark(#666666, #b5b5bd);
+  --nested-rule: light-dark(#dde1e7, #444951);
+  --nested-soft: light-dark(#f2f2f5, #2a2c31);
+  --nested-paper: light-dark(#fff, #222326);
+  --nested-hover: light-dark(#efefef, #303030);
+}
+
+/* Match the existing Results in One Place Problem treatment, scoped to this
+   section so the approved results prototype remains unchanged. */
+.ibm-nested-case .nested-problem {
+  font: 13px/1.55 "Open Sans", Arial, sans-serif;
+  margin: 40px 0 32px;
+  padding: 26px 28px;
+  border-radius: 6px;
+  background: light-dark(#f7f7f7, rgba(254, 246, 228, .045));
+  box-shadow: 0 0 0 1px light-dark(rgba(29, 44, 26, .06), rgba(254, 246, 228, .09));
+}
+
+.ibm-page .nested-problem .nested-problem-label {
+  margin: 0 0 12px;
+  color: color-mix(in srgb, var(--nested-muted) 80%, var(--nested-ink));
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.ibm-page .nested-problem .nested-problem-statement {
+  max-width: none;
+  margin: 0;
+  color: var(--nested-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.78;
+}
+
+.ibm-nested-case .nested-problem-statement span {
+  display: inline;
+  padding: 1px 5px 2px;
+  border-radius: 4px;
+  background: rgba(208, 226, 255, .5);
+  color: #0043ce;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.72;
+  white-space: normal;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ibm-nested-case .nested-problem-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(34px, 3.2cqw, 46px);
+  margin: 24px 0 0;
+}
+
+.ibm-nested-case .nested-problem-columns > div {
+  min-width: 0;
+  padding: 14px 4px 0;
+  border-top: 1px solid light-dark(rgba(29, 44, 26, .065), rgba(254, 246, 228, .105));
+}
+
+.ibm-nested-case .nested-problem-columns > div > span {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--ibm-blue);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .04em;
+}
+
+.ibm-nested-case .nested-problem-columns h4 {
+  margin: 0 0 16px;
+  color: var(--nested-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.ibm-page .nested-problem-columns p {
+  margin: 0;
+  color: light-dark(rgba(51, 51, 51, .72), rgba(237, 237, 237, .76));
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.ibm-nested-case .nested-interactive { margin: 48px 0 0; }
+.ibm-nested-case .nested-prototype-container { padding: 12px; border-radius: 8px; background: light-dark(#f7f7f7, #2a2a2a); }
+.ibm-nested-case .nested-task-header { margin: 0 0 20px; }
+.ibm-nested-case .nested-task-header h4 { margin: 0 0 8px; font-size: 18px; line-height: 1.45; font-weight: 600; }
+.ibm-page .ibm-nested-case .nested-task-header p { margin: 0; }
+.ibm-nested-case .nested-task-path { color: light-dark(#0043ce, #78a9ff); }
+.ibm-nested-case .nested-selectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.ibm-nested-case .nested-selector { min-width: 0; padding: 16px; border-radius: 6px; background: var(--nested-paper); color: var(--nested-ink); font-size: 13px; line-height: 1.55; }
+.ibm-nested-case .nested-prototype-label { display: flex; align-items: baseline; gap: 8px; margin-bottom: 24px; }
+.ibm-nested-case .nested-prototype-label > span { font-size: 16px; font-weight: 400; }
+.ibm-nested-case .nested-prototype-label .before { color: light-dark(#9f2532, #f49da5); }
+.ibm-nested-case .nested-prototype-label .after { color: light-dark(#176b32, #8dd5a7); }
+.ibm-nested-case .nested-prototype-label h4 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; }
+.ibm-nested-case .nested-path-label { display: block; margin-bottom: 8px; font-size: 13px; }
+.ibm-nested-case .nested-input-row { position: relative; display: flex; align-items: center; min-height: 44px; border-radius: 4px; background: var(--nested-soft); box-shadow: inset 0 -1px var(--nested-muted); }
+.ibm-nested-case .nested-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 4px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ibm-nested-case .nested-trigger > span { min-width: 0; overflow-wrap: anywhere; }
+.ibm-nested-case .nested-trigger > svg { flex: none; }
+.ibm-nested-case .nested-input-row:has(.nested-clear) .nested-trigger { padding-right: 76px; }
+.ibm-nested-case .nested-input-row:has(.nested-clear) .nested-trigger > svg { position: absolute; right: 12px; }
+.ibm-nested-case .nested-placeholder { color: var(--nested-muted); }
+.ibm-nested-case .nested-clear { position: absolute; right: 36px; top: 0; display: grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.ibm-nested-case .nested-dropdown { display: flex; flex-direction: column; height: 344px; margin-top: 8px; border: 1px solid var(--nested-rule); border-radius: 4px; overflow: hidden; background: var(--nested-paper); }
+.ibm-nested-case .nested-dropdown[hidden] { display: none; }
+.ibm-nested-case .nested-search { display: flex; align-items: center; flex: none; gap: 8px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--nested-rule); }
+.ibm-nested-case .nested-search svg { flex: none; color: var(--nested-muted); }
+.ibm-nested-case .nested-search input { width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; }
+.ibm-nested-case .nested-search input::placeholder { color: var(--nested-muted); opacity: 1; }
+.ibm-nested-case .nested-search input:focus-visible { outline: none; }
+.ibm-nested-case .nested-search input:focus-visible:not([data-pointer-focus]) { outline: 1px solid var(--nested-muted); outline-offset: -2px; }
+.ibm-nested-case .nested-selected-path { display: flex; flex: none; flex-direction: column; justify-content: center; gap: 6px; height: 76px; padding: 10px 12px; border-bottom: 1px solid var(--nested-rule); }
+.ibm-nested-case .nested-selected-path > span { color: var(--nested-muted); font-size: 10px; line-height: 1.4; text-transform: uppercase; letter-spacing: .06em; }
+.ibm-nested-case .nested-selected-path output { display: block; overflow: auto; white-space: nowrap; color: var(--ibm-blue); font-size: 12px; line-height: 1.6; }
+.ibm-nested-case .nested-back-row { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 12px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--nested-rule); }
+.ibm-nested-case .nested-back-row button { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 4px 0; background: transparent; color: var(--ibm-blue); font: inherit; cursor: pointer; }
+.ibm-nested-case .nested-back-row button:disabled { color: var(--nested-muted); opacity: .5; cursor: default; }
+.ibm-nested-case .nested-back-row > span { overflow: hidden; color: var(--nested-muted); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.ibm-nested-case .nested-options { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.ibm-nested-case .nested-option { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 10px 12px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+.ibm-nested-case .nested-option > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.ibm-nested-case .nested-option-indicator { display: flex; flex: none; width: 16px; color: var(--ibm-blue); }
+.ibm-nested-case .nested-option:hover, .ibm-nested-case .nested-input-row button:hover { background: var(--nested-hover); }
+.ibm-nested-case .nested-option.is-selected { background: light-dark(#e5e5e5, #3a3a3a); color: var(--ibm-blue); }
+.ibm-nested-case button:focus-visible, .ibm-nested-case input:focus-visible { outline: 2px solid var(--ibm-blue); outline-offset: -2px; }
+.ibm-page .ibm-nested-case .nested-empty { margin: 16px 12px; color: var(--nested-muted); font-size: 13px; }
+.ibm-nested-case .nested-caption { display: flex; align-items: center; gap: 6px; }
+.ibm-nested-case .nested-caption svg { flex: none; color: #78a9ff; }
+
+@media (prefers-color-scheme: dark) {
+  .ibm-nested-case .nested-problem-statement span { background: color-mix(in srgb, var(--ibm-blue) 12%, var(--nested-soft)); color: var(--ibm-blue); }
+}
+
+@container nested-data (width < 820px) {
+  .ibm-nested-case .nested-problem-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container nested-data (width < 740px) {
+  .ibm-nested-case .nested-selectors { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@container nested-data (width < 600px) {
+  .ibm-nested-case .nested-problem { padding-inline: 18px; }
+  .ibm-nested-case .nested-problem-columns { grid-template-columns: 1fr; }
+  .ibm-nested-case .nested-problem-statement span { white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+}

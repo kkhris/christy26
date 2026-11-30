@@ -5,9 +5,14 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "functions": {
-    "api/gateway.js": { "includeFiles": ".private-site/**" }
+    "api/gateway.js": {
+      "includeFiles": ".private-site/**"
+    }
   },
   "rewrites": [
-    { "source": "/:pathname*", "destination": "/api/gateway?pathname=:pathname*" }
+    {
+      "source": "/:pathname*",
+      "destination": "/api/gateway?pathname=:pathname*"
+    }
   ]
 }

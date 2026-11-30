@@ -5,7 +5,7 @@ const root = process.cwd();
 const dist = path.join(root, "dist");
 const privateDir = path.join(root, ".private-site");
 const manifest = JSON.parse(await fs.readFile(path.join(dist, ".vite/manifest.json"), "utf8"));
-const publicFiles = new Set(["index.html", "unlock/index.html", "about/index.html", "resume/index.html", "robots.txt"]);
+const publicFiles = new Set(["index.html", "unlock/index.html", "about/index.html", "resume/index.html", "robots.txt", "portfolio-session-sw.js"]);
 
 // Keep the homepage's static dependencies, but not its dynamic case imports.
 function keepEntry(key) {
@@ -45,7 +45,9 @@ async function separate(directory, prefix = "") {
   }
 }
 await separate(dist);
-for (const slug of ["wildlight", "blue-guardian", "nus-iss"]) {
+for (const slug of ["ibm", "wildlight", "blue-guardian", "nus-iss"]) {
   await fs.access(path.join(privateDir, "projects", slug, "index.html"));
 }
 console.log(`Vercel: separated ${protectedFiles} protected files from the public homepage.`);
+
+await import("./check-production-build.mjs");
