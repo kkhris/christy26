@@ -15,7 +15,7 @@ const LINES = {
     id: "pm",
     name: "Product & AI",
     cssVar: "var(--transit-pm)",
-    span: "2023 to Present",
+    span: "2023–Present",
     subtitle: "4 stops across Canada, from 0 to 1 launches to enterprise scale",
     summary:
       "Shipping AI products from early 0 to 1 prototypes and capstones to enterprise decision intelligence releases.",
@@ -24,7 +24,7 @@ const LINES = {
     id: "ds",
     name: "Design & Research",
     cssVar: "var(--transit-ds)",
-    span: "2018 to 2026",
+    span: "2018–2026",
     subtitle: "6 stops across Vancouver, San Diego, Singapore, and Toronto",
     summary:
       "Visual craft, user research, and end to end product design across editorial, FinTech, and digital health SaaS.",
@@ -33,7 +33,7 @@ const LINES = {
     id: "ed",
     name: "Education",
     cssVar: "var(--transit-ed)",
-    span: "2020 to 2027",
+    span: "2020–2027",
     subtitle: "3 universities across Canada and Singapore",
     summary:
       "Interdisciplinary HCI, design, and business studies across Waterloo, NTU, and UBC (currently on leave at IBM).",
@@ -49,7 +49,7 @@ const STATIONS = [
     mapLines: ["Blue", "Guardian"],
     fullTitle: "Blue Guardian",
     subtitle: "Founding Product Designer",
-    meta: "London, ON · Nov 2023 to Jun 2024",
+    meta: "London, ON · Nov 2023–Jun 2024",
     desc: "Took a generative AI wellness chatbot 0 to 1 from blank canvas to launch, reaching 300+ users across 3+ conversation modes.",
     x: 668,
     y: 136,
@@ -64,7 +64,7 @@ const STATIONS = [
     mapLines: ["Sun Life"],
     fullTitle: "Sun Life",
     subtitle: "Product Manager, Capstone",
-    meta: "Waterloo, ON · Jan to Apr 2024",
+    meta: "Waterloo, ON · Jan–Apr 2024",
     desc: "Scoped and roadmapped my first enterprise PM project with Sun Life stakeholders, bridging research insights and delivery.",
     x: 735,
     y: 108,
@@ -78,7 +78,7 @@ const STATIONS = [
     mapLines: ["Accenture"],
     fullTitle: "Accenture, Wildlight AI",
     subtitle: "Product Manager",
-    meta: "Vancouver, BC · Jan to Apr 2026",
+    meta: "Vancouver, BC · Jan–Apr 2026",
     desc: (
       <>
         Led a 6 person team 0 to 1 in 3 months, cutting onboarding 70% ahead of our showcase at{" "}
@@ -102,7 +102,7 @@ const STATIONS = [
     mapLines: ["IBM"],
     fullTitle: "IBM, Decision Intelligence",
     subtitle: "Product Manager",
-    meta: "Markham, ON · May 2026 to Present",
+    meta: "Markham, ON · May 2026–Present",
     desc: (
       <>
         Cut policy review time 40% for 30+ enterprise teams in{" "}
@@ -156,7 +156,7 @@ const STATIONS = [
     mapLines: ["KAVYAR"],
     fullTitle: "KAVYAR",
     subtitle: "Published Photographer",
-    meta: "Vancouver, BC · Sep 2018 to May 2023",
+    meta: "Vancouver, BC · Sep 2018–May 2023",
     desc: (
       <>
         <a
@@ -193,7 +193,7 @@ const STATIONS = [
     mapLines: ["myBalto"],
     fullTitle: "The myBalto Foundation",
     subtitle: "Product Designer",
-    meta: "San Diego, CA · May to Jul 2023",
+    meta: "San Diego, CA · May–Jul 2023",
     desc: "Shaped consumer financial workflows and digital care tools for a California pet and veterinary FinTech startup.",
     x: 530,
     y: 229,
@@ -207,7 +207,7 @@ const STATIONS = [
     mapLines: ["NUS-ISS"],
     fullTitle: "National University of Singapore, ISS",
     subtitle: "Research Assistant",
-    meta: "Singapore · May to Aug 2023",
+    meta: "Singapore · May–Aug 2023",
     desc: "Redesigned blended learning for 2,000+ global learners and built an analytics dashboard cutting reporting time by 50%.",
     x: 598,
     y: 229,
@@ -221,7 +221,7 @@ const STATIONS = [
     mapLines: ["MediResource"],
     fullTitle: "MediResource Inc.",
     subtitle: "Product Designer",
-    meta: "Toronto, ON · Jun to Dec 2024",
+    meta: "Toronto, ON · Jun–Dec 2024",
     desc: "Shipped responsive digital health SaaS flows and reusable design components on contract for Canadian clinical web tools.",
     x: 790,
     y: 192,
@@ -237,7 +237,7 @@ const STATIONS = [
     mapLines: ["University of", "Waterloo"],
     fullTitle: "University of Waterloo",
     subtitle: "Bachelor of Global Business & Digital Arts (HCI)",
-    meta: "Waterloo, ON · 2020 to 2024",
+    meta: "Waterloo, ON · 2020–2024",
     desc: "4 years of Interaction Design & Business, Dean's Honors, and a diploma in Japanese. Somehow still chose grad school after.",
     x: 300,
     y: 330,
@@ -251,7 +251,7 @@ const STATIONS = [
     mapLines: ["Nanyang Technological", "University"],
     fullTitle: "Nanyang Technological University",
     subtitle: "Semester Abroad",
-    meta: "Singapore · Aug to Dec 2022",
+    meta: "Singapore · Aug–Dec 2022",
     desc: (
       <>
         Explored 3D modeling and game design long enough to cross them off the list.{" "}
@@ -279,7 +279,7 @@ const STATIONS = [
     mapLines: ["University of", "British Columbia"],
     fullTitle: "The University of British Columbia",
     subtitle: "Master of Digital Media (On leave)",
-    meta: "Vancouver, BC · 2025 to 2027",
+    meta: "Vancouver, BC · 2025–2027",
     desc: "Specialized in Product Management & Human Computer Interaction. Currently on break from paying 5 figures every semester.",
     x: 840,
     y: 285,
