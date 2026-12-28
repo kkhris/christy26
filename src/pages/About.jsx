@@ -316,7 +316,7 @@ export default function About() {
   const [selectedId, setSelectedId] = useState("ibm");
   const [mobileFilter, setMobileFilter] = useState("all");
   const [mobileExpandedId, setMobileExpandedId] = useState("ibm");
-  const [travelDot, setTravelDot] = useState(null);
+  const [travelState, setTravelState] = useState(null); // { x, y, color, toId }
 
   const revealTargets = useMemo(
     () => [
@@ -337,61 +337,63 @@ export default function About() {
     };
   }, []);
 
-  const animateTravel = (fromStation, toStation) => {
-    if (!fromStation || !toStation || fromStation.id === toStation.id) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-
+  const stopTravel = () => {
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current);
       animFrameRef.current = null;
     }
+    setTravelState(null);
+  };
 
+  const animateTravel = (fromStation, toStation) => {
+    stopTravel();
+    if (!fromStation || !toStation || fromStation.id === toStation.id) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+    const isTrackNode = (s) => s.type === "regular" || s.type === "current";
+    if (!isTrackNode(fromStation) || !isTrackNode(toStation)) return;
+
+    // Only animate along a shared track; cross-line jumps simply cross-fade in place
     const sharedLine = toStation.lines.find((lid) => fromStation.lines.includes(lid));
     const pathEl = sharedLine ? trackRefs.current[sharedLine] : null;
-    const isRegularBoth = fromStation.type !== "interchange" && toStation.type !== "interchange" && fromStation.type !== "spark" && toStation.type !== "spark";
-    const color = sharedLine ? LINES[sharedLine].cssVar : LINES[toStation.lines[0]].cssVar;
+    if (!sharedLine || !pathEl) return;
 
-    const fromY =
-      sharedLine === "ds" && fromStation.interchangeToY ? fromStation.interchangeToY : fromStation.y;
-    const toY = sharedLine === "ds" && toStation.interchangeToY ? toStation.interchangeToY : toStation.y;
-
-    const duration = pathEl && isRegularBoth ? 380 : 300;
+    const color = LINES[sharedLine].cssVar;
+    const startLen = findClosestPathLength(pathEl, fromStation.x, fromStation.y);
+    const endLen = findClosestPathLength(pathEl, toStation.x, toStation.y);
+    const startPt = pathEl.getPointAtLength(startLen);
+    const distance = Math.abs(endLen - startLen);
+    const duration = Math.min(460, Math.max(260, distance * 0.9));
     const startTime = performance.now();
 
-    let startLen = 0;
-    let endLen = 0;
-    if (pathEl && sharedLine) {
-      startLen = findClosestPathLength(pathEl, fromStation.x, fromY);
-      endLen = findClosestPathLength(pathEl, toStation.x, toY);
-    }
-
-    setTravelDot({ x: fromStation.x, y: fromY, color });
+    setTravelState({
+      x: startPt.x,
+      y: startPt.y,
+      color,
+      toId: toStation.id,
+    });
 
     const tick = (now) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
       // Cubic ease-out
       const eased = 1 - (1 - t) ** 3;
-
-      let cx = fromStation.x + (toStation.x - fromStation.x) * eased;
-      let cy = fromY + (toY - fromY) * eased;
-
-      if (pathEl && sharedLine) {
-        const pt = pathEl.getPointAtLength(startLen + (endLen - startLen) * eased);
-        cx = pt.x;
-        cy = pt.y;
-      }
+      const pt = pathEl.getPointAtLength(startLen + (endLen - startLen) * eased);
 
       if (travelerRef.current) {
-        travelerRef.current.setAttribute("cx", cx.toFixed(2));
-        travelerRef.current.setAttribute("cy", cy.toFixed(2));
+        travelerRef.current.setAttribute("cx", pt.x.toFixed(2));
+        travelerRef.current.setAttribute("cy", pt.y.toFixed(2));
       }
 
       if (t < 1) {
         animFrameRef.current = requestAnimationFrame(tick);
       } else {
         animFrameRef.current = null;
-        setTravelDot(null);
+        // Keep the traveler dot parked right on top of the arrived node (zero unmount flicker)
+        if (travelerRef.current) {
+          travelerRef.current.setAttribute("cx", toStation.x.toFixed(2));
+          travelerRef.current.setAttribute("cy", toStation.y.toFixed(2));
+        }
       }
     };
 
@@ -406,6 +408,7 @@ export default function About() {
 
   const handleCanvasClick = () => {
     if (selectedType === "line") {
+      stopTravel();
       setSelectedType("station");
       setSelectedId("ibm");
       prevStationRef.current = STATIONS.find((s) => s.id === "ibm");
@@ -414,6 +417,7 @@ export default function About() {
 
   const handleLineClick = (event, lineId) => {
     event.stopPropagation();
+    stopTravel();
     if (selectedType === "line" && selectedId === lineId) {
       setSelectedType("station");
       setSelectedId("ibm");
@@ -806,26 +810,30 @@ export default function About() {
                           NOW
                         </text>
                       </>
-                    ) : isSelected && !travelDot ? (
-                      <circle
-                        className="transit-node-core"
-                        cx={s.x}
-                        cy={s.y}
-                        r="8.5"
-                        fill={primaryCol}
-                        stroke="var(--bg)"
-                        strokeWidth="2.4"
-                      />
                     ) : (
-                      <circle
-                        className="transit-node-core"
-                        cx={s.x}
-                        cy={s.y}
-                        r="7"
-                        fill="var(--bg)"
-                        stroke={primaryCol}
-                        strokeWidth="2.6"
-                      />
+                      <>
+                        <circle
+                          className="transit-node-core"
+                          cx={s.x}
+                          cy={s.y}
+                          r="7"
+                          fill="var(--bg)"
+                          stroke={primaryCol}
+                          strokeWidth="2.6"
+                        />
+                        <circle
+                          className="transit-node-solid"
+                          cx={s.x}
+                          cy={s.y}
+                          r="8.5"
+                          fill={primaryCol}
+                          stroke="var(--bg)"
+                          strokeWidth="2.4"
+                          style={{
+                            opacity: isSelected && travelState?.toId !== s.id ? 1 : 0,
+                          }}
+                        />
+                      </>
                     )}
 
                     {s.mapLines.map((lineText, idx) => {
@@ -851,14 +859,14 @@ export default function About() {
                 );
               })}
 
-              {/* Animated Traveling Dot during station transitions */}
-              {travelDot ? (
+              {/* Animated Traveling Dot (same-line track travel only; stays parked to avoid flicker) */}
+              {travelState ? (
                 <circle
                   ref={travelerRef}
-                  cx={travelDot.x}
-                  cy={travelDot.y}
+                  cx={travelState.x}
+                  cy={travelState.y}
                   r="8.5"
-                  fill={travelDot.color}
+                  fill={travelState.color}
                   stroke="var(--bg)"
                   strokeWidth="2.4"
                   pointerEvents="none"

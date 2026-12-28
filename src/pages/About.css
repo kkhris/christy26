@@ -75,7 +75,12 @@
 }
 
 .transit-node-core {
-  transition: fill 160ms ease, stroke-width 160ms ease;
+  transition: stroke-width 160ms ease;
+}
+
+.transit-node-solid {
+  pointer-events: none;
+  transition: opacity 180ms ease;
 }
 
 .transit-badge-inner {
