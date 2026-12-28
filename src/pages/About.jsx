@@ -61,8 +61,8 @@ const STATIONS = [
         >
           Maclean&apos;s
           <ArrowIcon />
-        </a>
-        -featured startup, reaching 300+ users.
+        </a>{" "}
+        featured startup, reaching 300+ users.
       </>
     ),
     x: 668,
