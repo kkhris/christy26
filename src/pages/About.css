@@ -123,11 +123,77 @@
   }
 }
 
+/* ==================== EMPTY STATE & WALKTHROUGH CONTROLS ==================== */
+.transit-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+  min-height: 92px;
+}
+
+.transit-tour-btn {
+  appearance: none;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.transit-tour-btn:hover,
+.transit-tour-btn:focus-visible {
+  border-color: var(--text);
+  outline: none;
+}
+
+.transit-empty-note {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--transit-muted);
+}
+
+.transit-detail-meta-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  flex: none;
+}
+
+.transit-tour-stop {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 150ms ease;
+}
+
+.transit-tour-stop:hover,
+.transit-tour-stop:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
 /* ==================== FULL-WIDTH FOOTER-ALIGNED DETAIL PANEL ==================== */
 .transit-detail {
   padding-top: 20px;
   border-top: 1px solid var(--line);
   width: 100%;
+  min-height: 92px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;

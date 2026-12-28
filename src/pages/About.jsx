@@ -359,12 +359,22 @@ function findClosestPathLength(pathEl, targetX, targetY) {
   return bestLen;
 }
 
+const TOUR_STEPS = [
+  { type: "line", id: "pm", ms: 2600 },
+  { type: "line", id: "ds", ms: 2600 },
+  { type: "line", id: "ed", ms: 2600 },
+  ...STATIONS.slice()
+    .sort((a, b) => a.order - b.order)
+    .map((s) => ({ type: "station", id: s.id, ms: s.id === "future" ? 0 : 2400 })),
+];
+
 export default function About() {
   const pageRef = useRef(null);
   const trackRefs = useRef({});
   const travelerRef = useRef(null);
   const prevStationRef = useRef(null);
   const animFrameRef = useRef(null);
+  const tourTimerRef = useRef(null);
 
   const outletContext = useOutletContext();
   const transition = outletContext?.transition ?? {
@@ -381,6 +391,9 @@ export default function About() {
   const [travelState, setTravelState] = useState(null); // { x, y, color, toId }
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeStatus, setResumeStatus] = useState(null); // { type: "error" | "success", text }
+  const [tourIndex, setTourIndex] = useState(-1); // -1 = inactive
+
+  const isTourActive = tourIndex >= 0;
 
   const revealTargets = useMemo(
     () => [
@@ -398,6 +411,7 @@ export default function About() {
   useEffect(() => {
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      if (tourTimerRef.current) clearTimeout(tourTimerRef.current);
     };
   }, []);
 
@@ -407,6 +421,14 @@ export default function About() {
       animFrameRef.current = null;
     }
     setTravelState(null);
+  };
+
+  const stopTour = () => {
+    if (tourTimerRef.current) {
+      clearTimeout(tourTimerRef.current);
+      tourTimerRef.current = null;
+    }
+    setTourIndex(-1);
   };
 
   const animateTravel = (fromStation, toStation) => {
@@ -464,6 +486,56 @@ export default function About() {
     animFrameRef.current = requestAnimationFrame(tick);
   };
 
+  useEffect(() => {
+    if (tourIndex < 0) return undefined;
+    const step = TOUR_STEPS[tourIndex];
+    if (!step) {
+      setTourIndex(-1);
+      return undefined;
+    }
+
+    if (step.type === "line") {
+      stopTravel();
+      setSelectedType("line");
+      setSelectedId(step.id);
+      prevStationRef.current = null;
+    } else {
+      const nextStation = STATIONS.find((s) => s.id === step.id);
+      if (nextStation) {
+        if (prevStationRef.current) {
+          animateTravel(prevStationRef.current, nextStation);
+        } else {
+          stopTravel();
+        }
+        prevStationRef.current = nextStation;
+        setSelectedType("station");
+        setSelectedId(nextStation.id);
+      }
+    }
+
+    if (!step.ms) {
+      // Final step reached (orange star): keep panel open, clear tour active flag
+      tourTimerRef.current = setTimeout(() => {
+        setTourIndex(-1);
+      }, 400);
+      return () => clearTimeout(tourTimerRef.current);
+    }
+
+    tourTimerRef.current = setTimeout(() => {
+      setTourIndex((cur) => (cur >= 0 ? cur + 1 : -1));
+    }, step.ms);
+
+    return () => {
+      if (tourTimerRef.current) clearTimeout(tourTimerRef.current);
+    };
+  }, [tourIndex]);
+
+  const startTour = () => {
+    stopTravel();
+    prevStationRef.current = null;
+    setTourIndex(0);
+  };
+
   const activeLineFilter = selectedType === "line" ? selectedId : null;
   const lineOpacity = (lineId) => {
     if (!activeLineFilter) return 1;
@@ -485,6 +557,7 @@ export default function About() {
   };
 
   const handleCanvasClick = () => {
+    stopTour();
     if (selectedType !== "none") {
       stopTravel();
       setSelectedType("none");
@@ -495,6 +568,7 @@ export default function About() {
 
   const handleLineClick = (event, lineId) => {
     event.stopPropagation();
+    stopTour();
     stopTravel();
     if (selectedType === "line" && selectedId === lineId) {
       setSelectedType("none");
@@ -509,6 +583,7 @@ export default function About() {
 
   const handleStationClick = (event, stationId) => {
     event.stopPropagation();
+    stopTour();
     const nextStation = STATIONS.find((s) => s.id === stationId);
     if (selectedType === "station" && nextStation) {
       animateTravel(prevStationRef.current, nextStation);
@@ -954,98 +1029,113 @@ export default function About() {
             </svg>
           </div>
 
-          {/* Full-Width Footer-Aligned Detail Panel */}
-          <div className="transit-detail" aria-live="polite">
-            <div key={detailKey} className="transit-detail-swap">
-              {selectedType === "none" ? (
-                <>
-                  <div className="transit-detail-head">
-                    <div className="transit-detail-title-wrap">
-                      <h2>Christal&apos;s Journey</h2>
-                    </div>
-                    <span className="transit-detail-meta">2018 to Present</span>
-                  </div>
-                  <p className="transit-detail-sub">
-                    From editorial photography to product management across Canada and Singapore
-                  </p>
-                  <p className="transit-detail-desc">
-                    Click any station to see the work, or select a line label to trace that path.
-                  </p>
-                </>
-              ) : selectedType === "line" && activeLine ? (
-                <>
-                  <div className="transit-detail-head">
-                    <div className="transit-detail-title-wrap">
-                      <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
-                        {activeLine.name}
-                      </span>
-                      <h2>{activeLine.name} Line</h2>
-                    </div>
-                    <span className="transit-detail-meta">{activeLine.span}</span>
-                  </div>
-                  <p className="transit-detail-sub">{activeLine.subtitle}</p>
-                  <p className="transit-detail-desc">{activeLine.summary}</p>
-                </>
-              ) : activeStation.id === "future" ? (
-                <>
-                  <div className="transit-detail-head">
-                    <div className="transit-detail-title-wrap">
-                      <span className="transit-line-pill" style={{ background: "var(--transit-star)" }}>
-                        Next
-                      </span>
-                      <h2>{activeStation.fullTitle}</h2>
-                    </div>
-                    <span className="transit-detail-meta">{activeStation.meta}</span>
-                  </div>
-                  <p className="transit-detail-sub">{activeStation.subtitle}</p>
-                  <div className="transit-resume-row">
-                    <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
-                      <input
-                        type="email"
-                        className="transit-resume-input"
-                        placeholder="you@company.com"
-                        aria-label="Company email address"
-                        value={resumeEmail}
-                        onChange={(e) => {
-                          setResumeEmail(e.target.value);
-                          if (resumeStatus) setResumeStatus(null);
-                        }}
-                      />
-                      <button type="submit" className="transit-resume-btn">
-                        Request resume
-                      </button>
-                    </form>
-                    <span
-                      className={`transit-resume-feedback${resumeStatus?.type === "error" ? " is-error" : ""}`}
-                    >
-                      {resumeStatus ? resumeStatus.text : "Company email required. No personal or school emails."}
-                    </span>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="transit-detail-head">
-                    <div className="transit-detail-title-wrap">
-                      {activeStation.lines.map((lid) => {
-                        const lineObj = LINES[lid];
-                        const bg = activeStation.type === "spark" ? "var(--transit-star)" : lineObj.cssVar;
-                        const label = activeStation.type === "spark" ? "Next" : lineObj.name;
-                        return (
-                          <span key={lid} className="transit-line-pill" style={{ background: bg }}>
-                            {label}
-                          </span>
-                        );
-                      })}
-                      <h2>{activeStation.fullTitle}</h2>
-                    </div>
-                    <span className="transit-detail-meta">{activeStation.meta}</span>
-                  </div>
-                  <p className="transit-detail-sub">{activeStation.subtitle}</p>
-                  <p className="transit-detail-desc">{activeStation.desc}</p>
-                </>
-              )}
+          {/* Initial empty state: no bottom divider panel, quiet CTA row that hides after interaction */}
+          {selectedType === "none" ? (
+            <div className="transit-empty-actions">
+              <button type="button" className="transit-tour-btn" onClick={startTour}>
+                Play walkthrough
+              </button>
+              <span className="transit-empty-note">or click any station to explore</span>
             </div>
-          </div>
+          ) : (
+            <div className="transit-detail" aria-live="polite">
+              <div key={detailKey} className="transit-detail-swap">
+                {selectedType === "line" && activeLine ? (
+                  <>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap">
+                        <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
+                          {activeLine.name}
+                        </span>
+                        <h2>{activeLine.name} Line</h2>
+                      </div>
+                      <div className="transit-detail-meta-wrap">
+                        <span className="transit-detail-meta">{activeLine.span}</span>
+                        {isTourActive ? (
+                          <button type="button" className="transit-tour-stop" onClick={stopTour}>
+                            Stop
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                    <p className="transit-detail-sub">{activeLine.subtitle}</p>
+                    <p className="transit-detail-desc">{activeLine.summary}</p>
+                  </>
+                ) : activeStation.id === "future" ? (
+                  <>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap">
+                        <span className="transit-line-pill" style={{ background: "var(--transit-star)" }}>
+                          Next
+                        </span>
+                        <h2>{activeStation.fullTitle}</h2>
+                      </div>
+                      <div className="transit-detail-meta-wrap">
+                        <span className="transit-detail-meta">{activeStation.meta}</span>
+                        {isTourActive ? (
+                          <button type="button" className="transit-tour-stop" onClick={stopTour}>
+                            Stop
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                    <p className="transit-detail-sub">{activeStation.subtitle}</p>
+                    <div className="transit-resume-row">
+                      <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
+                        <input
+                          type="email"
+                          className="transit-resume-input"
+                          placeholder="you@company.com"
+                          aria-label="Company email address"
+                          value={resumeEmail}
+                          onChange={(e) => {
+                            setResumeEmail(e.target.value);
+                            if (resumeStatus) setResumeStatus(null);
+                          }}
+                        />
+                        <button type="submit" className="transit-resume-btn">
+                          Request resume
+                        </button>
+                      </form>
+                      <span
+                        className={`transit-resume-feedback${resumeStatus?.type === "error" ? " is-error" : ""}`}
+                      >
+                        {resumeStatus ? resumeStatus.text : "Company email required. No personal or school emails."}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap">
+                        {activeStation.lines.map((lid) => {
+                          const lineObj = LINES[lid];
+                          const bg = activeStation.type === "spark" ? "var(--transit-star)" : lineObj.cssVar;
+                          const label = activeStation.type === "spark" ? "Next" : lineObj.name;
+                          return (
+                            <span key={lid} className="transit-line-pill" style={{ background: bg }}>
+                              {label}
+                            </span>
+                          );
+                        })}
+                        <h2>{activeStation.fullTitle}</h2>
+                      </div>
+                      <div className="transit-detail-meta-wrap">
+                        <span className="transit-detail-meta">{activeStation.meta}</span>
+                        {isTourActive ? (
+                          <button type="button" className="transit-tour-stop" onClick={stopTour}>
+                            Stop
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                    <p className="transit-detail-sub">{activeStation.subtitle}</p>
+                    <p className="transit-detail-desc">{activeStation.desc}</p>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* MOBILE: Vertical Transit Rail + Inline Accordion */}
