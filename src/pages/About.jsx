@@ -776,6 +776,28 @@ export default function About() {
                 strokeLinecap="round"
               />
 
+              {/* Subtle ambient train pulses gliding along each line only while idle */}
+              {selectedType === "none" && !isTourActive ? (
+                <g className="transit-ambient-trains" aria-hidden="true" pointerEvents="none">
+                  {[
+                    { id: "pm", dur: "8.5s", begin: "0s", color: "var(--transit-pm)", r: 4.5, halo: 9 },
+                    { id: "ds", dur: "12s", begin: "1.8s", color: "var(--transit-ds)", r: 4, halo: 8 },
+                    { id: "ed", dur: "10.5s", begin: "3.4s", color: "var(--transit-ed)", r: 4, halo: 8 },
+                  ].map((train) => (
+                    <g key={`train-${train.id}`}>
+                      <circle r={train.halo} fill={train.color} fillOpacity="0.22">
+                        <animateMotion path={TRACK_PATHS[train.id]} dur={train.dur} begin={train.begin} repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur={train.dur} begin={train.begin} repeatCount="indefinite" />
+                      </circle>
+                      <circle r={train.r} fill={train.color}>
+                        <animateMotion path={TRACK_PATHS[train.id]} dur={train.dur} begin={train.begin} repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur={train.dur} begin={train.begin} repeatCount="indefinite" />
+                      </circle>
+                    </g>
+                  ))}
+                </g>
+              ) : null}
+
               {/* Clickable Full-Name Line Pills (opaque backing so zero track bleed shows through) */}
               <g
                 className="transit-badge"
