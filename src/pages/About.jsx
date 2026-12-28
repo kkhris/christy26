@@ -1124,7 +1124,7 @@ export default function About() {
                 className="transit-footer-resume-link"
                 onClick={(e) => handleStationClick(e, "future")}
               >
-                <span>Request resume</span>
+                <span>Resume by email</span>
                 <ArrowIcon />
               </button>
             </div>
@@ -1137,13 +1137,13 @@ export default function About() {
                       <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
                         {activeLine.name}
                       </span>
-                      <span className="transit-detail-meta">{activeLine.span}</span>
                     </div>
                     <div className="transit-detail-head">
                       <div className="transit-detail-title-wrap">
                         <h2>{activeLine.name} Line</h2>
                         <span className="transit-detail-role">{activeLine.subtitle}</span>
                       </div>
+                      <span className="transit-detail-meta">{activeLine.span}</span>
                     </div>
                     <p className="transit-detail-desc">{activeLine.summary}</p>
                   </>
@@ -1153,13 +1153,13 @@ export default function About() {
                       <span className="transit-line-pill" style={{ background: "var(--transit-star)" }}>
                         Next
                       </span>
-                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <div className="transit-detail-head">
                       <div className="transit-detail-title-wrap">
                         <h2>{activeStation.fullTitle}</h2>
                         <span className="transit-detail-role">{activeStation.subtitle}</span>
                       </div>
+                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <div className="transit-resume-row">
                       <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
@@ -1201,13 +1201,13 @@ export default function About() {
                           </span>
                         ))}
                       </div>
-                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <div className="transit-detail-head">
                       <div className="transit-detail-title-wrap">
                         <h2>{activeStation.fullTitle}</h2>
                         <span className="transit-detail-role">{activeStation.subtitle}</span>
                       </div>
+                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <p className="transit-detail-desc">{activeStation.desc}</p>
                   </>
