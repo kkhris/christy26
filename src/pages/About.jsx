@@ -159,7 +159,16 @@ const STATIONS = [
     meta: "Vancouver, BC · Sep 2018 to May 2023",
     desc: (
       <>
-        My work was exhibited at{" "}
+        <a
+          className="case-inline-link"
+          href="https://www.instagram.com/kwai.pics/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          My work
+          <ArrowIcon />
+        </a>{" "}
+        was exhibited at{" "}
         <a
           className="case-inline-link"
           href="https://thepolygon.ca/exhibition/chester-fields-2019/"
