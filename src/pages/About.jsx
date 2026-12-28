@@ -47,7 +47,7 @@ const STATIONS = [
     order: 6,
     lines: ["pm", "ds"],
     mapLines: ["Blue", "Guardian"],
-    fullTitle: "Blue Guardian",
+    fullTitle: "Blue Guardian, AI Chatbot",
     subtitle: "Founding Product Designer",
     meta: "London, ON · Nov 2023–Jun 2024",
     desc: (
