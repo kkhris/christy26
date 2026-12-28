@@ -35,22 +35,21 @@ const LINES = {
 };
 
 const STATIONS = [
-  // Product & AI Line
+  // Product & AI Line (strictly chronological x left -> right)
   {
     id: "bg",
     order: 6,
     lines: ["pm", "ds"],
     mapLines: ["Blue", "Guardian"],
     fullTitle: "Blue Guardian",
-    subtitle: "Founding Product Designer · Generative AI",
+    subtitle: "Founding Product Designer",
     meta: "London, ON · Nov 2023 to Jun 2024",
-    desc: "Designed and launched a 0 to 1 generative AI wellness chatbot from blank canvas through engineering handoff and pre launch QA.",
-    x: 590,
+    desc: "Designed and launched a 0 to 1 generative AI wellness chatbot from blank canvas through engineering handoff and QA.",
+    x: 668,
     y: 136,
     interchangeToY: 192,
     labelPos: "top",
     type: "interchange",
-    links: [],
   },
   {
     id: "sunlife",
@@ -58,48 +57,75 @@ const STATIONS = [
     lines: ["pm"],
     mapLines: ["Sun Life"],
     fullTitle: "Sun Life",
-    subtitle: "Product Manager, Capstone · Financial Services",
+    subtitle: "Product Manager, Capstone",
     meta: "Waterloo, ON · Jan to Apr 2024",
-    desc: "First dedicated product management mandate with a major Canadian financial institution, focused on scoping, roadmapping, and stakeholder alignment.",
-    x: 672,
+    desc: "First dedicated product management project with a major Canadian financial institution, focused on scoping, roadmapping, and stakeholder alignment.",
+    x: 735,
     y: 108,
     labelPos: "top",
     type: "regular",
-    links: [],
   },
   {
     id: "accenture",
     order: 10,
     lines: ["pm", "ds"],
     mapLines: ["Accenture"],
-    fullTitle: "Accenture · Wildlight AI",
-    subtitle: "Sole Product Manager · 0 to 1 AI Launch",
+    fullTitle: "Accenture, Wildlight AI",
+    subtitle: "Product Manager",
     meta: "Vancouver, BC · Jan to Apr 2026",
-    desc: "Led a 6 person cross functional team to ship Wildlight AI in three months, featured live at Web Summit Vancouver 2026.",
-    x: 845,
+    desc: (
+      <>
+        Led a 6 person cross functional team as sole PM to ship Wildlight AI in three months, showcased at{" "}
+        <a className="case-inline-link" href="https://vancouver.websummit.com/" target="_blank" rel="noreferrer">
+          Web Summit Vancouver 2026
+          <ArrowIcon />
+        </a>
+        .
+      </>
+    ),
+    x: 900,
     y: 86,
     interchangeToY: 156,
     labelPos: "top",
     type: "interchange",
-    links: [{ label: "Web Summit Vancouver '26", href: "https://vancouver.websummit.com/" }],
   },
   {
     id: "ibm",
     order: 11,
     lines: ["pm"],
     mapLines: ["IBM"],
-    fullTitle: "IBM · Decision Intelligence",
-    subtitle: "Product Manager · Agentic AI & Business Automation",
+    fullTitle: "IBM, Decision Intelligence",
+    subtitle: "Product Manager",
     meta: "Markham, ON · May 2026 to Present",
-    desc: "Building enterprise AI decision tools featured in IBM's October 2026 release and IDC MarketScape Leader recognition, plus a weekly AI meeting workspace.",
-    x: 945,
+    desc: (
+      <>
+        Building enterprise AI decision tools featured in{" "}
+        <a
+          className="case-inline-link"
+          href="https://www.ibm.com/products/decision-intelligence"
+          target="_blank"
+          rel="noreferrer"
+        >
+          IBM&apos;s October 2026 release
+          <ArrowIcon />
+        </a>{" "}
+        and{" "}
+        <a
+          className="case-inline-link"
+          href="https://www.ibm.com/products/decision-intelligence"
+          target="_blank"
+          rel="noreferrer"
+        >
+          IDC MarketScape Leader
+          <ArrowIcon />
+        </a>{" "}
+        recognition, plus a weekly AI meeting workspace.
+      </>
+    ),
+    x: 968,
     y: 86,
     labelPos: "top",
     type: "current",
-    links: [
-      { label: "Oct '26 Release", href: "https://www.ibm.com/products/decision-intelligence" },
-      { label: "IDC MarketScape Leader", href: "https://www.ibm.com/products/decision-intelligence" },
-    ],
   },
   {
     id: "future",
@@ -109,15 +135,30 @@ const STATIONS = [
     fullTitle: "What comes next",
     subtitle: "Still unfolding",
     meta: "Open to conversations",
-    desc: "Currently on leave from UBC while building at IBM. Always happy to connect about AI product roles, design, or interesting problems.",
-    x: 1040,
+    desc: (
+      <>
+        Currently on leave from UBC while building at IBM. Reach out via{" "}
+        <a className="case-inline-link" href="mailto:lyuchristal@gmail.com">
+          Email
+          <ArrowIcon />
+        </a>{" "}
+        for a full resume or connect on{" "}
+        <a
+          className="case-inline-link"
+          href="https://www.linkedin.com/in/lyuchristal"
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn
+          <ArrowIcon />
+        </a>
+        .
+      </>
+    ),
+    x: 1046,
     y: 58,
     labelPos: "none",
     type: "spark",
-    links: [
-      { label: "Email for Resume", href: "mailto:lyuchristal@gmail.com" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/lyuchristal" },
-    ],
   },
 
   // Design & Research Line
@@ -127,14 +168,13 @@ const STATIONS = [
     lines: ["ds"],
     mapLines: ["KAVYAR"],
     fullTitle: "KAVYAR",
-    subtitle: "Published Editorial Photographer · Nearly 5 Years",
+    subtitle: "Published Photographer",
     meta: "Vancouver, BC · Sep 2018 to May 2023",
     desc: "Editorial photography published in international magazines including Marika Magazine (118k) and Shuba Magazine (106k).",
-    x: 225,
+    x: 190,
     y: 229,
     labelPos: "top",
     type: "regular",
-    links: [],
   },
   {
     id: "mybalto",
@@ -142,29 +182,27 @@ const STATIONS = [
     lines: ["ds"],
     mapLines: ["myBalto"],
     fullTitle: "The myBalto Foundation",
-    subtitle: "Product Designer · Pet & Veterinary FinTech",
+    subtitle: "Product Designer",
     meta: "San Diego, CA · May to Jul 2023",
     desc: "Designed consumer financial workflows and digital care tools at a California pet and veterinary FinTech startup.",
-    x: 438,
+    x: 530,
     y: 229,
     labelPos: "top",
     type: "regular",
-    links: [],
   },
   {
     id: "nus",
     order: 5,
     lines: ["ds"],
     mapLines: ["NUS-ISS"],
-    fullTitle: "National University of Singapore (ISS)",
-    subtitle: "Research Assistant · Digital Innovation & Design",
+    fullTitle: "National University of Singapore, ISS",
+    subtitle: "Research Assistant",
     meta: "Singapore · May to Aug 2023",
-    desc: "Worked at Singapore's top ranked university on user research for global blended learning programmes and built a learner analytics dashboard.",
-    x: 518,
+    desc: "Led user research for global blended learning programmes and built a learner analytics dashboard at Singapore's top ranked university.",
+    x: 598,
     y: 229,
     labelPos: "top",
     type: "regular",
-    links: [],
   },
   {
     id: "mediresource",
@@ -172,14 +210,13 @@ const STATIONS = [
     lines: ["ds"],
     mapLines: ["MediResource"],
     fullTitle: "MediResource Inc.",
-    subtitle: "Product Designer · Digital Health SaaS",
+    subtitle: "Product Designer",
     meta: "Toronto, ON · Jun to Dec 2024",
-    desc: "Full time contract product designer shipping digital health web products and scalable design components across patient and clinical tools.",
-    x: 728,
+    desc: "Contract product designer shipping digital health SaaS web products and scalable design components.",
+    x: 790,
     y: 192,
     labelPos: "bottom",
     type: "regular",
-    links: [],
   },
 
   // Education Line
@@ -189,14 +226,13 @@ const STATIONS = [
     lines: ["ed"],
     mapLines: ["University of", "Waterloo"],
     fullTitle: "University of Waterloo",
-    subtitle: "Top Canadian Tech & HCI University · Dean's Honors (3.9 / 4.0)",
+    subtitle: "Bachelor of Global Business & Digital Arts",
     meta: "Waterloo, ON · 2020 to 2024",
-    desc: "Bachelor of Global Business and Digital Arts (HCI), with a Diploma in Japanese Language including Tottori University summer immersion.",
-    x: 245,
+    desc: "Interaction Design and Business (HCI) with Dean's Honors (3.9 / 4.0) and a Diploma in Japanese Language, including Tottori University summer immersion.",
+    x: 300,
     y: 330,
     labelPos: "bottom",
     type: "regular",
-    links: [],
   },
   {
     id: "ntu",
@@ -204,14 +240,13 @@ const STATIONS = [
     lines: ["ed"],
     mapLines: ["Nanyang Technological", "University"],
     fullTitle: "Nanyang Technological University",
-    subtitle: "Top Ranked Asian University · Semester Abroad (ADM)",
+    subtitle: "Semester Abroad, School of Art, Design and Media",
     meta: "Singapore · Aug to Dec 2022",
-    desc: "Exchange semester at the School of Art, Design and Media studying Interactive Product Design, 3D Production, CAD, and Game Design.",
-    x: 445,
+    desc: "Exchange semester studying Interactive Product Design, 3D Production, Computer Aided Design, and Game Design.",
+    x: 470,
     y: 330,
     labelPos: "bottom",
     type: "regular",
-    links: [],
   },
   {
     id: "ubc",
@@ -219,14 +254,13 @@ const STATIONS = [
     lines: ["ed"],
     mapLines: ["University of", "British Columbia"],
     fullTitle: "The University of British Columbia",
-    subtitle: "Top Canadian Research University · GPA 4.10 / 4.33 · On Leave",
+    subtitle: "Master of Digital Media (On leave)",
     meta: "Vancouver, BC · 2025 to 2027",
-    desc: "Master of Digital Media at the Centre for Digital Media focusing on Product Management and HCI. Currently on leave while working at IBM.",
-    x: 765,
+    desc: "Product Management and Human Computer Interaction at the Centre for Digital Media (GPA 4.10 / 4.33), currently on leave while working at IBM.",
+    x: 840,
     y: 285,
     labelPos: "bottom",
     type: "regular",
-    links: [],
   },
 ];
 
@@ -358,7 +392,7 @@ export default function About() {
               {/* Education Line (Soft Cool Gray) */}
               <path
                 className="transit-track"
-                d="M 178 330 L 535 330 Q 553 330 566 317 L 585 298 Q 598 285 616 285 L 765 285"
+                d="M 244 330 L 660 330 Q 676 330 688 318 L 708 297 Q 720 285 738 285 L 840 285"
                 fill="none"
                 stroke="var(--transit-ed)"
                 strokeWidth="3.8"
@@ -368,9 +402,9 @@ export default function About() {
               />
               <line
                 className="transit-track"
-                x1="765"
+                x1="840"
                 y1="285"
-                x2="1055"
+                x2="1062"
                 y2="285"
                 stroke="var(--transit-ed)"
                 strokeWidth="3"
@@ -379,7 +413,7 @@ export default function About() {
                 strokeLinecap="round"
               />
               <text
-                x="945"
+                x="968"
                 y="307"
                 textAnchor="middle"
                 fill="var(--transit-muted)"
@@ -390,10 +424,10 @@ export default function About() {
                 on leave
               </text>
 
-              {/* Design & Research Line (Editorial Rose-Plum) */}
+              {/* Design & Research Line (Botanical Moss Green — Wood element) */}
               <path
                 className="transit-track"
-                d="M 152 229 L 522 229 Q 538 229 548 219 L 558 202 Q 568 192 584 192 L 764 192 Q 780 192 792 180 L 804 168 Q 816 156 832 156 L 845 156"
+                d="M 152 229 L 614 229 Q 628 229 637 219 L 644 202 Q 652 192 666 192 L 826 192 Q 840 192 852 180 L 864 168 Q 876 156 890 156 L 900 156"
                 fill="none"
                 stroke="var(--transit-ds)"
                 strokeWidth="3.8"
@@ -405,7 +439,7 @@ export default function About() {
               {/* Product & AI Main Bold Line (IBM Blue) */}
               <path
                 className="transit-track"
-                d="M 526 136 L 606 136 Q 620 136 630 126 L 637 118 Q 647 108 662 108 L 714 108 Q 728 108 738 98 L 740 96 Q 750 86 766 86 L 945 86"
+                d="M 604 136 L 680 136 Q 692 136 700 126 L 707 118 Q 715 108 728 108 L 784 108 Q 798 108 808 98 L 810 96 Q 820 86 836 86 L 968 86"
                 fill="none"
                 stroke="var(--transit-pm)"
                 strokeWidth="6"
@@ -417,7 +451,7 @@ export default function About() {
               {/* Dashed connector from IBM into Hollow Orange Star */}
               <path
                 className="transit-track"
-                d="M 945 86 L 976 86 Q 994 86 1008 74 L 1026 65"
+                d="M 968 86 L 992 86 Q 1008 86 1020 74 L 1032 65"
                 fill="none"
                 stroke="var(--transit-star)"
                 strokeWidth="3.8"
@@ -440,7 +474,7 @@ export default function About() {
                 <g className="transit-badge-inner">
                   {activeLineFilter === "pm" ? (
                     <rect
-                      x="421"
+                      x="498"
                       y="118"
                       width="112"
                       height="36"
@@ -449,8 +483,8 @@ export default function About() {
                       fillOpacity="0.18"
                     />
                   ) : null}
-                  <rect x="425" y="122" width="104" height="28" rx="4" fill="var(--transit-pm)" />
-                  <text x="477" y="140.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+                  <rect x="502" y="122" width="104" height="28" rx="4" fill="var(--transit-pm)" />
+                  <text x="554" y="140.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
                     Product &amp; AI
                   </text>
                 </g>
@@ -498,7 +532,7 @@ export default function About() {
                 <g className="transit-badge-inner">
                   {activeLineFilter === "ed" ? (
                     <rect
-                      x="88"
+                      x="154"
                       y="312"
                       width="94"
                       height="36"
@@ -507,8 +541,8 @@ export default function About() {
                       fillOpacity="0.18"
                     />
                   ) : null}
-                  <rect x="92" y="316" width="86" height="28" rx="4" fill="var(--transit-ed)" />
-                  <text x="135" y="334.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+                  <rect x="158" y="316" width="86" height="28" rx="4" fill="var(--transit-ed)" />
+                  <text x="201" y="334.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
                     Education
                   </text>
                 </g>
@@ -628,25 +662,13 @@ export default function About() {
                       </>
                     ) : s.type === "current" ? (
                       <>
-                        {isSelected ? (
-                          <circle
-                            cx={s.x}
-                            cy={s.y}
-                            r="14"
-                            fill="none"
-                            stroke="var(--transit-pm)"
-                            strokeWidth="1.6"
-                            strokeOpacity="0.6"
-                          />
-                        ) : (
-                          <circle
-                            cx={s.x}
-                            cy={s.y}
-                            r="13"
-                            fill="var(--transit-pm)"
-                            fillOpacity="0.1"
-                          />
-                        )}
+                        <circle
+                          cx={s.x}
+                          cy={s.y}
+                          r={isSelected ? 14 : 13}
+                          fill="var(--transit-pm)"
+                          fillOpacity={isSelected ? 0.14 : 0.08}
+                        />
                         <circle
                           className="transit-node-core"
                           cx={s.x}
@@ -669,32 +691,21 @@ export default function About() {
                         </text>
                       </>
                     ) : isSelected ? (
-                      <>
-                        <circle
-                          cx={s.x}
-                          cy={s.y}
-                          r="12.5"
-                          fill="none"
-                          stroke={primaryCol}
-                          strokeWidth="1.6"
-                          strokeOpacity="0.6"
-                        />
-                        <circle
-                          className="transit-node-core"
-                          cx={s.x}
-                          cy={s.y}
-                          r="7.5"
-                          fill={primaryCol}
-                          stroke="var(--bg)"
-                          strokeWidth="2"
-                        />
-                      </>
+                      <circle
+                        className="transit-node-core"
+                        cx={s.x}
+                        cy={s.y}
+                        r="8.5"
+                        fill={primaryCol}
+                        stroke="var(--bg)"
+                        strokeWidth="2.4"
+                      />
                     ) : (
                       <circle
                         className="transit-node-core"
                         cx={s.x}
                         cy={s.y}
-                        r="7.5"
+                        r="7"
                         fill="var(--bg)"
                         stroke={primaryCol}
                         strokeWidth="2.6"
@@ -739,9 +750,7 @@ export default function About() {
                   </div>
                   <span className="transit-detail-meta">{activeLine.span}</span>
                 </div>
-                <div className="transit-detail-sub-row">
-                  <p className="transit-detail-sub">{activeLine.subtitle}</p>
-                </div>
+                <p className="transit-detail-sub">{activeLine.subtitle}</p>
                 <p className="transit-detail-desc">{activeLine.summary}</p>
               </>
             ) : (
@@ -762,25 +771,7 @@ export default function About() {
                   </div>
                   <span className="transit-detail-meta">{activeStation.meta}</span>
                 </div>
-                <div className="transit-detail-sub-row">
-                  <p className="transit-detail-sub">{activeStation.subtitle}</p>
-                  {activeStation.links.length ? (
-                    <div className="transit-detail-links">
-                      {activeStation.links.map((item) => (
-                        <a
-                          key={item.label}
-                          className="case-inline-link"
-                          href={item.href}
-                          target={item.href.startsWith("mailto:") ? undefined : "_blank"}
-                          rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                        >
-                          {item.label}
-                          <ArrowIcon />
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
+                <p className="transit-detail-sub">{activeStation.subtitle}</p>
                 <p className="transit-detail-desc">{activeStation.desc}</p>
               </>
             )}
@@ -890,23 +881,7 @@ export default function About() {
                     {isOpen ? (
                       <div className="transit-m-expanded">
                         <div className="transit-m-expanded-meta">{s.meta}</div>
-                        <div>{s.desc}</div>
-                        {s.links.length ? (
-                          <div className="transit-m-expanded-links">
-                            {s.links.map((item) => (
-                              <a
-                                key={item.label}
-                                className="case-inline-link"
-                                href={item.href}
-                                target={item.href.startsWith("mailto:") ? undefined : "_blank"}
-                                rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                              >
-                                {item.label}
-                                <ArrowIcon />
-                              </a>
-                            ))}
-                          </div>
-                        ) : null}
+                        <div className="transit-m-expanded-desc">{s.desc}</div>
                       </div>
                     ) : null}
                   </div>
