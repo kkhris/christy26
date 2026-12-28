@@ -685,10 +685,7 @@ export default function About() {
   const pmOp = lineOpacity("pm");
   const dsOp = lineOpacity("ds");
   const edOp = lineOpacity("ed");
-  const futureOp =
-    selectedType === "none" || (selectedType === "station" && selectedId === "future")
-      ? 1
-      : 0.16;
+  const futureOp = selectedType === "line" && selectedId === "pm" ? 0.16 : 1;
   const detailKey = `${selectedType}-${selectedId}`;
 
   return (
@@ -1188,8 +1185,11 @@ export default function About() {
                         aria-hidden="true"
                       >
                         <path
-                          d="M 0 -13 C 1.6 -4.5, 4.5 -1.6, 13 0 C 4.5 1.6, 1.6 4.5, 0 13 C -1.6 4.5, -4.5 1.6, -13 0 C -4.5 -1.6, -1.6 -4.5, 0 -13 Z"
+                          d="M 0 -14 C 1.8 -4.8, 4.8 -1.8, 14 0 C 4.8 1.8, 1.8 4.8, 0 14 C -1.8 4.8, -4.8 1.8, -14 0 C -4.8 -1.8, -1.8 -4.8, 0 -14 Z"
                           fill="var(--transit-star)"
+                          stroke="var(--transit-star)"
+                          strokeWidth="1.2"
+                          strokeLinejoin="round"
                         />
                       </svg>
                     </div>
