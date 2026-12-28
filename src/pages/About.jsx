@@ -1130,84 +1130,86 @@ export default function About() {
             </div>
           ) : (
             <div className="transit-detail" aria-live="polite">
-              <div key={detailKey} className="transit-detail-swap transit-vbar-row">
+              <div key={detailKey} className="transit-detail-swap">
                 {selectedType === "line" && activeLine ? (
                   <>
-                    <span className="transit-vbars" aria-hidden="true">
-                      <span className="transit-vbar" style={{ background: activeLine.cssVar }} />
-                    </span>
-                    <div className="transit-vbar-content">
-                      <div className="transit-detail-head">
-                        <div className="transit-detail-title-wrap">
-                          <h2>{activeLine.name} Line</h2>
-                          <span className="transit-detail-role">{activeLine.subtitle}</span>
-                        </div>
-                        <span className="transit-detail-meta">{activeLine.span}</span>
-                      </div>
-                      <p className="transit-detail-desc">{activeLine.summary}</p>
+                    <div className="transit-detail-eyebrow">
+                      <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
+                        {activeLine.name}
+                      </span>
+                      <span className="transit-detail-meta">{activeLine.span}</span>
                     </div>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap">
+                        <h2>{activeLine.name} Line</h2>
+                        <span className="transit-detail-role">{activeLine.subtitle}</span>
+                      </div>
+                    </div>
+                    <p className="transit-detail-desc">{activeLine.summary}</p>
                   </>
                 ) : activeStation.id === "future" ? (
                   <>
-                    <span className="transit-vbars" aria-hidden="true">
-                      <span className="transit-vbar" style={{ background: "var(--transit-star)" }} />
-                    </span>
-                    <div className="transit-vbar-content">
-                      <div className="transit-detail-head">
-                        <div className="transit-detail-title-wrap">
-                          <h2>{activeStation.fullTitle}</h2>
-                          <span className="transit-detail-role">{activeStation.subtitle}</span>
-                        </div>
-                        <span className="transit-detail-meta">{activeStation.meta}</span>
+                    <div className="transit-detail-eyebrow">
+                      <span className="transit-line-pill" style={{ background: "var(--transit-star)" }}>
+                        Next
+                      </span>
+                      <span className="transit-detail-meta">{activeStation.meta}</span>
+                    </div>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap">
+                        <h2>{activeStation.fullTitle}</h2>
+                        <span className="transit-detail-role">{activeStation.subtitle}</span>
                       </div>
-                      <div className="transit-resume-row">
-                        <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
-                          <input
-                            type="email"
-                            className="transit-resume-input"
-                            placeholder="name@company.com"
-                            aria-label="Work email address"
-                            value={resumeEmail}
-                            onChange={(e) => {
-                              setResumeEmail(e.target.value);
-                              if (resumeStatus) setResumeStatus(null);
-                            }}
-                          />
-                          <button type="submit" className="transit-resume-btn">
-                            Send
-                          </button>
-                        </form>
-                        {resumeStatus ? (
-                          <span
-                            className={`transit-resume-feedback${resumeStatus.type === "error" ? " is-error" : ""}`}
-                          >
-                            {resumeStatus.text}
-                          </span>
-                        ) : null}
-                      </div>
+                    </div>
+                    <div className="transit-resume-row">
+                      <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
+                        <input
+                          type="email"
+                          className="transit-resume-input"
+                          placeholder="name@company.com"
+                          aria-label="Work email address"
+                          value={resumeEmail}
+                          onChange={(e) => {
+                            setResumeEmail(e.target.value);
+                            if (resumeStatus) setResumeStatus(null);
+                          }}
+                        />
+                        <button type="submit" className="transit-resume-btn">
+                          Send
+                        </button>
+                      </form>
+                      {resumeStatus ? (
+                        <span
+                          className={`transit-resume-feedback${resumeStatus.type === "error" ? " is-error" : ""}`}
+                        >
+                          {resumeStatus.text}
+                        </span>
+                      ) : null}
                     </div>
                   </>
                 ) : (
                   <>
-                    <span className="transit-vbars" aria-hidden="true">
-                      {activeStation.lines.map((lid) => (
-                        <span
-                          key={lid}
-                          className="transit-vbar"
-                          style={{ background: LINES[lid].cssVar }}
-                        />
-                      ))}
-                    </span>
-                    <div className="transit-vbar-content">
-                      <div className="transit-detail-head">
-                        <div className="transit-detail-title-wrap">
-                          <h2>{activeStation.fullTitle}</h2>
-                          <span className="transit-detail-role">{activeStation.subtitle}</span>
-                        </div>
-                        <span className="transit-detail-meta">{activeStation.meta}</span>
+                    <div className="transit-detail-eyebrow">
+                      <div className="transit-pill-group">
+                        {activeStation.lines.map((lid) => (
+                          <span
+                            key={lid}
+                            className="transit-line-pill"
+                            style={{ background: LINES[lid].cssVar }}
+                          >
+                            {LINES[lid].name}
+                          </span>
+                        ))}
                       </div>
-                      <p className="transit-detail-desc">{activeStation.desc}</p>
+                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap">
+                        <h2>{activeStation.fullTitle}</h2>
+                        <span className="transit-detail-role">{activeStation.subtitle}</span>
+                      </div>
+                    </div>
+                    <p className="transit-detail-desc">{activeStation.desc}</p>
                   </>
                 )}
               </div>
