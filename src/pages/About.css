@@ -275,10 +275,10 @@
   }
 }
 
-/* Bottom-right hyperlink aligned with copyright baseline when nothing is selected (locked to 112px so map never shifts) */
+/* Bottom-right hyperlink aligned with copyright baseline when nothing is selected (locked to 86px so map never shifts) */
 .transit-empty-footer {
   flex: none;
-  height: 112px;
+  height: 86px;
   box-sizing: border-box;
   display: flex;
   align-items: flex-end;
@@ -336,10 +336,10 @@
   transform: rotate(45deg) translateY(0.5px);
 }
 
-/* ==================== FULL-WIDTH FOOTER-ALIGNED DETAIL PANEL ==================== */
+/* ==================== FULL-WIDTH FOOTER-ALIGNED DETAIL PANEL (2-ROW + VERTICAL BAR) ==================== */
 .transit-detail {
   flex: none;
-  height: 112px;
+  height: 86px;
   box-sizing: border-box;
   padding-top: 20px;
   border-top: 1px solid var(--line);
@@ -349,33 +349,49 @@
   justify-content: flex-end;
 }
 
+.transit-vbar-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.transit-vbars {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 3px;
+  flex: none;
+  padding: 2px 0;
+}
+
+.transit-vbar {
+  width: 4px;
+  border-radius: 999px;
+  display: block;
+}
+
+.transit-vbar-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .transit-detail-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 24px;
-  min-height: 28px;
-  margin-bottom: 4px;
+  min-height: 26px;
+  margin-bottom: 6px;
 }
 
 .transit-detail-title-wrap {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
   min-width: 0;
-}
-
-.transit-line-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 9px;
-  border-radius: 4px;
-  color: #ffffff;
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 .transit-detail h2 {
@@ -385,8 +401,23 @@
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
+  flex: none;
+}
+
+.transit-detail-role {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 400;
+  color: rgba(51, 51, 51, 0.72);
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (prefers-color-scheme: dark) {
+  .transit-detail-role {
+    color: rgba(237, 237, 237, 0.74);
+  }
 }
 
 .transit-detail-meta {
@@ -396,17 +427,6 @@
   color: var(--transit-muted);
   white-space: nowrap;
   flex: none;
-}
-
-.transit-detail-sub {
-  margin: 0 0 5px;
-  font-size: 16px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .transit-detail-desc {
