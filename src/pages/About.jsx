@@ -685,6 +685,10 @@ export default function About() {
   const pmOp = lineOpacity("pm");
   const dsOp = lineOpacity("ds");
   const edOp = lineOpacity("ed");
+  const futureOp =
+    selectedType === "none" || (selectedType === "station" && selectedId === "future")
+      ? 1
+      : 0.16;
   const detailKey = `${selectedType}-${selectedId}`;
 
   return (
@@ -812,7 +816,7 @@ export default function About() {
                 fill="none"
                 stroke="var(--transit-star)"
                 strokeWidth="3.8"
-                strokeOpacity={pmOp * 0.88}
+                strokeOpacity={futureOp * 0.88}
                 strokeDasharray="5 6"
                 strokeLinecap="round"
               />
@@ -933,7 +937,7 @@ export default function About() {
               {STATIONS.map((s) => {
                 const isSelected = selectedType === "station" && selectedId === s.id;
                 const matchesLine = !activeLineFilter || s.lines.includes(activeLineFilter);
-                const groupOpacity = matchesLine ? 1 : 0.16;
+                const groupOpacity = s.id === "future" ? futureOp : matchesLine ? 1 : 0.16;
                 const primaryCol = LINES[s.lines[0]].cssVar;
 
                 if (s.type === "spark") {
@@ -1160,23 +1164,36 @@ export default function About() {
               <div key={detailKey} className="transit-detail-swap">
                 {selectedType === "line" && activeLine ? (
                   <>
-                    <div className="transit-detail-eyebrow">
-                      <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
-                        {activeLine.name}
-                      </span>
+                    <div className="transit-detail-head">
+                      <div className="transit-detail-title-wrap transit-detail-title-inline">
+                        <span
+                          className="transit-line-dot"
+                          style={{ background: activeLine.cssVar }}
+                          aria-hidden="true"
+                        />
+                        <h2>{activeLine.name}</h2>
+                      </div>
                       <span className="transit-detail-meta">{activeLine.span}</span>
                     </div>
                     <p className="transit-detail-desc">{activeLine.summary}</p>
                   </>
                 ) : activeStation.id === "future" ? (
                   <>
-                    <div className="transit-detail-eyebrow">
-                      <span className="transit-line-pill" style={{ background: "var(--transit-star)" }}>
-                        Next
-                      </span>
-                    </div>
                     <div className="transit-detail-head">
-                      <div className="transit-detail-title-wrap">
+                      <div className="transit-detail-title-wrap transit-detail-title-inline">
+                        <svg
+                          className="transit-future-diamond"
+                          viewBox="-16 -16 32 32"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M 0 -13 C 1.6 -4.5, 4.5 -1.6, 13 0 C 4.5 1.6, 1.6 4.5, 0 13 C -1.6 4.5, -4.5 1.6, -13 0 C -4.5 -1.6, -1.6 -4.5, 0 -13 Z"
+                            fill="var(--bg)"
+                            stroke="var(--transit-star)"
+                            strokeWidth="2.8"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
                         <h2>{activeStation.fullTitle}</h2>
                         {resumeStatus ? (
                           <span

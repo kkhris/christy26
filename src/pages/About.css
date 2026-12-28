@@ -392,6 +392,24 @@
   min-width: 0;
 }
 
+.transit-detail-title-inline {
+  align-items: center;
+  gap: 9px;
+}
+
+.transit-line-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.transit-future-diamond {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .transit-detail h2 {
   margin: 0;
   font-size: 20px;
