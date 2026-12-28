@@ -183,10 +183,6 @@
   .transit-detail-swap {
     animation: none;
   }
-
-  .transit-ambient-trains {
-    display: none;
-  }
 }
 
 /* ==================== PLAY / STOP TOUR CONTROL ==================== */

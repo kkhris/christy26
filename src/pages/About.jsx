@@ -690,11 +690,11 @@ export default function About() {
           <div className="transit-map-scroll">
             <svg
               className="transit-svg"
-              viewBox="0 0 1100 400"
+              viewBox="0 0 1100 408"
               role="img"
               aria-label="Chronological career and education transit map"
             >
-              <rect x="0" y="0" width="1100" height="400" fill="transparent" onClick={handleCanvasClick} />
+              <rect x="0" y="0" width="1100" height="408" fill="transparent" onClick={handleCanvasClick} />
 
               {/* Education Line (Soft Cool Gray) */}
               <path
@@ -776,27 +776,46 @@ export default function About() {
                 strokeLinecap="round"
               />
 
-              {/* Subtle ambient train pulses gliding along each line only while idle */}
-              {selectedType === "none" && !isTourActive ? (
-                <g className="transit-ambient-trains" aria-hidden="true" pointerEvents="none">
-                  {[
-                    { id: "pm", dur: "8.5s", begin: "0s", color: "var(--transit-pm)", r: 4.5, halo: 9 },
-                    { id: "ds", dur: "12s", begin: "1.8s", color: "var(--transit-ds)", r: 4, halo: 8 },
-                    { id: "ed", dur: "10.5s", begin: "3.4s", color: "var(--transit-ed)", r: 4, halo: 8 },
-                  ].map((train) => (
-                    <g key={`train-${train.id}`}>
-                      <circle r={train.halo} fill={train.color} fillOpacity="0.22">
-                        <animateMotion path={TRACK_PATHS[train.id]} dur={train.dur} begin={train.begin} repeatCount="indefinite" />
-                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur={train.dur} begin={train.begin} repeatCount="indefinite" />
-                      </circle>
-                      <circle r={train.r} fill={train.color}>
-                        <animateMotion path={TRACK_PATHS[train.id]} dur={train.dur} begin={train.begin} repeatCount="indefinite" />
-                        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur={train.dur} begin={train.begin} repeatCount="indefinite" />
-                      </circle>
-                    </g>
-                  ))}
-                </g>
-              ) : null}
+              {/* Ultra-thin chronological year ruler aligned with station dates */}
+              <g className="transit-year-ruler" aria-hidden="true" pointerEvents="none">
+                <line
+                  x1="152"
+                  y1="382"
+                  x2="1046"
+                  y2="382"
+                  stroke="var(--line)"
+                  strokeWidth="1"
+                />
+                {[
+                  { year: "2018", x: 190 },
+                  { year: "2020", x: 300 },
+                  { year: "2022", x: 470 },
+                  { year: "2024", x: 735 },
+                  { year: "2026", x: 900 },
+                ].map((tick) => (
+                  <g key={tick.year}>
+                    <line
+                      x1={tick.x}
+                      y1="378"
+                      x2={tick.x}
+                      y2="386"
+                      stroke="var(--line)"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={tick.x}
+                      y="398"
+                      textAnchor="middle"
+                      fill="var(--transit-muted)"
+                      fillOpacity="0.68"
+                      fontSize="11.5"
+                      fontWeight="500"
+                    >
+                      {tick.year}
+                    </text>
+                  </g>
+                ))}
+              </g>
 
               {/* Clickable Full-Name Line Pills (opaque backing so zero track bleed shows through) */}
               <g
