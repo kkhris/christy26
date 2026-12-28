@@ -360,12 +360,12 @@ function findClosestPathLength(pathEl, targetX, targetY) {
 }
 
 const TOUR_STEPS = [
-  { type: "line", id: "pm", ms: 2600 },
-  { type: "line", id: "ds", ms: 2600 },
-  { type: "line", id: "ed", ms: 2600 },
+  { type: "line", id: "pm", ms: 3800 },
+  { type: "line", id: "ds", ms: 3800 },
+  { type: "line", id: "ed", ms: 3800 },
   ...STATIONS.slice()
     .sort((a, b) => a.order - b.order)
-    .map((s) => ({ type: "station", id: s.id, ms: s.id === "future" ? 0 : 2400 })),
+    .map((s) => ({ type: "station", id: s.id, ms: s.id === "future" ? 0 : 3400 })),
 ];
 
 export default function About() {
@@ -392,6 +392,7 @@ export default function About() {
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeStatus, setResumeStatus] = useState(null); // { type: "error" | "success", text }
   const [tourIndex, setTourIndex] = useState(-1); // -1 = inactive
+  const [tourPaused, setTourPaused] = useState(false);
 
   const isTourActive = tourIndex >= 0;
 
@@ -428,6 +429,7 @@ export default function About() {
       clearTimeout(tourTimerRef.current);
       tourTimerRef.current = null;
     }
+    setTourPaused(false);
     setTourIndex(-1);
   };
 
@@ -449,7 +451,7 @@ export default function About() {
     const endLen = findClosestPathLength(pathEl, toStation.x, toStation.y);
     const startPt = pathEl.getPointAtLength(startLen);
     const distance = Math.abs(endLen - startLen);
-    const duration = Math.min(460, Math.max(260, distance * 0.9));
+    const duration = Math.min(780, Math.max(520, distance * 1.4));
     const startTime = performance.now();
 
     setTravelState({
@@ -462,8 +464,8 @@ export default function About() {
     const tick = (now) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
-      // Cubic ease-out
-      const eased = 1 - (1 - t) ** 3;
+      // Soft sine ease-in-out for a gentler glide
+      const eased = -(Math.cos(Math.PI * t) - 1) / 2;
       const pt = pathEl.getPointAtLength(startLen + (endLen - startLen) * eased);
 
       if (travelerRef.current) {
@@ -475,7 +477,6 @@ export default function About() {
         animFrameRef.current = requestAnimationFrame(tick);
       } else {
         animFrameRef.current = null;
-        // Keep the traveler dot parked right on top of the arrived node (zero unmount flicker)
         if (travelerRef.current) {
           travelerRef.current.setAttribute("cx", toStation.x.toFixed(2));
           travelerRef.current.setAttribute("cy", toStation.y.toFixed(2));
@@ -490,6 +491,7 @@ export default function About() {
     if (tourIndex < 0) return undefined;
     const step = TOUR_STEPS[tourIndex];
     if (!step) {
+      setTourPaused(false);
       setTourIndex(-1);
       return undefined;
     }
@@ -513,11 +515,13 @@ export default function About() {
       }
     }
 
+    if (tourPaused) return undefined;
+
     if (!step.ms) {
-      // Final step reached (orange star): keep panel open, clear tour active flag
       tourTimerRef.current = setTimeout(() => {
+        setTourPaused(false);
         setTourIndex(-1);
-      }, 400);
+      }, 600);
       return () => clearTimeout(tourTimerRef.current);
     }
 
@@ -528,12 +532,17 @@ export default function About() {
     return () => {
       if (tourTimerRef.current) clearTimeout(tourTimerRef.current);
     };
-  }, [tourIndex]);
+  }, [tourIndex, tourPaused]);
 
   const startTour = () => {
     stopTravel();
     prevStationRef.current = null;
+    setTourPaused(false);
     setTourIndex(0);
+  };
+
+  const toggleTourPause = () => {
+    setTourPaused((p) => !p);
   };
 
   const activeLineFilter = selectedType === "line" ? selectedId : null;
@@ -645,6 +654,42 @@ export default function About() {
       <div className={bodyClassName} style={revealStyle}>
         {/* DESKTOP: Horizontal MTR Transit Map */}
         <section className="transit-desktop" aria-label="Experience transit map">
+          {isTourActive ? (
+            <div className="transit-player" role="region" aria-label="Tour playback controls">
+              <button
+                type="button"
+                className="transit-player-btn"
+                onClick={toggleTourPause}
+                aria-label={tourPaused ? "Resume tour" : "Pause tour"}
+              >
+                {tourPaused ? (
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M2 1.2 L8.8 5 L2 8.8 Z" fill="currentColor" />
+                  </svg>
+                ) : (
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <rect x="1.8" y="1.4" width="2.3" height="7.2" rx="0.6" fill="currentColor" />
+                    <rect x="5.9" y="1.4" width="2.3" height="7.2" rx="0.6" fill="currentColor" />
+                  </svg>
+                )}
+                <span>{tourPaused ? "Resume" : "Pause"}</span>
+              </button>
+              <button
+                type="button"
+                className="transit-player-btn"
+                onClick={stopTour}
+                aria-label="Stop tour"
+              >
+                <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">
+                  <rect x="1" y="1" width="7" height="7" rx="1" fill="currentColor" />
+                </svg>
+                <span>Stop</span>
+              </button>
+              <span className="transit-player-step">
+                {tourIndex + 1} / {TOUR_STEPS.length}
+              </span>
+            </div>
+          ) : null}
           <div className="transit-map-scroll">
             <svg
               className="transit-svg"
@@ -820,6 +865,30 @@ export default function About() {
                     Education
                   </text>
                 </g>
+              </g>
+
+              {/* Opaque backing knockouts so dimmed circles, IBM NOW dot, and star never reveal tracks behind them */}
+              <g aria-hidden="true" pointerEvents="none">
+                {STATIONS.map((s) => {
+                  if (s.type === "interchange") return null;
+                  if (s.type === "spark") {
+                    return (
+                      <g key={`ko-${s.id}`} transform={`translate(${s.x}, ${s.y})`}>
+                        <path
+                          d="M 0 -16 C 1.8 -5.4, 5.4 -1.8, 16 0 C 5.4 1.8, 1.8 5.4, 0 16 C -1.8 5.4, -5.4 1.8, -16 0 C -5.4 -1.8, -1.8 -5.4, 0 -16 Z"
+                          fill="var(--bg)"
+                          stroke="var(--bg)"
+                          strokeWidth="3.5"
+                          strokeLinejoin="round"
+                        />
+                      </g>
+                    );
+                  }
+                  if (s.type === "current") {
+                    return <circle key={`ko-${s.id}`} cx={s.x} cy={s.y} r="13.5" fill="var(--bg)" />;
+                  }
+                  return <circle key={`ko-${s.id}`} cx={s.x} cy={s.y} r="8.2" fill="var(--bg)" />;
+                })}
               </g>
 
               {/* Stations */}
@@ -1029,13 +1098,16 @@ export default function About() {
             </svg>
           </div>
 
-          {/* Initial empty state: no bottom divider panel, quiet CTA row that hides after interaction */}
+          {/* Initial empty state: left-aligned calm pill player row aligned with bottom baseline */}
           {selectedType === "none" ? (
             <div className="transit-empty-actions">
               <button type="button" className="transit-tour-btn" onClick={startTour}>
-                Play walkthrough
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M2 1.2 L8.8 5 L2 8.8 Z" fill="currentColor" />
+                </svg>
+                <span>Play tour</span>
               </button>
-              <span className="transit-empty-note">or click any station to explore</span>
+              <span className="transit-empty-note">or click any stop on the map</span>
             </div>
           ) : (
             <div className="transit-detail" aria-live="polite">
@@ -1049,14 +1121,7 @@ export default function About() {
                         </span>
                         <h2>{activeLine.name} Line</h2>
                       </div>
-                      <div className="transit-detail-meta-wrap">
-                        <span className="transit-detail-meta">{activeLine.span}</span>
-                        {isTourActive ? (
-                          <button type="button" className="transit-tour-stop" onClick={stopTour}>
-                            Stop
-                          </button>
-                        ) : null}
-                      </div>
+                      <span className="transit-detail-meta">{activeLine.span}</span>
                     </div>
                     <p className="transit-detail-sub">{activeLine.subtitle}</p>
                     <p className="transit-detail-desc">{activeLine.summary}</p>
@@ -1070,14 +1135,7 @@ export default function About() {
                         </span>
                         <h2>{activeStation.fullTitle}</h2>
                       </div>
-                      <div className="transit-detail-meta-wrap">
-                        <span className="transit-detail-meta">{activeStation.meta}</span>
-                        {isTourActive ? (
-                          <button type="button" className="transit-tour-stop" onClick={stopTour}>
-                            Stop
-                          </button>
-                        ) : null}
-                      </div>
+                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <p className="transit-detail-sub">{activeStation.subtitle}</p>
                     <div className="transit-resume-row">
@@ -1120,14 +1178,7 @@ export default function About() {
                         })}
                         <h2>{activeStation.fullTitle}</h2>
                       </div>
-                      <div className="transit-detail-meta-wrap">
-                        <span className="transit-detail-meta">{activeStation.meta}</span>
-                        {isTourActive ? (
-                          <button type="button" className="transit-tour-stop" onClick={stopTour}>
-                            Stop
-                          </button>
-                        ) : null}
-                      </div>
+                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <p className="transit-detail-sub">{activeStation.subtitle}</p>
                     <p className="transit-detail-desc">{activeStation.desc}</p>
