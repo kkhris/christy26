@@ -280,7 +280,7 @@ const STATIONS = [
     fullTitle: "The University of British Columbia",
     subtitle: "Master of Digital Media (On leave)",
     meta: "Vancouver, BC · 2025 to 2027",
-    desc: "Specialized in product management and human-computer interaction. Currently taking a break from a five-figure tuition.",
+    desc: "Product Management & Human Computer Interaction. Taking a break from 5 figure tuition.",
     x: 840,
     y: 285,
     labelPos: "bottom",
