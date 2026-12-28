@@ -913,6 +913,7 @@ export default function About() {
                         </g>
                         <g className="transit-star-inner">
                           <path
+                            className="transit-star-path"
                             d="M 0 -16 C 1.8 -5.4, 5.4 -1.8, 16 0 C 5.4 1.8, 1.8 5.4, 0 16 C -1.8 5.4, -5.4 1.8, -16 0 C -5.4 -1.8, -1.8 -5.4, 0 -16 Z"
                             fill={isSelected ? "var(--transit-star)" : "var(--bg)"}
                             stroke="var(--transit-star)"
@@ -959,19 +960,18 @@ export default function About() {
 
                     {s.type === "interchange" ? (
                       <>
-                        {isSelected ? (
-                          <rect
-                            x={s.x - 16}
-                            y={pillTop - 5}
-                            width="32"
-                            height={pillH + 10}
-                            rx="16"
-                            fill="var(--text)"
-                            fillOpacity="0.08"
-                          />
-                        ) : null}
+                        <rect
+                          className={`transit-hover-halo${isSelected ? " is-selected" : ""}`}
+                          x={s.x - 16}
+                          y={pillTop - 5}
+                          width="32"
+                          height={pillH + 10}
+                          rx="16"
+                          fill="var(--text)"
+                        />
                         <g className="transit-node-core">
                           <rect
+                            className="transit-node-outline"
                             x={s.x - 11}
                             y={pillTop}
                             width="22"
@@ -997,11 +997,11 @@ export default function About() {
                     ) : s.type === "current" ? (
                       <>
                         <circle
+                          className={`transit-current-halo${isSelected ? " is-selected" : ""}`}
                           cx={s.x}
                           cy={s.y}
-                          r={isSelected ? 14 : 13}
+                          r={isSelected ? 15 : 14}
                           fill="var(--transit-pm)"
-                          fillOpacity={isSelected ? 0.14 : 0.08}
                         />
                         <circle
                           className="transit-node-core"
@@ -1027,7 +1027,14 @@ export default function About() {
                     ) : (
                       <>
                         <circle
-                          className="transit-node-core"
+                          className="transit-hover-halo is-regular"
+                          cx={s.x}
+                          cy={s.y}
+                          r="14"
+                          fill={primaryCol}
+                        />
+                        <circle
+                          className="transit-node-core transit-node-outline"
                           cx={s.x}
                           cy={s.y}
                           r="7"
