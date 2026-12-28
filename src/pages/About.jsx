@@ -250,9 +250,23 @@ const STATIONS = [
     lines: ["ed"],
     mapLines: ["Nanyang Technological", "University"],
     fullTitle: "Nanyang Technological University",
-    subtitle: "Semester Abroad, School of Art, Design and Media",
+    subtitle: "Semester Abroad",
     meta: "Singapore · Aug to Dec 2022",
-    desc: "Exchange term exploring Interactive Product Design, 3D Production, CAD, and Game Design across ADM studio courses.",
+    desc: (
+      <>
+        Explored 3D modeling and game design long enough to cross them off the list.{" "}
+        <a
+          className="case-inline-link"
+          href="https://sage-rook-c0d.notion.site/Life-in-Singapore-be-like-dc92a1dba36d45399cfd8741c4ea8a07"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Wrote about it
+          <ArrowIcon />
+        </a>
+        .
+      </>
+    ),
     x: 470,
     y: 330,
     labelPos: "bottom",
