@@ -1164,13 +1164,15 @@ export default function About() {
               <div key={detailKey} className="transit-detail-swap">
                 {selectedType === "line" && activeLine ? (
                   <>
+                    <div className="transit-detail-eyebrow">
+                      <span
+                        className="transit-line-swatch"
+                        style={{ background: activeLine.cssVar }}
+                        aria-hidden="true"
+                      />
+                    </div>
                     <div className="transit-detail-head">
-                      <div className="transit-detail-title-wrap transit-detail-title-inline">
-                        <span
-                          className="transit-line-dot"
-                          style={{ background: activeLine.cssVar }}
-                          aria-hidden="true"
-                        />
+                      <div className="transit-detail-title-wrap">
                         <h2>{activeLine.name}</h2>
                       </div>
                       <span className="transit-detail-meta">{activeLine.span}</span>
@@ -1179,21 +1181,23 @@ export default function About() {
                   </>
                 ) : activeStation.id === "future" ? (
                   <>
+                    <div className="transit-detail-eyebrow">
+                      <svg
+                        className="transit-future-diamond"
+                        viewBox="-16 -16 32 32"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M 0 -13 C 1.6 -4.5, 4.5 -1.6, 13 0 C 4.5 1.6, 1.6 4.5, 0 13 C -1.6 4.5, -4.5 1.6, -13 0 C -4.5 -1.6, -1.6 -4.5, 0 -13 Z"
+                          fill="var(--bg)"
+                          stroke="var(--transit-star)"
+                          strokeWidth="2.8"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
                     <div className="transit-detail-head">
-                      <div className="transit-detail-title-wrap transit-detail-title-inline">
-                        <svg
-                          className="transit-future-diamond"
-                          viewBox="-16 -16 32 32"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M 0 -13 C 1.6 -4.5, 4.5 -1.6, 13 0 C 4.5 1.6, 1.6 4.5, 0 13 C -1.6 4.5, -4.5 1.6, -13 0 C -4.5 -1.6, -1.6 -4.5, 0 -13 Z"
-                            fill="var(--bg)"
-                            stroke="var(--transit-star)"
-                            strokeWidth="2.8"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <div className="transit-detail-title-wrap">
                         <h2>{activeStation.fullTitle}</h2>
                         {resumeStatus ? (
                           <span
