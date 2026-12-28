@@ -50,7 +50,7 @@ const STATIONS = [
     fullTitle: "Blue Guardian",
     subtitle: "Founding Product Designer",
     meta: "London, ON · Nov 2023–Jun 2024",
-    desc: "Took a generative AI wellness chatbot 0 to 1 from blank canvas to launch, reaching 300+ users across 3+ conversation modes.",
+    desc: "Led the design of a mental health AI chatbot from first prototype to launch, reaching 300+ users.",
     x: 668,
     y: 136,
     interchangeToY: 192,
