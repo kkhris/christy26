@@ -690,11 +690,11 @@ export default function About() {
           <div className="transit-map-scroll">
             <svg
               className="transit-svg"
-              viewBox="0 0 1100 408"
+              viewBox="0 0 1100 400"
               role="img"
               aria-label="Chronological career and education transit map"
             >
-              <rect x="0" y="0" width="1100" height="408" fill="transparent" onClick={handleCanvasClick} />
+              <rect x="0" y="0" width="1100" height="400" fill="transparent" onClick={handleCanvasClick} />
 
               {/* Education Line (Soft Cool Gray) */}
               <path
@@ -775,47 +775,6 @@ export default function About() {
                 strokeDasharray="5 6"
                 strokeLinecap="round"
               />
-
-              {/* Ultra-thin chronological year ruler aligned with station dates */}
-              <g className="transit-year-ruler" aria-hidden="true" pointerEvents="none">
-                <line
-                  x1="152"
-                  y1="382"
-                  x2="1046"
-                  y2="382"
-                  stroke="var(--line)"
-                  strokeWidth="1"
-                />
-                {[
-                  { year: "2018", x: 190 },
-                  { year: "2020", x: 300 },
-                  { year: "2022", x: 470 },
-                  { year: "2024", x: 735 },
-                  { year: "2026", x: 900 },
-                ].map((tick) => (
-                  <g key={tick.year}>
-                    <line
-                      x1={tick.x}
-                      y1="378"
-                      x2={tick.x}
-                      y2="386"
-                      stroke="var(--line)"
-                      strokeWidth="1"
-                    />
-                    <text
-                      x={tick.x}
-                      y="398"
-                      textAnchor="middle"
-                      fill="var(--transit-muted)"
-                      fillOpacity="0.68"
-                      fontSize="11.5"
-                      fontWeight="500"
-                    >
-                      {tick.year}
-                    </text>
-                  </g>
-                ))}
-              </g>
 
               {/* Clickable Full-Name Line Pills (opaque backing so zero track bleed shows through) */}
               <g
