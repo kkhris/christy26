@@ -722,16 +722,6 @@ export default function About() {
                 strokeDasharray="6 7"
                 strokeLinecap="round"
               />
-              <path
-                className="transit-track"
-                d="M 1057 279.5 L 1064.5 285 L 1057 290.5"
-                fill="none"
-                stroke="var(--transit-ed)"
-                strokeWidth="2.4"
-                strokeOpacity={edOp * 0.65}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
               <text
                 x="968"
                 y="307"
@@ -1109,53 +1099,6 @@ export default function About() {
                   pointerEvents="none"
                 />
               ) : null}
-
-              {/* Minimal MTR-style legend in bottom-left open space */}
-              <g className="transit-mini-legend" aria-hidden="true" pointerEvents="none">
-                <g transform="translate(18, 321)">
-                  <rect
-                    x="0"
-                    y="0"
-                    width="11"
-                    height="19"
-                    rx="5.5"
-                    fill="var(--bg)"
-                    stroke="var(--text)"
-                    strokeWidth="1.4"
-                  />
-                  <circle cx="5.5" cy="5.5" r="2.2" fill="var(--transit-pm)" />
-                  <circle cx="5.5" cy="13.5" r="2.1" fill="var(--transit-ds)" />
-                  <text
-                    x="20"
-                    y="13.5"
-                    fill="var(--transit-muted)"
-                    fontSize="12"
-                    fontWeight="500"
-                  >
-                    Interchange
-                  </text>
-                </g>
-                <g transform="translate(18, 353)">
-                  <g transform="translate(5.5, 8)">
-                    <path
-                      d="M 0 -7 C 0.8 -2.3, 2.3 -0.8, 7 0 C 2.3 0.8, 0.8 2.3, 0 7 C -0.8 2.3, -2.3 0.8, -7 0 C -2.3 -0.8, -0.8 -2.3, 0 -7 Z"
-                      fill="var(--bg)"
-                      stroke="var(--transit-star)"
-                      strokeWidth="1.8"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                  <text
-                    x="20"
-                    y="12"
-                    fill="var(--transit-muted)"
-                    fontSize="12"
-                    fontWeight="500"
-                  >
-                    What&apos;s next
-                  </text>
-                </g>
-              </g>
             </svg>
           </div>
 
