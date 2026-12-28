@@ -393,6 +393,7 @@ export default function About() {
   const [resumeStatus, setResumeStatus] = useState(null); // { type: "error" | "success", text }
   const [tourIndex, setTourIndex] = useState(-1); // -1 = inactive
   const [suppressStopHover, setSuppressStopHover] = useState(false);
+  const [layoutMode, setLayoutMode] = useState("opt1"); // temporary preview toggle: "opt1" | "opt2"
 
   const isTourActive = tourIndex >= 0;
 
@@ -670,7 +671,7 @@ export default function About() {
                 </svg>
                 <span>Stop</span>
               </button>
-            ) : (
+            ) : layoutMode === "opt1" ? (
               <>
                 <button
                   type="button"
@@ -685,7 +686,31 @@ export default function About() {
                 </button>
                 <span className="transit-tour-hint">or click any stop to explore</span>
               </>
-            )}
+            ) : null}
+          </div>
+
+          {/* Temporary preview toggle for comparing Option 1 vs Option 2 */}
+          <div className="transit-preview-switch" role="group" aria-label="Layout comparison toggle">
+            <button
+              type="button"
+              className={`transit-preview-btn${layoutMode === "opt1" ? " is-active" : ""}`}
+              onClick={() => {
+                handleStopTourClick();
+                setLayoutMode("opt1");
+              }}
+            >
+              Option 1
+            </button>
+            <button
+              type="button"
+              className={`transit-preview-btn${layoutMode === "opt2" ? " is-active" : ""}`}
+              onClick={() => {
+                handleStopTourClick();
+                setLayoutMode("opt2");
+              }}
+            >
+              Option 2
+            </button>
           </div>
           <div className="transit-map-scroll">
             <svg
@@ -1102,9 +1127,30 @@ export default function About() {
             </svg>
           </div>
 
-          {/* Bottom area: completely empty on initial load (reserves space so map never shifts) */}
+          {/* Bottom area: Option 1 (hairline + 1-line summary) vs Option 2 (bottom-aligned Play tour) */}
           {selectedType === "none" ? (
-            <div className="transit-empty-spacer" aria-hidden="true" />
+            layoutMode === "opt1" ? (
+              <div className="transit-detail is-summary" aria-live="polite">
+                <p className="transit-detail-desc">
+                  Product Manager at IBM, previously design and research across Canada and Singapore.
+                </p>
+              </div>
+            ) : (
+              <div className="transit-bottom-cta">
+                <button
+                  type="button"
+                  className="transit-tour-control"
+                  onClick={startTour}
+                  aria-label="Play guided tour of the map"
+                >
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
+                  </svg>
+                  <span>Play tour</span>
+                </button>
+                <span className="transit-tour-hint">or click any stop to explore</span>
+              </div>
+            )
           ) : (
             <div className="transit-detail" aria-live="polite">
               <div key={detailKey} className="transit-detail-swap">
