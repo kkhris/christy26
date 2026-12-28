@@ -309,15 +309,17 @@
   outline: none;
 }
 
-.transit-right-arrow {
-  display: inline-block;
-  font-weight: 500;
+.transit-footer-resume-link .arrow-icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  transform: rotate(45deg) translateY(0.5px);
   transition: transform 180ms ease;
 }
 
-.transit-footer-resume-link:hover .transit-right-arrow,
-.transit-footer-resume-link:focus-visible .transit-right-arrow {
-  transform: translateX(3px);
+.transit-footer-resume-link:hover .arrow-icon,
+.transit-footer-resume-link:focus-visible .arrow-icon {
+  transform: translateX(3px) rotate(45deg) translateY(0.5px);
 }
 
 /* ==================== FULL-WIDTH FOOTER-ALIGNED DETAIL PANEL ==================== */

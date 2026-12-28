@@ -1111,7 +1111,7 @@ export default function About() {
                 onClick={(e) => handleStationClick(e, "future")}
               >
                 <span>Request resume</span>
-                <span className="transit-right-arrow" aria-hidden="true">→</span>
+                <ArrowIcon />
               </button>
             </div>
           ) : (
