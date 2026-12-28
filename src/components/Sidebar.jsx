@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { RESUME_URL } from "../constants/site";
 import ArrowIcon from "./ArrowIcon";
 
 export default function Sidebar() {
@@ -9,7 +8,6 @@ export default function Sidebar() {
   const [isMobileNavVisible, setIsMobileNavVisible] = useState(true);
   const isWorkActive = pathname === "/" || pathname.startsWith("/projects/");
   const isAboutActive = pathname === "/about" || pathname === "/about/";
-  const isResumeActive = pathname === "/resume" || pathname === "/resume/";
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -89,15 +87,6 @@ export default function Sidebar() {
         <NavLink to="/about" className={isAboutActive ? "is-active" : undefined}>
           About
         </NavLink>
-        <a
-          href={RESUME_URL}
-          target="_blank"
-          rel="noreferrer"
-          className={isResumeActive ? "nav-link-external is-active" : "nav-link-external"}
-        >
-          <span className="nav-label">Resume</span>
-          <ArrowIcon />
-        </a>
       </nav>
 
       <div className="contact">

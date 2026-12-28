@@ -87,16 +87,6 @@
   transition: opacity 220ms ease;
 }
 
-.transit-hint {
-  margin: 0 0 12px;
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 400;
-  color: var(--transit-muted);
-  text-align: center;
-  letter-spacing: 0.01em;
-}
-
 @keyframes transitDetailFade {
   from {
     opacity: 0;
@@ -216,23 +206,92 @@
   font-size: inherit;
   font-weight: 500;
   color: var(--text);
-  padding-bottom: 2px;
+  padding-bottom: 0;
+  text-decoration: none;
 }
 
 .transit-detail-desc .case-inline-link::after {
-  opacity: 0.25;
-  height: 2px;
+  opacity: 0;
+  height: 0;
+  content: none;
 }
 
-.transit-detail-desc .case-inline-link:hover::after,
-.transit-detail-desc .case-inline-link:focus-visible::after {
-  opacity: 1;
+.transit-detail-desc .case-inline-link:hover,
+.transit-detail-desc .case-inline-link:focus-visible {
+  opacity: 0.65;
 }
 
 .transit-detail-desc .case-inline-link .arrow-icon {
   width: 14px;
   height: 14px;
   transform: translateY(2px);
+}
+
+.transit-resume-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.transit-resume-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transit-resume-input {
+  width: 240px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.transit-resume-input:focus {
+  border-color: var(--text);
+}
+
+.transit-resume-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--transit-star);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 160ms ease;
+}
+
+.transit-resume-btn:hover {
+  opacity: 0.88;
+}
+
+.transit-resume-feedback {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--transit-muted);
+}
+
+.transit-resume-feedback.is-error {
+  color: #b43e2d;
+}
+
+@media (prefers-color-scheme: dark) {
+  .transit-resume-feedback.is-error {
+    color: #ef8f80;
+  }
 }
 
 /* ==================== MOBILE VERTICAL TRANSIT ACCORDION ==================== */

@@ -139,28 +139,9 @@ const STATIONS = [
     lines: ["pm"],
     mapLines: [],
     fullTitle: "What comes next",
-    subtitle: "Still unfolding",
-    meta: "Open to conversations",
-    desc: (
-      <>
-        Currently building at IBM and on leave from UBC. Say hi via{" "}
-        <a className="case-inline-link" href="mailto:lyuchristal@gmail.com">
-          Email
-          <ArrowIcon />
-        </a>{" "}
-        for my full resume or connect anytime on{" "}
-        <a
-          className="case-inline-link"
-          href="https://www.linkedin.com/in/lyuchristal"
-          target="_blank"
-          rel="noreferrer"
-        >
-          LinkedIn
-          <ArrowIcon />
-        </a>
-        .
-      </>
-    ),
+    subtitle: "Where I go next depends on you",
+    meta: "Next stop: TBD",
+    desc: "Enter a verified company email to request a copy of my resume.",
     x: 1046,
     y: 58,
     labelPos: "none",
@@ -277,6 +258,87 @@ const MOBILE_FILTERS = [
   { id: "ed", label: "Education", color: "var(--transit-ed)" },
 ];
 
+const BLOCKED_EMAIL_DOMAINS = new Set([
+  "gmail.com",
+  "googlemail.com",
+  "yahoo.com",
+  "yahoo.co.jp",
+  "yahoo.ca",
+  "hotmail.com",
+  "hotmail.co.uk",
+  "outlook.com",
+  "live.com",
+  "msn.com",
+  "icloud.com",
+  "me.com",
+  "mac.com",
+  "aol.com",
+  "proton.me",
+  "protonmail.com",
+  "pm.me",
+  "qq.com",
+  "163.com",
+  "126.com",
+  "foxmail.com",
+  "sina.com",
+  "naver.com",
+  "yandex.com",
+  "mail.com",
+  "gmx.com",
+  "zoho.com",
+  "mailinator.com",
+  "guerrillamail.com",
+  "tempmail.com",
+  "10minutemail.com",
+  "trashmail.com",
+  "yopmail.com",
+  "sharklasers.com",
+  "fakeinbox.com",
+  "dispostable.com",
+  "throwaway.email",
+  "getnada.com",
+  "temp-mail.org",
+  "uwaterloo.ca",
+  "ubc.ca",
+  "utoronto.ca",
+  "mcgill.ca",
+  "sfu.ca",
+  "yorku.ca",
+  "mcmaster.ca",
+  "queensu.ca",
+  "uwo.ca",
+  "ualberta.ca",
+  "concordia.ca",
+  "nus.edu.sg",
+  "ntu.edu.sg",
+]);
+
+function validateCompanyEmail(rawEmail) {
+  const email = rawEmail.trim().toLowerCase();
+  const match = /^[^\s@]+@([^\s@]+\.[^\s@]{2,})$/.exec(email);
+  if (!match) {
+    return { ok: false, message: "Please enter a valid work email address." };
+  }
+
+  const domain = match[1];
+  const isAcademic =
+    domain.endsWith(".edu") ||
+    domain.includes(".edu.") ||
+    domain.includes(".ac.") ||
+    domain.startsWith("student.") ||
+    domain.startsWith("alumni.");
+
+  if (isAcademic) {
+    return { ok: false, message: "School emails aren't accepted. Please use a company email." };
+  }
+
+  if (BLOCKED_EMAIL_DOMAINS.has(domain)) {
+    return { ok: false, message: "Please use a company email address instead of a personal or temporary one." };
+  }
+
+  return { ok: true, email };
+}
+
 function findClosestPathLength(pathEl, targetX, targetY) {
   const total = pathEl.getTotalLength();
   const steps = Math.max(40, Math.round(total / 6));
@@ -301,7 +363,7 @@ export default function About() {
   const pageRef = useRef(null);
   const trackRefs = useRef({});
   const travelerRef = useRef(null);
-  const prevStationRef = useRef(STATIONS.find((s) => s.id === "ibm"));
+  const prevStationRef = useRef(null);
   const animFrameRef = useRef(null);
 
   const outletContext = useOutletContext();
@@ -312,11 +374,13 @@ export default function About() {
   };
   const shouldAnimate = !transition.isInitialLoad && transition.navigationType !== "POP";
 
-  const [selectedType, setSelectedType] = useState("station"); // "station" | "line"
-  const [selectedId, setSelectedId] = useState("ibm");
+  const [selectedType, setSelectedType] = useState("none"); // "none" | "station" | "line"
+  const [selectedId, setSelectedId] = useState(null);
   const [mobileFilter, setMobileFilter] = useState("all");
   const [mobileExpandedId, setMobileExpandedId] = useState("ibm");
   const [travelState, setTravelState] = useState(null); // { x, y, color, toId }
+  const [resumeEmail, setResumeEmail] = useState("");
+  const [resumeStatus, setResumeStatus] = useState(null); // { type: "error" | "success", text }
 
   const revealTargets = useMemo(
     () => [
@@ -406,12 +470,26 @@ export default function About() {
     return activeLineFilter === lineId ? 1 : 0.16;
   };
 
+  const handleResumeSubmit = (event) => {
+    event.preventDefault();
+    const check = validateCompanyEmail(resumeEmail);
+    if (!check.ok) {
+      setResumeStatus({ type: "error", text: check.message });
+      return;
+    }
+    setResumeStatus({
+      type: "success",
+      text: `Request noted for ${check.email}. I'll review and send it over soon.`,
+    });
+    setResumeEmail("");
+  };
+
   const handleCanvasClick = () => {
-    if (selectedType === "line") {
+    if (selectedType !== "none") {
       stopTravel();
-      setSelectedType("station");
-      setSelectedId("ibm");
-      prevStationRef.current = STATIONS.find((s) => s.id === "ibm");
+      setSelectedType("none");
+      setSelectedId(null);
+      prevStationRef.current = null;
     }
   };
 
@@ -419,12 +497,13 @@ export default function About() {
     event.stopPropagation();
     stopTravel();
     if (selectedType === "line" && selectedId === lineId) {
-      setSelectedType("station");
-      setSelectedId("ibm");
-      prevStationRef.current = STATIONS.find((s) => s.id === "ibm");
+      setSelectedType("none");
+      setSelectedId(null);
+      prevStationRef.current = null;
     } else {
       setSelectedType("line");
       setSelectedId(lineId);
+      prevStationRef.current = null;
     }
   };
 
@@ -875,12 +954,25 @@ export default function About() {
             </svg>
           </div>
 
-          <p className="transit-hint">Click any station or line to explore</p>
-
           {/* Full-Width Footer-Aligned Detail Panel */}
           <div className="transit-detail" aria-live="polite">
             <div key={detailKey} className="transit-detail-swap">
-              {selectedType === "line" && activeLine ? (
+              {selectedType === "none" ? (
+                <>
+                  <div className="transit-detail-head">
+                    <div className="transit-detail-title-wrap">
+                      <h2>Christal&apos;s Journey</h2>
+                    </div>
+                    <span className="transit-detail-meta">2018 to Present</span>
+                  </div>
+                  <p className="transit-detail-sub">
+                    From editorial photography to product management across Canada and Singapore
+                  </p>
+                  <p className="transit-detail-desc">
+                    Click any station to see the work, or select a line label to trace that path.
+                  </p>
+                </>
+              ) : selectedType === "line" && activeLine ? (
                 <>
                   <div className="transit-detail-head">
                     <div className="transit-detail-title-wrap">
@@ -893,6 +985,42 @@ export default function About() {
                   </div>
                   <p className="transit-detail-sub">{activeLine.subtitle}</p>
                   <p className="transit-detail-desc">{activeLine.summary}</p>
+                </>
+              ) : activeStation.id === "future" ? (
+                <>
+                  <div className="transit-detail-head">
+                    <div className="transit-detail-title-wrap">
+                      <span className="transit-line-pill" style={{ background: "var(--transit-star)" }}>
+                        Next
+                      </span>
+                      <h2>{activeStation.fullTitle}</h2>
+                    </div>
+                    <span className="transit-detail-meta">{activeStation.meta}</span>
+                  </div>
+                  <p className="transit-detail-sub">{activeStation.subtitle}</p>
+                  <div className="transit-resume-row">
+                    <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
+                      <input
+                        type="email"
+                        className="transit-resume-input"
+                        placeholder="you@company.com"
+                        aria-label="Company email address"
+                        value={resumeEmail}
+                        onChange={(e) => {
+                          setResumeEmail(e.target.value);
+                          if (resumeStatus) setResumeStatus(null);
+                        }}
+                      />
+                      <button type="submit" className="transit-resume-btn">
+                        Request resume
+                      </button>
+                    </form>
+                    <span
+                      className={`transit-resume-feedback${resumeStatus?.type === "error" ? " is-error" : ""}`}
+                    >
+                      {resumeStatus ? resumeStatus.text : "Company email required. No personal or school emails."}
+                    </span>
+                  </div>
                 </>
               ) : (
                 <>
@@ -1023,7 +1151,35 @@ export default function About() {
                     {isOpen ? (
                       <div className="transit-m-expanded">
                         <div className="transit-m-expanded-meta">{s.meta}</div>
-                        <div className="transit-m-expanded-desc">{s.desc}</div>
+                        {s.id === "future" ? (
+                          <div className="transit-resume-row">
+                            <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
+                              <input
+                                type="email"
+                                className="transit-resume-input"
+                                placeholder="you@company.com"
+                                aria-label="Company email address"
+                                value={resumeEmail}
+                                onChange={(e) => {
+                                  setResumeEmail(e.target.value);
+                                  if (resumeStatus) setResumeStatus(null);
+                                }}
+                              />
+                              <button type="submit" className="transit-resume-btn">
+                                Request resume
+                              </button>
+                            </form>
+                            <span
+                              className={`transit-resume-feedback${resumeStatus?.type === "error" ? " is-error" : ""}`}
+                            >
+                              {resumeStatus
+                                ? resumeStatus.text
+                                : "Company email required. No personal or school emails."}
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="transit-m-expanded-desc">{s.desc}</div>
+                        )}
                       </div>
                     ) : null}
                   </div>
