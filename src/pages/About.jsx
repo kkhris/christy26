@@ -194,7 +194,7 @@ const STATIONS = [
     fullTitle: "The myBalto Foundation",
     subtitle: "Product Designer",
     meta: "San Diego, CA · May–Jul 2023",
-    desc: "Shaped consumer financial workflows and digital care tools for a California pet and veterinary FinTech startup.",
+    desc: "Designed payment flows and homepage navigation for a vet FinTech. My first UX role, and my last with Adobe XD.",
     x: 530,
     y: 229,
     labelPos: "top",
