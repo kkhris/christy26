@@ -185,15 +185,38 @@
   }
 }
 
-/* ==================== NATIVE PLAY / STOP TOUR CONTROL ==================== */
+/* ==================== MTR-STYLE TOP-LEFT MAP HEADER & PLAY / STOP ==================== */
 .transit-tour-slot {
   position: absolute;
-  top: 18px;
+  top: 24px;
   left: 0;
   z-index: 4;
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
+}
+
+.transit-map-heading h2 {
+  margin: 0 0 3px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.transit-map-heading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: rgba(51, 51, 51, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  .transit-map-heading p {
+    color: rgba(237, 237, 237, 0.74);
+  }
 }
 
 /* Soft translucent neutral button for idle Play tour (clearly clickable without competing with the map) */
@@ -239,14 +262,14 @@
   }
 }
 
-/* Quiet, understated Stop button while tour is playing (never screams for attention if cursor stays on it) */
+/* Quiet, understated Stop button while tour is playing */
 .transit-tour-control.is-playing {
   background: transparent;
   border-color: var(--line);
   color: var(--transit-muted);
 }
 
-.transit-tour-control.is-playing:hover,
+.transit-tour-control.is-playing:not(.is-hover-suppressed):hover,
 .transit-tour-control.is-playing:focus-visible {
   background: rgba(51, 51, 51, 0.05);
   border-color: rgba(51, 51, 51, 0.22);
@@ -254,24 +277,10 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .transit-tour-control.is-playing:hover,
+  .transit-tour-control.is-playing:not(.is-hover-suppressed):hover,
   .transit-tour-control.is-playing:focus-visible {
     background: rgba(255, 255, 255, 0.07);
     border-color: rgba(255, 255, 255, 0.24);
-  }
-}
-
-.transit-tour-hint {
-  font-size: 14px;
-  line-height: 1.3;
-  font-weight: 500;
-  color: rgba(51, 51, 51, 0.72);
-  white-space: nowrap;
-}
-
-@media (prefers-color-scheme: dark) {
-  .transit-tour-hint {
-    color: rgba(237, 237, 237, 0.74);
   }
 }
 

@@ -392,6 +392,7 @@ export default function About() {
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeStatus, setResumeStatus] = useState(null); // { type: "error" | "success", text }
   const [tourIndex, setTourIndex] = useState(-1); // -1 = inactive
+  const [suppressStopHover, setSuppressStopHover] = useState(false);
 
   const isTourActive = tourIndex >= 0;
 
@@ -428,6 +429,7 @@ export default function About() {
       clearTimeout(tourTimerRef.current);
       tourTimerRef.current = null;
     }
+    setSuppressStopHover(false);
     setTourIndex(-1);
   };
 
@@ -497,6 +499,7 @@ export default function About() {
     if (tourIndex < 0) return undefined;
     const step = TOUR_STEPS[tourIndex];
     if (!step) {
+      setSuppressStopHover(false);
       setTourIndex(-1);
       return undefined;
     }
@@ -522,6 +525,7 @@ export default function About() {
 
     if (!step.ms) {
       tourTimerRef.current = setTimeout(() => {
+        setSuppressStopHover(false);
         setTourIndex(-1);
       }, 600);
       return () => clearTimeout(tourTimerRef.current);
@@ -539,6 +543,7 @@ export default function About() {
   const startTour = () => {
     stopTravel();
     prevStationRef.current = null;
+    setSuppressStopHover(true);
     setTourIndex(0);
   };
 
@@ -652,11 +657,16 @@ export default function About() {
         {/* DESKTOP: Horizontal MTR Transit Map */}
         <section className="transit-desktop" aria-label="Experience transit map">
           <div className="transit-tour-slot">
+            <div className="transit-map-heading">
+              <h2>Career map</h2>
+              <p>Click any stop to explore, or take a quick tour.</p>
+            </div>
             {isTourActive ? (
               <button
                 type="button"
-                className="transit-tour-control is-playing"
+                className={`transit-tour-control is-playing${suppressStopHover ? " is-hover-suppressed" : ""}`}
                 onClick={handleStopTourClick}
+                onMouseLeave={() => setSuppressStopHover(false)}
                 aria-label="Stop tour and reset map"
               >
                 <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">
@@ -665,20 +675,17 @@ export default function About() {
                 <span>Stop</span>
               </button>
             ) : (
-              <>
-                <button
-                  type="button"
-                  className="transit-tour-control"
-                  onClick={startTour}
-                  aria-label="Play guided tour of the map"
-                >
-                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                    <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
-                  </svg>
-                  <span>Play tour</span>
-                </button>
-                <span className="transit-tour-hint">or click any stop to explore</span>
-              </>
+              <button
+                type="button"
+                className="transit-tour-control"
+                onClick={startTour}
+                aria-label="Play guided tour of the map"
+              >
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
+                </svg>
+                <span>Play tour</span>
+              </button>
             )}
           </div>
           <div className="transit-map-scroll">
