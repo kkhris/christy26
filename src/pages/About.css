@@ -286,27 +286,47 @@
 }
 
 .transit-footer-resume-link {
+  position: relative;
   appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0;
+  padding: 0 0 7px;
+  margin-bottom: -7px;
   border: 0;
   background: transparent;
   color: var(--text);
   font: inherit;
   font-size: 16px;
-  line-height: 1.3;
+  line-height: 1.2;
   font-weight: 610;
+  font-variation-settings: "wght" 610;
+  letter-spacing: -0.01em;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 180ms ease;
 }
 
-.transit-footer-resume-link:hover,
+.transit-footer-resume-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.transit-footer-resume-link:hover::after,
+.transit-footer-resume-link:focus-visible::after {
+  opacity: 1;
+}
+
 .transit-footer-resume-link:focus-visible {
-  opacity: 0.62;
-  outline: none;
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 4px;
 }
 
 .transit-footer-resume-link .arrow-icon {
@@ -314,12 +334,6 @@
   height: 14px;
   fill: currentColor;
   transform: rotate(45deg) translateY(0.5px);
-  transition: transform 180ms ease;
-}
-
-.transit-footer-resume-link:hover .arrow-icon,
-.transit-footer-resume-link:focus-visible .arrow-icon {
-  transform: translateX(3px) rotate(45deg) translateY(0.5px);
 }
 
 /* ==================== FULL-WIDTH FOOTER-ALIGNED DETAIL PANEL ==================== */
@@ -408,19 +422,21 @@
   font-size: inherit;
   font-weight: 500;
   color: var(--text);
-  padding-bottom: 0;
+  padding-bottom: 3px;
   text-decoration: none;
 }
 
 .transit-detail-desc .case-inline-link::after {
   opacity: 0;
-  height: 0;
-  content: none;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: opacity 160ms ease;
 }
 
-.transit-detail-desc .case-inline-link:hover,
-.transit-detail-desc .case-inline-link:focus-visible {
-  opacity: 0.65;
+.transit-detail-desc .case-inline-link:hover::after,
+.transit-detail-desc .case-inline-link:focus-visible::after {
+  opacity: 1;
 }
 
 .transit-detail-desc .case-inline-link .arrow-icon {
