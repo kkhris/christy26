@@ -326,8 +326,8 @@ export default function About() {
     ? "intro page-reveal-target page-reveal-grid page-reveal-about-hero"
     : "intro page-reveal-about-hero";
   const bodyClassName = shouldAnimate
-    ? "page-reveal-target page-reveal-grid page-reveal-about-transit"
-    : "page-reveal-about-transit";
+    ? "about-transit-body page-reveal-target page-reveal-grid page-reveal-about-transit"
+    : "about-transit-body page-reveal-about-transit";
   const revealStyle = shouldAnimate
     ? { "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }
     : undefined;
@@ -599,7 +599,7 @@ export default function About() {
                             height={pillH + 10}
                             rx="16"
                             fill="var(--text)"
-                            fillOpacity="0.12"
+                            fillOpacity="0.08"
                           />
                         ) : null}
                         <g className="transit-node-core">
@@ -609,70 +609,44 @@ export default function About() {
                             width="22"
                             height={pillH}
                             rx="11"
-                            fill={isSelected ? "var(--text)" : "var(--bg)"}
+                            fill="var(--bg)"
                             stroke="var(--text)"
-                            strokeWidth="2.2"
+                            strokeWidth={isSelected ? "2.6" : "2"}
                           />
                           <line
                             x1={s.x}
                             y1={s.y + 8}
                             x2={s.x}
                             y2={s.interchangeToY - 8}
-                            stroke={isSelected ? "var(--bg)" : "var(--line)"}
-                            strokeOpacity={isSelected ? 0.35 : 1}
+                            stroke="var(--line)"
                             strokeWidth="2"
                             strokeDasharray="3 3"
                           />
-                          <circle
-                            cx={s.x}
-                            cy={s.y}
-                            r="5.2"
-                            fill="var(--transit-pm)"
-                            stroke={isSelected ? "var(--bg)" : "none"}
-                            strokeWidth="1.5"
-                          />
-                          <circle
-                            cx={s.x}
-                            cy={s.interchangeToY}
-                            r="4.6"
-                            fill="var(--transit-ds)"
-                            stroke={isSelected ? "var(--bg)" : "none"}
-                            strokeWidth="1.5"
-                          />
+                          <circle cx={s.x} cy={s.y} r="5" fill="var(--transit-pm)" />
+                          <circle cx={s.x} cy={s.interchangeToY} r="4.5" fill="var(--transit-ds)" />
                         </g>
                       </>
                     ) : s.type === "current" ? (
                       <>
-                        {isSelected ? (
-                          <circle
-                            cx={s.x}
-                            cy={s.y}
-                            r="18"
-                            fill="none"
-                            stroke="var(--transit-pm)"
-                            strokeWidth="2"
-                            strokeOpacity="0.45"
-                          />
-                        ) : null}
                         <circle
                           cx={s.x}
                           cy={s.y}
-                          r={isSelected ? 15 : 14}
+                          r={isSelected ? 15 : 13}
                           fill="var(--transit-pm)"
-                          fillOpacity={isSelected ? 0.16 : 0.1}
+                          fillOpacity={isSelected ? 0.14 : 0.08}
                         />
                         <circle
                           className="transit-node-core"
                           cx={s.x}
                           cy={s.y}
-                          r="10"
+                          r="9"
                           fill="var(--transit-pm)"
                           stroke="var(--bg)"
-                          strokeWidth="2.8"
+                          strokeWidth="2.5"
                         />
                         <text
                           x={s.x}
-                          y={s.y + 28}
+                          y={s.y + 27}
                           textAnchor="middle"
                           fill="var(--transit-pm)"
                           fontSize="12"
@@ -683,26 +657,15 @@ export default function About() {
                         </text>
                       </>
                     ) : isSelected ? (
-                      <>
-                        <circle
-                          cx={s.x}
-                          cy={s.y}
-                          r="15"
-                          fill="none"
-                          stroke={primaryCol}
-                          strokeWidth="1.8"
-                          strokeOpacity="0.45"
-                        />
-                        <circle
-                          className="transit-node-core"
-                          cx={s.x}
-                          cy={s.y}
-                          r="9.5"
-                          fill={primaryCol}
-                          stroke="var(--bg)"
-                          strokeWidth="2.5"
-                        />
-                      </>
+                      <circle
+                        className="transit-node-core"
+                        cx={s.x}
+                        cy={s.y}
+                        r="8"
+                        fill={primaryCol}
+                        stroke={primaryCol}
+                        strokeWidth="2.8"
+                      />
                     ) : (
                       <circle
                         className="transit-node-core"
@@ -711,7 +674,7 @@ export default function About() {
                         r="7.5"
                         fill="var(--bg)"
                         stroke={primaryCol}
-                        strokeWidth="2.8"
+                        strokeWidth="2.6"
                       />
                     )}
 
@@ -727,7 +690,7 @@ export default function About() {
                           x={s.x}
                           y={yPos}
                           textAnchor="middle"
-                          fill={isSelected ? primaryCol : "var(--text)"}
+                          fill="var(--text)"
                           fontSize={isMajor ? 14 : 13.5}
                           fontWeight={isSelected || isMajor ? "700" : "600"}
                         >
@@ -741,7 +704,7 @@ export default function About() {
             </svg>
           </div>
 
-          {/* Fixed-Height Detail Panel */}
+          {/* Full-Width Footer-Aligned Detail Panel */}
           <div className="transit-detail" aria-live="polite">
             {selectedType === "line" && activeLine ? (
               <>
@@ -754,9 +717,10 @@ export default function About() {
                   </div>
                   <span className="transit-detail-meta">{activeLine.span}</span>
                 </div>
-                <p className="transit-detail-sub">{activeLine.subtitle}</p>
+                <div className="transit-detail-sub-row">
+                  <p className="transit-detail-sub">{activeLine.subtitle}</p>
+                </div>
                 <p className="transit-detail-desc">{activeLine.summary}</p>
-                <div className="transit-detail-links" />
               </>
             ) : (
               <>
@@ -776,22 +740,26 @@ export default function About() {
                   </div>
                   <span className="transit-detail-meta">{activeStation.meta}</span>
                 </div>
-                <p className="transit-detail-sub">{activeStation.subtitle}</p>
-                <p className="transit-detail-desc">{activeStation.desc}</p>
-                <div className="transit-detail-links">
-                  {activeStation.links.map((item) => (
-                    <a
-                      key={item.label}
-                      className="case-inline-link"
-                      href={item.href}
-                      target={item.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                    >
-                      {item.label}
-                      <ArrowIcon />
-                    </a>
-                  ))}
+                <div className="transit-detail-sub-row">
+                  <p className="transit-detail-sub">{activeStation.subtitle}</p>
+                  {activeStation.links.length ? (
+                    <div className="transit-detail-links">
+                      {activeStation.links.map((item) => (
+                        <a
+                          key={item.label}
+                          className="case-inline-link"
+                          href={item.href}
+                          target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                          rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                        >
+                          {item.label}
+                          <ArrowIcon />
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
+                <p className="transit-detail-desc">{activeStation.desc}</p>
               </>
             )}
           </div>
