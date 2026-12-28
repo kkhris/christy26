@@ -657,10 +657,6 @@ export default function About() {
         {/* DESKTOP: Horizontal MTR Transit Map */}
         <section className="transit-desktop" aria-label="Experience transit map">
           <div className="transit-tour-slot">
-            <div className="transit-map-heading">
-              <h2>Career map</h2>
-              <p>Click any stop to explore, or take a quick tour.</p>
-            </div>
             {isTourActive ? (
               <button
                 type="button"
@@ -675,17 +671,20 @@ export default function About() {
                 <span>Stop</span>
               </button>
             ) : (
-              <button
-                type="button"
-                className="transit-tour-control"
-                onClick={startTour}
-                aria-label="Play guided tour of the map"
-              >
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
-                </svg>
-                <span>Play tour</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="transit-tour-control"
+                  onClick={startTour}
+                  aria-label="Play guided tour of the map"
+                >
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
+                  </svg>
+                  <span>Play tour</span>
+                </button>
+                <span className="transit-tour-hint">or click any stop to explore</span>
+              </>
             )}
           </div>
           <div className="transit-map-scroll">
