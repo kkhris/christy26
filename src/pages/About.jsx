@@ -139,9 +139,9 @@ const STATIONS = [
     lines: ["pm"],
     mapLines: [],
     fullTitle: "What comes next",
-    subtitle: "Where I go next depends on you",
-    meta: "Next stop: TBD",
-    desc: "Enter a verified company email to request a copy of my resume.",
+    subtitle: "Always building. Drop a work email and I'll send over my resume.",
+    meta: "TBD",
+    desc: "Drop a work email and I'll send over my resume.",
     x: 1046,
     y: 58,
     labelPos: "none",
@@ -317,7 +317,7 @@ function validateCompanyEmail(rawEmail) {
   const email = rawEmail.trim().toLowerCase();
   const match = /^[^\s@]+@([^\s@]+\.[^\s@]{2,})$/.exec(email);
   if (!match) {
-    return { ok: false, message: "Please enter a valid work email address." };
+    return { ok: false, message: "Please enter a valid work email." };
   }
 
   const domain = match[1];
@@ -329,11 +329,11 @@ function validateCompanyEmail(rawEmail) {
     domain.startsWith("alumni.");
 
   if (isAcademic) {
-    return { ok: false, message: "School emails aren't accepted. Please use a company email." };
+    return { ok: false, message: "Please use a work email, not a school address." };
   }
 
   if (BLOCKED_EMAIL_DOMAINS.has(domain)) {
-    return { ok: false, message: "Please use a company email address instead of a personal or temporary one." };
+    return { ok: false, message: "Please use a work email." };
   }
 
   return { ok: true, email };
@@ -1102,7 +1102,7 @@ export default function About() {
             </svg>
           </div>
 
-          {/* Bottom area: quiet bottom-right hyperlink aligned with copyright baseline while nothing is selected */}
+          {/* Bottom area: quiet bottom-right link aligned with copyright baseline while nothing is selected */}
           {selectedType === "none" ? (
             <div className="transit-empty-footer">
               <button
@@ -1110,8 +1110,8 @@ export default function About() {
                 className="transit-footer-resume-link"
                 onClick={(e) => handleStationClick(e, "future")}
               >
-                Request a copy of my resume
-                <ArrowIcon />
+                <span>Request resume</span>
+                <span className="transit-right-arrow" aria-hidden="true">→</span>
               </button>
             </div>
           ) : (
@@ -1148,8 +1148,8 @@ export default function About() {
                         <input
                           type="email"
                           className="transit-resume-input"
-                          placeholder="you@company.com"
-                          aria-label="Company email address"
+                          placeholder="name@company.com"
+                          aria-label="Work email address"
                           value={resumeEmail}
                           onChange={(e) => {
                             setResumeEmail(e.target.value);
@@ -1157,14 +1157,16 @@ export default function About() {
                           }}
                         />
                         <button type="submit" className="transit-resume-btn">
-                          Request resume
+                          Send
                         </button>
                       </form>
-                      <span
-                        className={`transit-resume-feedback${resumeStatus?.type === "error" ? " is-error" : ""}`}
-                      >
-                        {resumeStatus ? resumeStatus.text : "Company email required. No personal or school emails."}
-                      </span>
+                      {resumeStatus ? (
+                        <span
+                          className={`transit-resume-feedback${resumeStatus.type === "error" ? " is-error" : ""}`}
+                        >
+                          {resumeStatus.text}
+                        </span>
+                      ) : null}
                     </div>
                   </>
                 ) : (
@@ -1303,8 +1305,8 @@ export default function About() {
                               <input
                                 type="email"
                                 className="transit-resume-input"
-                                placeholder="you@company.com"
-                                aria-label="Company email address"
+                                placeholder="name@company.com"
+                                aria-label="Work email address"
                                 value={resumeEmail}
                                 onChange={(e) => {
                                   setResumeEmail(e.target.value);
@@ -1312,16 +1314,16 @@ export default function About() {
                                 }}
                               />
                               <button type="submit" className="transit-resume-btn">
-                                Request resume
+                                Send
                               </button>
                             </form>
-                            <span
-                              className={`transit-resume-feedback${resumeStatus?.type === "error" ? " is-error" : ""}`}
-                            >
-                              {resumeStatus
-                                ? resumeStatus.text
-                                : "Company email required. No personal or school emails."}
-                            </span>
+                            {resumeStatus ? (
+                              <span
+                                className={`transit-resume-feedback${resumeStatus.type === "error" ? " is-error" : ""}`}
+                              >
+                                {resumeStatus.text}
+                              </span>
+                            ) : null}
                           </div>
                         ) : (
                           <div className="transit-m-expanded-desc">{s.desc}</div>
