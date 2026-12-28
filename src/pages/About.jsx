@@ -909,7 +909,21 @@ export default function About() {
               {/* Opaque backing knockouts so dimmed circles, IBM NOW dot, and star never reveal tracks behind them */}
               <g aria-hidden="true" pointerEvents="none">
                 {STATIONS.map((s) => {
-                  if (s.type === "interchange") return null;
+                  if (s.type === "interchange") {
+                    const koTop = s.y - 13;
+                    const koH = s.interchangeToY - s.y + 26;
+                    return (
+                      <rect
+                        key={`ko-${s.id}`}
+                        x={s.x - 12}
+                        y={koTop}
+                        width="24"
+                        height={koH}
+                        rx="12"
+                        fill="var(--bg)"
+                      />
+                    );
+                  }
                   if (s.type === "spark") {
                     return (
                       <g key={`ko-${s.id}`} transform={`translate(${s.x}, ${s.y})`}>
