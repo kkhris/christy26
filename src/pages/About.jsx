@@ -1164,12 +1164,6 @@ export default function About() {
                       <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
                         {activeLine.name}
                       </span>
-                    </div>
-                    <div className="transit-detail-head">
-                      <div className="transit-detail-title-wrap">
-                        <h2>{activeLine.name} Line</h2>
-                        <span className="transit-detail-role">{activeLine.subtitle}</span>
-                      </div>
                       <span className="transit-detail-meta">{activeLine.span}</span>
                     </div>
                     <p className="transit-detail-desc">{activeLine.summary}</p>
