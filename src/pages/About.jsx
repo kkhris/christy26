@@ -208,7 +208,7 @@ const STATIONS = [
     fullTitle: "National University of Singapore, ISS",
     subtitle: "Research Assistant",
     meta: "Singapore · May–Aug 2023",
-    desc: "Redesigned blended learning for 2,000+ global learners and built an analytics dashboard cutting reporting time by 50%.",
+    desc: "Redesigned learning for 2,000+ learners and cut reporting time by 50%. Singapore and I are done (unless Google calls).",
     x: 598,
     y: 229,
     labelPos: "top",
