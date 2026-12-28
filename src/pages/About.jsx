@@ -119,7 +119,7 @@ const STATIONS = [
     meta: "Markham, ON · May 2026–Present",
     desc: (
       <>
-        Cut policy review time 40% for 30+ enterprise customers with Test Suite, featured in{" "}
+        Cut policy review time 40% for 30+ enterprise customers with the Test Suite experience, featured in{" "}
         <a
           className="case-inline-link"
           href="https://www.ibm.com/products/decision-intelligence"
