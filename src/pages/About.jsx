@@ -1208,8 +1208,7 @@ export default function About() {
                           }}
                         />
                         <button type="submit" className="transit-resume-btn">
-                          <span>Send</span>
-                          <ArrowIcon />
+                          Send
                         </button>
                       </form>
                     </div>
@@ -1362,8 +1361,7 @@ export default function About() {
                                 }}
                               />
                               <button type="submit" className="transit-resume-btn">
-                                <span>Send</span>
-                                <ArrowIcon />
+                                Send
                               </button>
                             </form>
                             {resumeStatus ? (
