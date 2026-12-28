@@ -655,7 +655,7 @@ export default function About() {
             {isTourActive ? (
               <button
                 type="button"
-                className="transit-tour-control"
+                className="transit-tour-control is-playing"
                 onClick={handleStopTourClick}
                 aria-label="Stop tour and reset map"
               >
@@ -665,17 +665,20 @@ export default function About() {
                 <span>Stop</span>
               </button>
             ) : (
-              <button
-                type="button"
-                className="transit-tour-control"
-                onClick={startTour}
-                aria-label="Play guided tour of the map"
-              >
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
-                </svg>
-                <span>Play tour</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="transit-tour-control"
+                  onClick={startTour}
+                  aria-label="Play guided tour of the map"
+                >
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
+                  </svg>
+                  <span>Play tour</span>
+                </button>
+                <span className="transit-tour-hint">or click any stop to explore</span>
+              </>
             )}
           </div>
           <div className="transit-map-scroll">
