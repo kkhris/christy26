@@ -40,7 +40,7 @@ const STATIONS = [
     id: "bg",
     order: 6,
     lines: ["pm", "ds"],
-    mapLines: ["Blue Guardian"],
+    mapLines: ["Blue", "Guardian"],
     fullTitle: "Blue Guardian",
     subtitle: "Founding Product Designer · Generative AI",
     meta: "London, ON · Nov 2023 to Jun 2024",
@@ -192,7 +192,7 @@ const STATIONS = [
     subtitle: "Top Canadian Tech & HCI University · Dean's Honors (3.9 / 4.0)",
     meta: "Waterloo, ON · 2020 to 2024",
     desc: "Bachelor of Global Business and Digital Arts (HCI), with a Diploma in Japanese Language including Tottori University summer immersion.",
-    x: 275,
+    x: 245,
     y: 330,
     labelPos: "bottom",
     type: "regular",
@@ -207,7 +207,7 @@ const STATIONS = [
     subtitle: "Top Ranked Asian University · Semester Abroad (ADM)",
     meta: "Singapore · Aug to Dec 2022",
     desc: "Exchange semester at the School of Art, Design and Media studying Interactive Product Design, 3D Production, CAD, and Game Design.",
-    x: 410,
+    x: 445,
     y: 330,
     labelPos: "bottom",
     type: "regular",
@@ -355,10 +355,10 @@ export default function About() {
             >
               <rect x="0" y="0" width="1100" height="400" fill="transparent" onClick={handleCanvasClick} />
 
-              {/* Education Line (Olive Green) */}
+              {/* Education Line (Soft Cool Gray) */}
               <path
                 className="transit-track"
-                d="M 212 330 L 535 330 Q 553 330 566 317 L 585 298 Q 598 285 616 285 L 765 285"
+                d="M 178 330 L 535 330 Q 553 330 566 317 L 585 298 Q 598 285 616 285 L 765 285"
                 fill="none"
                 stroke="var(--transit-ed)"
                 strokeWidth="3.8"
@@ -498,7 +498,7 @@ export default function About() {
                 <g className="transit-badge-inner">
                   {activeLineFilter === "ed" ? (
                     <rect
-                      x="124"
+                      x="88"
                       y="312"
                       width="94"
                       height="36"
@@ -507,8 +507,8 @@ export default function About() {
                       fillOpacity="0.18"
                     />
                   ) : null}
-                  <rect x="128" y="316" width="86" height="28" rx="4" fill="var(--transit-ed)" />
-                  <text x="171" y="334.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+                  <rect x="92" y="316" width="86" height="28" rx="4" fill="var(--transit-ed)" />
+                  <text x="135" y="334.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
                     Education
                   </text>
                 </g>
@@ -628,13 +628,25 @@ export default function About() {
                       </>
                     ) : s.type === "current" ? (
                       <>
-                        <circle
-                          cx={s.x}
-                          cy={s.y}
-                          r={isSelected ? 15 : 13}
-                          fill="var(--transit-pm)"
-                          fillOpacity={isSelected ? 0.14 : 0.08}
-                        />
+                        {isSelected ? (
+                          <circle
+                            cx={s.x}
+                            cy={s.y}
+                            r="14"
+                            fill="none"
+                            stroke="var(--transit-pm)"
+                            strokeWidth="1.6"
+                            strokeOpacity="0.6"
+                          />
+                        ) : (
+                          <circle
+                            cx={s.x}
+                            cy={s.y}
+                            r="13"
+                            fill="var(--transit-pm)"
+                            fillOpacity="0.1"
+                          />
+                        )}
                         <circle
                           className="transit-node-core"
                           cx={s.x}
@@ -642,7 +654,7 @@ export default function About() {
                           r="9"
                           fill="var(--transit-pm)"
                           stroke="var(--bg)"
-                          strokeWidth="2.5"
+                          strokeWidth="2.4"
                         />
                         <text
                           x={s.x}
@@ -650,22 +662,33 @@ export default function About() {
                           textAnchor="middle"
                           fill="var(--transit-pm)"
                           fontSize="12"
-                          fontWeight="700"
+                          fontWeight="600"
                           letterSpacing="0.05em"
                         >
                           NOW
                         </text>
                       </>
                     ) : isSelected ? (
-                      <circle
-                        className="transit-node-core"
-                        cx={s.x}
-                        cy={s.y}
-                        r="8"
-                        fill={primaryCol}
-                        stroke={primaryCol}
-                        strokeWidth="2.8"
-                      />
+                      <>
+                        <circle
+                          cx={s.x}
+                          cy={s.y}
+                          r="12.5"
+                          fill="none"
+                          stroke={primaryCol}
+                          strokeWidth="1.6"
+                          strokeOpacity="0.6"
+                        />
+                        <circle
+                          className="transit-node-core"
+                          cx={s.x}
+                          cy={s.y}
+                          r="7.5"
+                          fill={primaryCol}
+                          stroke="var(--bg)"
+                          strokeWidth="2"
+                        />
+                      </>
                     ) : (
                       <circle
                         className="transit-node-core"
@@ -683,7 +706,6 @@ export default function About() {
                         s.labelPos === "top"
                           ? baseLabelY - (s.mapLines.length - 1 - idx) * 16
                           : baseLabelY + idx * 17;
-                      const isMajor = s.type === "interchange" || s.type === "current";
                       return (
                         <text
                           key={`${s.id}-${lineText}`}
@@ -691,8 +713,8 @@ export default function About() {
                           y={yPos}
                           textAnchor="middle"
                           fill="var(--text)"
-                          fontSize={isMajor ? 14 : 13.5}
-                          fontWeight={isSelected || isMajor ? "700" : "600"}
+                          fontSize={13.5}
+                          fontWeight={isSelected ? "700" : "600"}
                         >
                           {lineText}
                         </text>

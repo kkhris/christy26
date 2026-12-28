@@ -1,8 +1,8 @@
 .about-transit-page {
   --transit-muted: rgba(51, 51, 51, 0.58);
   --transit-pm: #2f5e8e;
-  --transit-ds: #857e76;
-  --transit-ed: #6e7c6f;
+  --transit-ds: #4c8285;
+  --transit-ed: #8a8f94;
   --transit-star: #d47b3a;
   max-width: 1514px;
   min-height: 100%;
@@ -14,8 +14,8 @@
   .about-transit-page {
     --transit-muted: rgba(237, 237, 237, 0.6);
     --transit-pm: #7ba6d6;
-    --transit-ds: #b8afa6;
-    --transit-ed: #9eb09f;
+    --transit-ds: #7ab4b7;
+    --transit-ed: #9aa0a6;
     --transit-star: #eca062;
   }
 }
