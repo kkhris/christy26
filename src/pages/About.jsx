@@ -238,7 +238,7 @@ const STATIONS = [
     fullTitle: "University of Waterloo",
     subtitle: "Bachelor of Global Business & Digital Arts (HCI)",
     meta: "Waterloo, ON · 2020 to 2024",
-    desc: "4 years of Interaction Design & Business, a Japanese diploma, 3.9/4.0. Somehow still chose grad school after.",
+    desc: "4 years of Interaction Design & Business, Dean's Honors (3.9/4.0), Japanese diploma. Somehow still chose grad school after.",
     x: 300,
     y: 330,
     labelPos: "bottom",
