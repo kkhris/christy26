@@ -392,7 +392,6 @@ export default function About() {
   const [resumeEmail, setResumeEmail] = useState("");
   const [resumeStatus, setResumeStatus] = useState(null); // { type: "error" | "success", text }
   const [tourIndex, setTourIndex] = useState(-1); // -1 = inactive
-  const [tourPaused, setTourPaused] = useState(false);
 
   const isTourActive = tourIndex >= 0;
 
@@ -429,8 +428,15 @@ export default function About() {
       clearTimeout(tourTimerRef.current);
       tourTimerRef.current = null;
     }
-    setTourPaused(false);
     setTourIndex(-1);
+  };
+
+  const handleStopTourClick = () => {
+    stopTour();
+    stopTravel();
+    prevStationRef.current = null;
+    setSelectedType("none");
+    setSelectedId(null);
   };
 
   const animateTravel = (fromStation, toStation) => {
@@ -491,7 +497,6 @@ export default function About() {
     if (tourIndex < 0) return undefined;
     const step = TOUR_STEPS[tourIndex];
     if (!step) {
-      setTourPaused(false);
       setTourIndex(-1);
       return undefined;
     }
@@ -515,11 +520,8 @@ export default function About() {
       }
     }
 
-    if (tourPaused) return undefined;
-
     if (!step.ms) {
       tourTimerRef.current = setTimeout(() => {
-        setTourPaused(false);
         setTourIndex(-1);
       }, 600);
       return () => clearTimeout(tourTimerRef.current);
@@ -532,17 +534,12 @@ export default function About() {
     return () => {
       if (tourTimerRef.current) clearTimeout(tourTimerRef.current);
     };
-  }, [tourIndex, tourPaused]);
+  }, [tourIndex]);
 
   const startTour = () => {
     stopTravel();
     prevStationRef.current = null;
-    setTourPaused(false);
     setTourIndex(0);
-  };
-
-  const toggleTourPause = () => {
-    setTourPaused((p) => !p);
   };
 
   const activeLineFilter = selectedType === "line" ? selectedId : null;
@@ -654,42 +651,33 @@ export default function About() {
       <div className={bodyClassName} style={revealStyle}>
         {/* DESKTOP: Horizontal MTR Transit Map */}
         <section className="transit-desktop" aria-label="Experience transit map">
-          {isTourActive ? (
-            <div className="transit-player" role="region" aria-label="Tour playback controls">
+          <div className="transit-tour-slot">
+            {isTourActive ? (
               <button
                 type="button"
-                className="transit-player-btn"
-                onClick={toggleTourPause}
-                aria-label={tourPaused ? "Resume tour" : "Pause tour"}
-              >
-                {tourPaused ? (
-                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                    <path d="M2 1.2 L8.8 5 L2 8.8 Z" fill="currentColor" />
-                  </svg>
-                ) : (
-                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                    <rect x="1.8" y="1.4" width="2.3" height="7.2" rx="0.6" fill="currentColor" />
-                    <rect x="5.9" y="1.4" width="2.3" height="7.2" rx="0.6" fill="currentColor" />
-                  </svg>
-                )}
-                <span>{tourPaused ? "Resume" : "Pause"}</span>
-              </button>
-              <button
-                type="button"
-                className="transit-player-btn"
-                onClick={stopTour}
-                aria-label="Stop tour"
+                className="transit-tour-control"
+                onClick={handleStopTourClick}
+                aria-label="Stop tour and reset map"
               >
                 <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true">
-                  <rect x="1" y="1" width="7" height="7" rx="1" fill="currentColor" />
+                  <rect x="0.8" y="0.8" width="7.4" height="7.4" rx="1" fill="currentColor" />
                 </svg>
                 <span>Stop</span>
               </button>
-              <span className="transit-player-step">
-                {tourIndex + 1} / {TOUR_STEPS.length}
-              </span>
-            </div>
-          ) : null}
+            ) : (
+              <button
+                type="button"
+                className="transit-tour-control"
+                onClick={startTour}
+                aria-label="Play guided tour of the map"
+              >
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M1.8 1.2 L8.8 5 L1.8 8.8 Z" fill="currentColor" />
+                </svg>
+                <span>Play tour</span>
+              </button>
+            )}
+          </div>
           <div className="transit-map-scroll">
             <svg
               className="transit-svg"
@@ -1098,17 +1086,9 @@ export default function About() {
             </svg>
           </div>
 
-          {/* Initial empty state: left-aligned calm pill player row aligned with bottom baseline */}
+          {/* Bottom area: completely empty on initial load (reserves space so map never shifts) */}
           {selectedType === "none" ? (
-            <div className="transit-empty-actions">
-              <button type="button" className="transit-tour-btn" onClick={startTour}>
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M2 1.2 L8.8 5 L2 8.8 Z" fill="currentColor" />
-                </svg>
-                <span>Play tour</span>
-              </button>
-              <span className="transit-empty-note">or click any stop on the map</span>
-            </div>
+            <div className="transit-empty-spacer" aria-hidden="true" />
           ) : (
             <div className="transit-detail" aria-live="polite">
               <div key={detailKey} className="transit-detail-swap">
