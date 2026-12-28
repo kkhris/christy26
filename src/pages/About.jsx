@@ -1184,11 +1184,18 @@ export default function About() {
                     <div className="transit-detail-head">
                       <div className="transit-detail-title-wrap">
                         <h2>{activeStation.fullTitle}</h2>
-                        <span className="transit-detail-role">{activeStation.subtitle}</span>
+                        {resumeStatus ? (
+                          <span
+                            className={`transit-resume-feedback${resumeStatus.type === "error" ? " is-error" : ""}`}
+                          >
+                            {resumeStatus.text}
+                          </span>
+                        ) : null}
                       </div>
                     </div>
                     <div className="transit-resume-row">
                       <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
+                        <span className="transit-resume-lead">{activeStation.subtitle}</span>
                         <input
                           type="email"
                           className="transit-resume-input"
@@ -1205,13 +1212,6 @@ export default function About() {
                           <ArrowIcon />
                         </button>
                       </form>
-                      {resumeStatus ? (
-                        <span
-                          className={`transit-resume-feedback${resumeStatus.type === "error" ? " is-error" : ""}`}
-                        >
-                          {resumeStatus.text}
-                        </span>
-                      ) : null}
                     </div>
                   </>
                 ) : (
