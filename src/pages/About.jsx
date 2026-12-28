@@ -79,7 +79,7 @@ const STATIONS = [
     fullTitle: "Sun Life, Healthtech AI",
     subtitle: "Product Manager (Capstone)",
     meta: "Waterloo, ON · Jan–Apr 2024",
-    desc: "Led product strategy and prototyping for an AI mobile health app across 6 sprints, presenting to 100+ partners and 15+ executives.",
+    desc: "Drove product strategy and prototyping for an AI mobile health app across 6 sprints, presenting to 100+ partners and 15+ executives.",
     x: 735,
     y: 108,
     labelPos: "top",
@@ -95,7 +95,7 @@ const STATIONS = [
     meta: "Vancouver, BC · Jan–Apr 2026",
     desc: (
       <>
-        Led a 6 person team 0 to 1 in 3 months, cutting onboarding 70% ahead of our showcase at{" "}
+        Shipped Wildlight AI in 3 months as sole PM of a 6-person team, cutting onboarding ~70% ahead of{" "}
         <a className="case-inline-link" href="https://vancouver.websummit.com/" target="_blank" rel="noreferrer">
           Web Summit Vancouver 2026
           <ArrowIcon />
