@@ -236,7 +236,7 @@ const STATIONS = [
     fullTitle: "MediResource Inc.",
     subtitle: "Product Designer",
     meta: "Toronto, ON · Jun–Dec 2024",
-    desc: "Shipped responsive digital health SaaS flows and reusable design components on contract for Canadian clinical web tools.",
+    desc: "Built a reusable design system that powered 2 annual conferences and cut redundant production work by 30%.",
     x: 790,
     y: 192,
     labelPos: "bottom",
