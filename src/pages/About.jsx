@@ -1,8 +1,14 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import ArrowIcon from "../components/ArrowIcon";
 import usePageReveal from "../hooks/usePageReveal";
 import "./About.css";
+
+const TRACK_PATHS = {
+  pm: "M 604 136 L 680 136 Q 692 136 700 126 L 707 118 Q 715 108 728 108 L 784 108 Q 798 108 808 98 L 810 96 Q 820 86 836 86 L 968 86",
+  ds: "M 152 229 L 614 229 Q 628 229 637 219 L 644 202 Q 652 192 666 192 L 826 192 Q 840 192 852 180 L 864 168 Q 876 156 890 156 L 900 156",
+  ed: "M 242 330 L 660 330 Q 676 330 688 318 L 708 297 Q 720 285 738 285 L 840 285",
+};
 
 const LINES = {
   pm: {
@@ -12,7 +18,7 @@ const LINES = {
     span: "2023 to Present",
     subtitle: "4 stops across Canada, from 0 to 1 launches to enterprise scale",
     summary:
-      "Shipping AI products from early prototypes and capstone roadmaps to enterprise decision intelligence releases.",
+      "Shipping AI products from early 0 to 1 prototypes and capstones to enterprise decision intelligence releases.",
   },
   ds: {
     id: "ds",
@@ -21,7 +27,7 @@ const LINES = {
     span: "2018 to 2026",
     subtitle: "6 stops across Vancouver, San Diego, Singapore, and Toronto",
     summary:
-      "Building visual craft, user research, and end to end product design across editorial, FinTech, and digital health SaaS.",
+      "Visual craft, user research, and end to end product design across editorial, FinTech, and digital health SaaS.",
   },
   ed: {
     id: "ed",
@@ -30,7 +36,7 @@ const LINES = {
     span: "2020 to 2027",
     subtitle: "3 universities across Canada and Singapore",
     summary:
-      "Interdisciplinary training in HCI, interaction design, and business at Waterloo and NTU, continuing with a Master of Digital Media at UBC.",
+      "Interdisciplinary HCI, design, and business studies across Waterloo, NTU, and UBC (currently on leave at IBM).",
   },
 };
 
@@ -44,7 +50,7 @@ const STATIONS = [
     fullTitle: "Blue Guardian",
     subtitle: "Founding Product Designer",
     meta: "London, ON · Nov 2023 to Jun 2024",
-    desc: "Designed and launched a 0 to 1 generative AI wellness chatbot from blank canvas through engineering handoff and QA.",
+    desc: "Took a generative AI wellness chatbot 0 to 1 from blank canvas to launch, reaching 300+ users across 3+ conversation modes.",
     x: 668,
     y: 136,
     interchangeToY: 192,
@@ -59,7 +65,7 @@ const STATIONS = [
     fullTitle: "Sun Life",
     subtitle: "Product Manager, Capstone",
     meta: "Waterloo, ON · Jan to Apr 2024",
-    desc: "First dedicated product management project with a major Canadian financial institution, focused on scoping, roadmapping, and stakeholder alignment.",
+    desc: "Scoped and roadmapped my first enterprise PM project with Sun Life stakeholders, bridging research insights and delivery.",
     x: 735,
     y: 108,
     labelPos: "top",
@@ -75,7 +81,7 @@ const STATIONS = [
     meta: "Vancouver, BC · Jan to Apr 2026",
     desc: (
       <>
-        Led a 6 person cross functional team as sole PM to ship Wildlight AI in three months, showcased at{" "}
+        Led a 6 person team 0 to 1 in 3 months, cutting onboarding 70% ahead of our showcase at{" "}
         <a className="case-inline-link" href="https://vancouver.websummit.com/" target="_blank" rel="noreferrer">
           Web Summit Vancouver 2026
           <ArrowIcon />
@@ -99,7 +105,7 @@ const STATIONS = [
     meta: "Markham, ON · May 2026 to Present",
     desc: (
       <>
-        Building enterprise AI decision tools featured in{" "}
+        Cut policy review time 40% for 30+ enterprise teams in{" "}
         <a
           className="case-inline-link"
           href="https://www.ibm.com/products/decision-intelligence"
@@ -119,7 +125,7 @@ const STATIONS = [
           IDC MarketScape Leader
           <ArrowIcon />
         </a>{" "}
-        recognition, plus a weekly AI meeting workspace.
+        submission.
       </>
     ),
     x: 968,
@@ -137,12 +143,12 @@ const STATIONS = [
     meta: "Open to conversations",
     desc: (
       <>
-        Currently on leave from UBC while building at IBM. Reach out via{" "}
+        Currently building at IBM and on leave from UBC. Say hi via{" "}
         <a className="case-inline-link" href="mailto:lyuchristal@gmail.com">
           Email
           <ArrowIcon />
         </a>{" "}
-        for a full resume or connect on{" "}
+        for my full resume or connect anytime on{" "}
         <a
           className="case-inline-link"
           href="https://www.linkedin.com/in/lyuchristal"
@@ -170,7 +176,7 @@ const STATIONS = [
     fullTitle: "KAVYAR",
     subtitle: "Published Photographer",
     meta: "Vancouver, BC · Sep 2018 to May 2023",
-    desc: "Editorial photography published in international magazines including Marika Magazine (118k) and Shuba Magazine (106k).",
+    desc: "Shot editorial series featured internationally in Marika Magazine (118k) and Shuba Magazine (106k), honing visual taste.",
     x: 190,
     y: 229,
     labelPos: "top",
@@ -184,7 +190,7 @@ const STATIONS = [
     fullTitle: "The myBalto Foundation",
     subtitle: "Product Designer",
     meta: "San Diego, CA · May to Jul 2023",
-    desc: "Designed consumer financial workflows and digital care tools at a California pet and veterinary FinTech startup.",
+    desc: "Shaped consumer financial workflows and digital care tools for a California pet and veterinary FinTech startup.",
     x: 530,
     y: 229,
     labelPos: "top",
@@ -198,7 +204,7 @@ const STATIONS = [
     fullTitle: "National University of Singapore, ISS",
     subtitle: "Research Assistant",
     meta: "Singapore · May to Aug 2023",
-    desc: "Led user research for global blended learning programmes and built a learner analytics dashboard at Singapore's top ranked university.",
+    desc: "Redesigned blended learning for 2,000+ global learners and built an analytics dashboard cutting reporting time by 50%.",
     x: 598,
     y: 229,
     labelPos: "top",
@@ -212,7 +218,7 @@ const STATIONS = [
     fullTitle: "MediResource Inc.",
     subtitle: "Product Designer",
     meta: "Toronto, ON · Jun to Dec 2024",
-    desc: "Contract product designer shipping digital health SaaS web products and scalable design components.",
+    desc: "Shipped responsive digital health SaaS flows and reusable design components on contract for Canadian clinical web tools.",
     x: 790,
     y: 192,
     labelPos: "bottom",
@@ -228,7 +234,7 @@ const STATIONS = [
     fullTitle: "University of Waterloo",
     subtitle: "Bachelor of Global Business & Digital Arts",
     meta: "Waterloo, ON · 2020 to 2024",
-    desc: "Interaction Design and Business (HCI) with Dean's Honors (3.9 / 4.0) and a Diploma in Japanese Language, including Tottori University summer immersion.",
+    desc: "HCI and business with Dean's Honors (3.9 / 4.0) plus a Japanese Language Diploma and Tottori University summer immersion.",
     x: 300,
     y: 330,
     labelPos: "bottom",
@@ -242,7 +248,7 @@ const STATIONS = [
     fullTitle: "Nanyang Technological University",
     subtitle: "Semester Abroad, School of Art, Design and Media",
     meta: "Singapore · Aug to Dec 2022",
-    desc: "Exchange semester studying Interactive Product Design, 3D Production, Computer Aided Design, and Game Design.",
+    desc: "Exchange term exploring Interactive Product Design, 3D Production, CAD, and Game Design across ADM studio courses.",
     x: 470,
     y: 330,
     labelPos: "bottom",
@@ -256,7 +262,7 @@ const STATIONS = [
     fullTitle: "The University of British Columbia",
     subtitle: "Master of Digital Media (On leave)",
     meta: "Vancouver, BC · 2025 to 2027",
-    desc: "Product Management and Human Computer Interaction at the Centre for Digital Media (GPA 4.10 / 4.33), currently on leave while working at IBM.",
+    desc: "Focused on PM and HCI at the Centre for Digital Media (GPA 4.10 / 4.33), currently on leave while building at IBM.",
     x: 840,
     y: 285,
     labelPos: "bottom",
@@ -271,8 +277,33 @@ const MOBILE_FILTERS = [
   { id: "ed", label: "Education", color: "var(--transit-ed)" },
 ];
 
+function findClosestPathLength(pathEl, targetX, targetY) {
+  const total = pathEl.getTotalLength();
+  const steps = Math.max(40, Math.round(total / 6));
+  let bestLen = 0;
+  let bestDist = Infinity;
+
+  for (let i = 0; i <= steps; i += 1) {
+    const len = (i / steps) * total;
+    const pt = pathEl.getPointAtLength(len);
+    const dx = pt.x - targetX;
+    const dy = pt.y - targetY;
+    const dist = dx * dx + dy * dy;
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestLen = len;
+    }
+  }
+  return bestLen;
+}
+
 export default function About() {
   const pageRef = useRef(null);
+  const trackRefs = useRef({});
+  const travelerRef = useRef(null);
+  const prevStationRef = useRef(STATIONS.find((s) => s.id === "ibm"));
+  const animFrameRef = useRef(null);
+
   const outletContext = useOutletContext();
   const transition = outletContext?.transition ?? {
     isInitialLoad: true,
@@ -285,6 +316,7 @@ export default function About() {
   const [selectedId, setSelectedId] = useState("ibm");
   const [mobileFilter, setMobileFilter] = useState("all");
   const [mobileExpandedId, setMobileExpandedId] = useState("ibm");
+  const [travelDot, setTravelDot] = useState(null);
 
   const revealTargets = useMemo(
     () => [
@@ -299,16 +331,84 @@ export default function About() {
     revealKey: transition.routeKey,
   });
 
+  useEffect(() => {
+    return () => {
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    };
+  }, []);
+
+  const animateTravel = (fromStation, toStation) => {
+    if (!fromStation || !toStation || fromStation.id === toStation.id) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+    if (animFrameRef.current) {
+      cancelAnimationFrame(animFrameRef.current);
+      animFrameRef.current = null;
+    }
+
+    const sharedLine = toStation.lines.find((lid) => fromStation.lines.includes(lid));
+    const pathEl = sharedLine ? trackRefs.current[sharedLine] : null;
+    const isRegularBoth = fromStation.type !== "interchange" && toStation.type !== "interchange" && fromStation.type !== "spark" && toStation.type !== "spark";
+    const color = sharedLine ? LINES[sharedLine].cssVar : LINES[toStation.lines[0]].cssVar;
+
+    const fromY =
+      sharedLine === "ds" && fromStation.interchangeToY ? fromStation.interchangeToY : fromStation.y;
+    const toY = sharedLine === "ds" && toStation.interchangeToY ? toStation.interchangeToY : toStation.y;
+
+    const duration = pathEl && isRegularBoth ? 380 : 300;
+    const startTime = performance.now();
+
+    let startLen = 0;
+    let endLen = 0;
+    if (pathEl && sharedLine) {
+      startLen = findClosestPathLength(pathEl, fromStation.x, fromY);
+      endLen = findClosestPathLength(pathEl, toStation.x, toY);
+    }
+
+    setTravelDot({ x: fromStation.x, y: fromY, color });
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Cubic ease-out
+      const eased = 1 - (1 - t) ** 3;
+
+      let cx = fromStation.x + (toStation.x - fromStation.x) * eased;
+      let cy = fromY + (toY - fromY) * eased;
+
+      if (pathEl && sharedLine) {
+        const pt = pathEl.getPointAtLength(startLen + (endLen - startLen) * eased);
+        cx = pt.x;
+        cy = pt.y;
+      }
+
+      if (travelerRef.current) {
+        travelerRef.current.setAttribute("cx", cx.toFixed(2));
+        travelerRef.current.setAttribute("cy", cy.toFixed(2));
+      }
+
+      if (t < 1) {
+        animFrameRef.current = requestAnimationFrame(tick);
+      } else {
+        animFrameRef.current = null;
+        setTravelDot(null);
+      }
+    };
+
+    animFrameRef.current = requestAnimationFrame(tick);
+  };
+
   const activeLineFilter = selectedType === "line" ? selectedId : null;
   const lineOpacity = (lineId) => {
-    if (!activeLineFilter) return lineId === "pm" ? 1 : 0.88;
-    return activeLineFilter === lineId ? 1 : 0.14;
+    if (!activeLineFilter) return 1;
+    return activeLineFilter === lineId ? 1 : 0.16;
   };
 
   const handleCanvasClick = () => {
     if (selectedType === "line") {
       setSelectedType("station");
       setSelectedId("ibm");
+      prevStationRef.current = STATIONS.find((s) => s.id === "ibm");
     }
   };
 
@@ -317,6 +417,7 @@ export default function About() {
     if (selectedType === "line" && selectedId === lineId) {
       setSelectedType("station");
       setSelectedId("ibm");
+      prevStationRef.current = STATIONS.find((s) => s.id === "ibm");
     } else {
       setSelectedType("line");
       setSelectedId(lineId);
@@ -325,6 +426,11 @@ export default function About() {
 
   const handleStationClick = (event, stationId) => {
     event.stopPropagation();
+    const nextStation = STATIONS.find((s) => s.id === stationId);
+    if (selectedType === "station" && nextStation) {
+      animateTravel(prevStationRef.current, nextStation);
+    }
+    prevStationRef.current = nextStation;
     setSelectedType("station");
     setSelectedId(stationId);
   };
@@ -369,12 +475,13 @@ export default function About() {
   const pmOp = lineOpacity("pm");
   const dsOp = lineOpacity("ds");
   const edOp = lineOpacity("ed");
+  const detailKey = `${selectedType}-${selectedId}`;
 
   return (
     <section ref={pageRef} className="about-transit-page">
       <header className={heroClassName} style={revealStyle}>
         <h1>Christal Lyu</h1>
-        <p>Product Manager @IBM Data, AI &amp; Automation</p>
+        <p>From pixels to people, I build products with innovation and heart.</p>
       </header>
 
       <div className={bodyClassName} style={revealStyle}>
@@ -391,13 +498,16 @@ export default function About() {
 
               {/* Education Line (Soft Cool Gray) */}
               <path
+                ref={(el) => {
+                  trackRefs.current.ed = el;
+                }}
                 className="transit-track"
-                d="M 244 330 L 660 330 Q 676 330 688 318 L 708 297 Q 720 285 738 285 L 840 285"
+                d={TRACK_PATHS.ed}
                 fill="none"
                 stroke="var(--transit-ed)"
                 strokeWidth="3.8"
                 strokeOpacity={edOp}
-                strokeLinecap="round"
+                strokeLinecap="butt"
                 strokeLinejoin="round"
               />
               <line
@@ -426,25 +536,31 @@ export default function About() {
 
               {/* Design & Research Line (Botanical Moss Green — Wood element) */}
               <path
+                ref={(el) => {
+                  trackRefs.current.ds = el;
+                }}
                 className="transit-track"
-                d="M 152 229 L 614 229 Q 628 229 637 219 L 644 202 Q 652 192 666 192 L 826 192 Q 840 192 852 180 L 864 168 Q 876 156 890 156 L 900 156"
+                d={TRACK_PATHS.ds}
                 fill="none"
                 stroke="var(--transit-ds)"
                 strokeWidth="3.8"
                 strokeOpacity={dsOp}
-                strokeLinecap="round"
+                strokeLinecap="butt"
                 strokeLinejoin="round"
               />
 
               {/* Product & AI Main Bold Line (IBM Blue) */}
               <path
+                ref={(el) => {
+                  trackRefs.current.pm = el;
+                }}
                 className="transit-track"
-                d="M 604 136 L 680 136 Q 692 136 700 126 L 707 118 Q 715 108 728 108 L 784 108 Q 798 108 808 98 L 810 96 Q 820 86 836 86 L 968 86"
+                d={TRACK_PATHS.pm}
                 fill="none"
                 stroke="var(--transit-pm)"
                 strokeWidth="6"
                 strokeOpacity={pmOp}
-                strokeLinecap="round"
+                strokeLinecap="butt"
                 strokeLinejoin="round"
               />
 
@@ -460,10 +576,9 @@ export default function About() {
                 strokeLinecap="round"
               />
 
-              {/* Clickable Full-Name Line Pills */}
+              {/* Clickable Full-Name Line Pills (opaque backing so zero track bleed shows through) */}
               <g
                 className="transit-badge"
-                style={{ opacity: pmOp }}
                 role="button"
                 tabIndex={0}
                 aria-label="Select Product and AI line"
@@ -471,7 +586,8 @@ export default function About() {
                 onClick={(e) => handleLineClick(e, "pm")}
                 onKeyDown={(e) => handleKeyActivate(e, (ev) => handleLineClick(ev, "pm"))}
               >
-                <g className="transit-badge-inner">
+                <rect x="502" y="122" width="104" height="28" rx="4" fill="var(--bg)" />
+                <g className="transit-badge-inner" style={{ opacity: pmOp }}>
                   {activeLineFilter === "pm" ? (
                     <rect
                       x="498"
@@ -492,7 +608,6 @@ export default function About() {
 
               <g
                 className="transit-badge"
-                style={{ opacity: dsOp }}
                 role="button"
                 tabIndex={0}
                 aria-label="Select Design and Research line"
@@ -500,7 +615,8 @@ export default function About() {
                 onClick={(e) => handleLineClick(e, "ds")}
                 onKeyDown={(e) => handleKeyActivate(e, (ev) => handleLineClick(ev, "ds"))}
               >
-                <g className="transit-badge-inner">
+                <rect x="16" y="215" width="138" height="28" rx="4" fill="var(--bg)" />
+                <g className="transit-badge-inner" style={{ opacity: dsOp }}>
                   {activeLineFilter === "ds" ? (
                     <rect
                       x="12"
@@ -521,7 +637,6 @@ export default function About() {
 
               <g
                 className="transit-badge"
-                style={{ opacity: edOp }}
                 role="button"
                 tabIndex={0}
                 aria-label="Select Education line"
@@ -529,7 +644,8 @@ export default function About() {
                 onClick={(e) => handleLineClick(e, "ed")}
                 onKeyDown={(e) => handleKeyActivate(e, (ev) => handleLineClick(ev, "ed"))}
               >
-                <g className="transit-badge-inner">
+                <rect x="158" y="316" width="86" height="28" rx="4" fill="var(--bg)" />
+                <g className="transit-badge-inner" style={{ opacity: edOp }}>
                   {activeLineFilter === "ed" ? (
                     <rect
                       x="154"
@@ -690,7 +806,7 @@ export default function About() {
                           NOW
                         </text>
                       </>
-                    ) : isSelected ? (
+                    ) : isSelected && !travelDot ? (
                       <circle
                         className="transit-node-core"
                         cx={s.x}
@@ -734,47 +850,65 @@ export default function About() {
                   </g>
                 );
               })}
+
+              {/* Animated Traveling Dot during station transitions */}
+              {travelDot ? (
+                <circle
+                  ref={travelerRef}
+                  cx={travelDot.x}
+                  cy={travelDot.y}
+                  r="8.5"
+                  fill={travelDot.color}
+                  stroke="var(--bg)"
+                  strokeWidth="2.4"
+                  pointerEvents="none"
+                />
+              ) : null}
             </svg>
           </div>
 
+          <p className="transit-hint">Click any station or line to explore</p>
+
           {/* Full-Width Footer-Aligned Detail Panel */}
           <div className="transit-detail" aria-live="polite">
-            {selectedType === "line" && activeLine ? (
-              <>
-                <div className="transit-detail-head">
-                  <div className="transit-detail-title-wrap">
-                    <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
-                      {activeLine.name}
-                    </span>
-                    <h2>{activeLine.name} Line</h2>
+            <div key={detailKey} className="transit-detail-swap">
+              {selectedType === "line" && activeLine ? (
+                <>
+                  <div className="transit-detail-head">
+                    <div className="transit-detail-title-wrap">
+                      <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
+                        {activeLine.name}
+                      </span>
+                      <h2>{activeLine.name} Line</h2>
+                    </div>
+                    <span className="transit-detail-meta">{activeLine.span}</span>
                   </div>
-                  <span className="transit-detail-meta">{activeLine.span}</span>
-                </div>
-                <p className="transit-detail-sub">{activeLine.subtitle}</p>
-                <p className="transit-detail-desc">{activeLine.summary}</p>
-              </>
-            ) : (
-              <>
-                <div className="transit-detail-head">
-                  <div className="transit-detail-title-wrap">
-                    {activeStation.lines.map((lid) => {
-                      const lineObj = LINES[lid];
-                      const bg = activeStation.type === "spark" ? "var(--transit-star)" : lineObj.cssVar;
-                      const label = activeStation.type === "spark" ? "Next" : lineObj.name;
-                      return (
-                        <span key={lid} className="transit-line-pill" style={{ background: bg }}>
-                          {label}
-                        </span>
-                      );
-                    })}
-                    <h2>{activeStation.fullTitle}</h2>
+                  <p className="transit-detail-sub">{activeLine.subtitle}</p>
+                  <p className="transit-detail-desc">{activeLine.summary}</p>
+                </>
+              ) : (
+                <>
+                  <div className="transit-detail-head">
+                    <div className="transit-detail-title-wrap">
+                      {activeStation.lines.map((lid) => {
+                        const lineObj = LINES[lid];
+                        const bg = activeStation.type === "spark" ? "var(--transit-star)" : lineObj.cssVar;
+                        const label = activeStation.type === "spark" ? "Next" : lineObj.name;
+                        return (
+                          <span key={lid} className="transit-line-pill" style={{ background: bg }}>
+                            {label}
+                          </span>
+                        );
+                      })}
+                      <h2>{activeStation.fullTitle}</h2>
+                    </div>
+                    <span className="transit-detail-meta">{activeStation.meta}</span>
                   </div>
-                  <span className="transit-detail-meta">{activeStation.meta}</span>
-                </div>
-                <p className="transit-detail-sub">{activeStation.subtitle}</p>
-                <p className="transit-detail-desc">{activeStation.desc}</p>
-              </>
-            )}
+                  <p className="transit-detail-sub">{activeStation.subtitle}</p>
+                  <p className="transit-detail-desc">{activeStation.desc}</p>
+                </>
+              )}
+            </div>
           </div>
         </section>
 
