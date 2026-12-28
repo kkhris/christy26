@@ -42,7 +42,7 @@ function SuspendedRoute({ component: Component }) {
 }
 
 export default function AppRoutes({ components, preloadCase, preloadCases }) {
-  const { Home, Wildlight, BlueGuardian, NusIss, Ibm } = components;
+  const { Home, About, Wildlight, BlueGuardian, NusIss, Ibm } = components;
 
   return (
     <Suspense fallback={null}>
@@ -50,8 +50,8 @@ export default function AppRoutes({ components, preloadCase, preloadCases }) {
         <Route path="/unlock" element={<UnlockPreview preloadCase={preloadCase} preloadCases={preloadCases} />} />
         <Route path="/" element={<AppShell preloadCase={preloadCase} preloadCases={preloadCases} />}>
           <Route index element={<Home />} />
-          <Route path="about" element={<Navigate to="/" replace />} />
-          <Route path="about-timeline-draft" element={<Navigate to="/" replace />} />
+          <Route path="about" element={<About />} />
+          <Route path="about-timeline-draft" element={<Navigate to="/about" replace />} />
           <Route path="projects">
             <Route path="ibm" element={<SuspendedRoute component={Ibm} />} />
             <Route path="wildlight" element={<SuspendedRoute component={Wildlight} />} />

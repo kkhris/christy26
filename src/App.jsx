@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import AppRoutes from "./AppRoutes";
+import About from "./pages/About";
 import Home from "./pages/Home";
 import { loadBlueGuardian, loadIbm, loadNusIss, loadWildlight, preloadCase, preloadCases } from "./routeLoaders";
 
@@ -15,6 +16,7 @@ export default function App() {
       preloadCases={preloadCases}
       components={{
         Home,
+        About,
         Wildlight,
         BlueGuardian,
         NusIss,

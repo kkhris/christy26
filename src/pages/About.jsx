@@ -1,423 +1,931 @@
 import { useMemo, useRef, useState } from "react";
+import { useOutletContext } from "react-router-dom";
+import ArrowIcon from "../components/ArrowIcon";
 import usePageReveal from "../hooks/usePageReveal";
-import { assetPath } from "../utils/paths";
+import "./About.css";
 
-const journeyItems = [
+const LINES = {
+  pm: {
+    id: "pm",
+    name: "Product & AI",
+    cssVar: "var(--transit-pm)",
+    span: "2023 to Present",
+    subtitle: "4 stops across Canada, from 0 to 1 launches to enterprise scale",
+    summary:
+      "Shipping AI products from early prototypes and capstone roadmaps to enterprise decision intelligence releases.",
+  },
+  ds: {
+    id: "ds",
+    name: "Design & Research",
+    cssVar: "var(--transit-ds)",
+    span: "2018 to 2026",
+    subtitle: "6 stops across Vancouver, San Diego, Singapore, and Toronto",
+    summary:
+      "Building visual craft, user research, and end to end product design across editorial, FinTech, and digital health SaaS.",
+  },
+  ed: {
+    id: "ed",
+    name: "Education",
+    cssVar: "var(--transit-ed)",
+    span: "2020 to 2027",
+    subtitle: "3 universities across Canada and Singapore",
+    summary:
+      "Interdisciplinary training in HCI, interaction design, and business at Waterloo and NTU, continuing with a Master of Digital Media at UBC.",
+  },
+};
+
+const STATIONS = [
+  // Product & AI Line
   {
-    id: "waterloo",
-    position: "4%",
-    labelX: "42px",
-    type: "education",
-    date: "2020 - 2024",
-    location: "Waterloo, Canada",
-    title: "University of Waterloo",
-    role: "GBDA",
-    description:
-      "This is where design became more than visuals for me. I learned to think across people, systems, media, and the messy space between an idea and something someone can actually use.",
-    logoText: "University of Waterloo",
-    major: true,
-    align: "top",
-    images: [
-      {
-        src: assetPath("/assets/about-waterfront.jpg"),
-        alt: "Christal standing by the waterfront",
-        caption: "A foundation in design, research, and digital media.",
-      },
-    ],
+    id: "bg",
+    order: 6,
+    lines: ["pm", "ds"],
+    mapLines: ["Blue Guardian"],
+    fullTitle: "Blue Guardian",
+    subtitle: "Founding Product Designer · Generative AI",
+    meta: "London, ON · Nov 2023 to Jun 2024",
+    desc: "Designed and launched a 0 to 1 generative AI wellness chatbot from blank canvas through engineering handoff and pre launch QA.",
+    x: 590,
+    y: 136,
+    interchangeToY: 192,
+    labelPos: "top",
+    type: "interchange",
+    links: [],
   },
   {
-    id: "ntu",
-    position: "35.1%",
-    type: "education",
-    date: "2022",
-    location: "Singapore",
-    title: "NTU Singapore",
-    role: "Semester Abroad",
-    description:
-      "Living and studying in Singapore changed the way I looked at context. It made product thinking feel more cultural, more observant, and much less one-size-fits-all.",
-    logoText: "NTU Singapore",
-    major: true,
-    align: "bottom",
-    images: [
-      {
-        src: assetPath("/assets/websumit01.jpg"),
-        alt: "",
-        caption: "A chapter of studying, wandering, and paying closer attention.",
-      },
-      {
-        src: assetPath("/assets/nus-annual-luncheon-v2.jpg"),
-        alt: "",
-        caption: "Learning outside my usual environment.",
-      },
-    ],
-  },
-  {
-    id: "nus",
-    position: "47.3%",
-    labelY: "34px",
-    type: "design",
-    date: "May 2023",
-    location: "Singapore",
-    title: "NUS Singapore",
-    role: "Design Research",
-    description:
-      "A research and design chapter that helped me translate messy observations into clearer product and communication systems.",
-    logo: assetPath("/assets/nus-logo.svg"),
-    logoText: "NUS Singapore",
-    major: true,
-    align: "top",
-    images: [
-      {
-        src: assetPath("/assets/nus-dashboard-april-detail.png"),
-        alt: "",
-        caption: "Making institutional information easier to understand and act on.",
-      },
-    ],
-  },
-  {
-    id: "mediresource",
-    position: "50%",
-    type: "design",
-    date: "Jul 2023",
-    location: "Toronto, Canada",
-    title: "MediResource",
-    role: "Product Design Intern",
-    description:
-      "A practical step into healthcare product work, where clarity mattered because the subject matter was personal, sensitive, and easy to make overwhelming.",
-    logoText: "MediResource",
-    major: true,
-    align: "bottom",
-    images: [
-      {
-        src: assetPath("/assets/thematic-analysis.webp"),
-        alt: "",
-        caption: "Turning scattered findings into product direction.",
-      },
-    ],
-  },
-  {
-    id: "blue-guardian",
-    position: "55.4%",
-    type: "design",
-    date: "Nov 2023",
-    location: "Waterloo, Canada",
-    title: "Blue Guardian",
-    role: "Product Design",
-    description:
-      "A student product project about making AI support feel less intimidating. It helped me practice the balance between usefulness, trust, and emotional tone.",
-    logoText: "Blue Guardian",
-    major: false,
-    align: "top",
-    images: [
-      {
-        src: assetPath("/assets/blue-guardian-hover-light.png"),
-        alt: "",
-        caption: "Designing around reassurance, not just functionality.",
-      },
-      {
-        src: assetPath("/assets/blue-guardian-instagram-01.png"),
-        alt: "",
-        caption: "Visual language for a gentler AI product.",
-      },
-    ],
-  },
-  {
-    id: "sun-life",
-    position: "58.1%",
-    labelY: "34px",
-    type: "pm",
-    date: "Jan 2024",
-    location: "Toronto, Canada",
-    title: "Sun Life",
-    role: "Product Management",
-    description:
-      "A product management chapter focused on turning needs, constraints, and business context into clearer next steps.",
-    logoText: "Sun Life",
-    major: true,
-    align: "bottom",
-    images: [
-      {
-        src: assetPath("/assets/blogs/03-cover-light.webp"),
-        alt: "",
-        caption: "Product thinking around needs, tradeoffs, and decision-making.",
-      },
-    ],
-  },
-  {
-    id: "cdm",
-    position: "85.1%",
-    type: "education",
-    date: "Sep 2025",
-    location: "Vancouver, Canada",
-    title: "Centre for Digital Media",
-    role: "Master of Digital Media",
-    description:
-      "CDM brought design, technology, and business into the same room. It pushed me toward cross-functional product work and made collaboration feel like part of the craft.",
-    logoText: "Centre for Digital Media",
-    major: false,
-    align: "top",
-    images: [
-      {
-        src: assetPath("/assets/Design System.png"),
-        alt: "",
-        caption: "Systems thinking across design and product delivery.",
-      },
-    ],
+    id: "sunlife",
+    order: 7,
+    lines: ["pm"],
+    mapLines: ["Sun Life"],
+    fullTitle: "Sun Life",
+    subtitle: "Product Manager, Capstone · Financial Services",
+    meta: "Waterloo, ON · Jan to Apr 2024",
+    desc: "First dedicated product management mandate with a major Canadian financial institution, focused on scoping, roadmapping, and stakeholder alignment.",
+    x: 672,
+    y: 108,
+    labelPos: "top",
+    type: "regular",
+    links: [],
   },
   {
     id: "accenture",
-    position: "90.6%",
-    type: "design",
-    date: "Jan 2026",
-    location: "Vancouver, Canada",
-    title: "Accenture",
-    role: "UX Consultant",
-    description:
-      "Consulting taught me to move between ambiguity and action quickly: understand the domain, name the constraint, and shape an experience that helps people decide.",
-    logo: assetPath("/assets/accenture-logo.svg"),
-    logoClass: "logo-invert",
-    logoText: "Accenture",
-    major: true,
-    align: "bottom",
-    images: [
-      {
-        src: assetPath("/assets/archive/accenture-cover-01 2.png"),
-        alt: "",
-        caption: "AI workflow exploration and experience framing.",
-      },
-      {
-        src: assetPath("/assets/archive/accenture-hover 2.png"),
-        alt: "",
-        caption: "Interface details from the case archive.",
-      },
-    ],
+    order: 10,
+    lines: ["pm", "ds"],
+    mapLines: ["Accenture"],
+    fullTitle: "Accenture · Wildlight AI",
+    subtitle: "Sole Product Manager · 0 to 1 AI Launch",
+    meta: "Vancouver, BC · Jan to Apr 2026",
+    desc: "Led a 6 person cross functional team to ship Wildlight AI in three months, featured live at Web Summit Vancouver 2026.",
+    x: 845,
+    y: 86,
+    interchangeToY: 156,
+    labelPos: "top",
+    type: "interchange",
+    links: [{ label: "Web Summit Vancouver '26", href: "https://vancouver.websummit.com/" }],
   },
   {
     id: "ibm",
-    position: "96%",
-    type: "pm",
-    date: "May 2026 - Now",
-    location: "Toronto, Canada",
-    title: "IBM",
-    role: "Product Manager",
-    description:
-      "The current thread: AI product management, decision intelligence, and building tools that make complex business choices easier to understand and act on.",
-    logo: assetPath("/assets/ibm-logo-blue-rgb.png"),
-    logoText: "IBM",
-    major: true,
-    align: "top",
-    images: [
-      {
-        src: assetPath("/assets/ibm-logo-blue-rgb.png"),
-        alt: "",
-        caption: "Current focus: AI product and decision intelligence.",
-      },
+    order: 11,
+    lines: ["pm"],
+    mapLines: ["IBM"],
+    fullTitle: "IBM · Decision Intelligence",
+    subtitle: "Product Manager · Agentic AI & Business Automation",
+    meta: "Markham, ON · May 2026 to Present",
+    desc: "Building enterprise AI decision tools featured in IBM's October 2026 release and IDC MarketScape Leader recognition, plus a weekly AI meeting workspace.",
+    x: 945,
+    y: 86,
+    labelPos: "top",
+    type: "current",
+    links: [
+      { label: "Oct '26 Release", href: "https://www.ibm.com/products/decision-intelligence" },
+      { label: "IDC MarketScape Leader", href: "https://www.ibm.com/products/decision-intelligence" },
     ],
   },
+  {
+    id: "future",
+    order: 12,
+    lines: ["pm"],
+    mapLines: [],
+    fullTitle: "What comes next",
+    subtitle: "Still unfolding",
+    meta: "Open to conversations",
+    desc: "Currently on leave from UBC while building at IBM. Always happy to connect about AI product roles, design, or interesting problems.",
+    x: 1040,
+    y: 58,
+    labelPos: "none",
+    type: "spark",
+    links: [
+      { label: "Email for Resume", href: "mailto:lyuchristal@gmail.com" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/lyuchristal" },
+    ],
+  },
+
+  // Design & Research Line
+  {
+    id: "kavyar",
+    order: 1,
+    lines: ["ds"],
+    mapLines: ["KAVYAR"],
+    fullTitle: "KAVYAR",
+    subtitle: "Published Editorial Photographer · Nearly 5 Years",
+    meta: "Vancouver, BC · Sep 2018 to May 2023",
+    desc: "Editorial photography published in international magazines including Marika Magazine (118k) and Shuba Magazine (106k).",
+    x: 225,
+    y: 229,
+    labelPos: "top",
+    type: "regular",
+    links: [],
+  },
+  {
+    id: "mybalto",
+    order: 4,
+    lines: ["ds"],
+    mapLines: ["myBalto"],
+    fullTitle: "The myBalto Foundation",
+    subtitle: "Product Designer · Pet & Veterinary FinTech",
+    meta: "San Diego, CA · May to Jul 2023",
+    desc: "Designed consumer financial workflows and digital care tools at a California pet and veterinary FinTech startup.",
+    x: 438,
+    y: 229,
+    labelPos: "top",
+    type: "regular",
+    links: [],
+  },
+  {
+    id: "nus",
+    order: 5,
+    lines: ["ds"],
+    mapLines: ["NUS-ISS"],
+    fullTitle: "National University of Singapore (ISS)",
+    subtitle: "Research Assistant · Digital Innovation & Design",
+    meta: "Singapore · May to Aug 2023",
+    desc: "Worked at Singapore's top ranked university on user research for global blended learning programmes and built a learner analytics dashboard.",
+    x: 518,
+    y: 229,
+    labelPos: "top",
+    type: "regular",
+    links: [],
+  },
+  {
+    id: "mediresource",
+    order: 8,
+    lines: ["ds"],
+    mapLines: ["MediResource"],
+    fullTitle: "MediResource Inc.",
+    subtitle: "Product Designer · Digital Health SaaS",
+    meta: "Toronto, ON · Jun to Dec 2024",
+    desc: "Full time contract product designer shipping digital health web products and scalable design components across patient and clinical tools.",
+    x: 728,
+    y: 192,
+    labelPos: "bottom",
+    type: "regular",
+    links: [],
+  },
+
+  // Education Line
+  {
+    id: "waterloo",
+    order: 2,
+    lines: ["ed"],
+    mapLines: ["University of", "Waterloo"],
+    fullTitle: "University of Waterloo",
+    subtitle: "Top Canadian Tech & HCI University · Dean's Honors (3.9 / 4.0)",
+    meta: "Waterloo, ON · 2020 to 2024",
+    desc: "Bachelor of Global Business and Digital Arts (HCI), with a Diploma in Japanese Language including Tottori University summer immersion.",
+    x: 275,
+    y: 330,
+    labelPos: "bottom",
+    type: "regular",
+    links: [],
+  },
+  {
+    id: "ntu",
+    order: 3,
+    lines: ["ed"],
+    mapLines: ["Nanyang Technological", "University"],
+    fullTitle: "Nanyang Technological University",
+    subtitle: "Top Ranked Asian University · Semester Abroad (ADM)",
+    meta: "Singapore · Aug to Dec 2022",
+    desc: "Exchange semester at the School of Art, Design and Media studying Interactive Product Design, 3D Production, CAD, and Game Design.",
+    x: 410,
+    y: 330,
+    labelPos: "bottom",
+    type: "regular",
+    links: [],
+  },
+  {
+    id: "ubc",
+    order: 9,
+    lines: ["ed"],
+    mapLines: ["University of", "British Columbia"],
+    fullTitle: "The University of British Columbia",
+    subtitle: "Top Canadian Research University · GPA 4.10 / 4.33 · On Leave",
+    meta: "Vancouver, BC · 2025 to 2027",
+    desc: "Master of Digital Media at the Centre for Digital Media focusing on Product Management and HCI. Currently on leave while working at IBM.",
+    x: 765,
+    y: 285,
+    labelPos: "bottom",
+    type: "regular",
+    links: [],
+  },
 ];
 
-const journeyYearMarkers = [
-  { label: "2020", position: "4%" },
-  { label: "2022", position: "25.6%" },
-  { label: "2024", position: "58.1%" },
-  { label: "2026 / Now", position: "96%" },
-];
-
-const notes = [
-  {
-    title: "Semester in Singapore",
-    description: "Heat, humidity, and lots of chicken rice.",
-    href: "https://sage-rook-c0d.notion.site/Life-in-Singapore-be-like-dc92a1dba36d45399cfd8741c4ea8a07",
-    coverLight: assetPath("/assets/blogs/01-cover-light.webp"),
-    coverDark: assetPath("/assets/blogs/01-cover-dark.webp"),
-    hoverLight: assetPath("/assets/blogs/01-hover-light.webp"),
-    hoverDark: assetPath("/assets/blogs/01-hover-dark.webp"),
-  },
-  {
-    title: "The 3D Era",
-    description: "My messy attempt at learning 3D modeling.",
-    href: "https://sage-rook-c0d.notion.site/Life-as-a-3D-Modelling-Beginner-34fac252ce46467483c644663921f222",
-    coverLight: assetPath("/assets/blogs/02-cover-light.webp"),
-    coverDark: assetPath("/assets/blogs/02-cover-dark.webp"),
-    hoverLight: assetPath("/assets/blogs/02-hover-light.webp"),
-    hoverDark: assetPath("/assets/blogs/02-hover-dark.webp"),
-  },
-  {
-    title: "The Unofficial Bio",
-    description: "Things that didn't make it to my resume.",
-    href: "https://sage-rook-c0d.notion.site/a-little-bit-more-about-me-272ca89af24680f0a88bf8d910410048",
-    coverLight: assetPath("/assets/blogs/03-cover-light.webp"),
-    coverDark: assetPath("/assets/blogs/03-cover-dark.webp"),
-    hoverLight: assetPath("/assets/blogs/03-hover-light.webp"),
-    hoverDark: assetPath("/assets/blogs/03-hover-dark.webp"),
-  },
+const MOBILE_FILTERS = [
+  { id: "all", label: "All", color: null },
+  { id: "pm", label: "Product & AI", color: "var(--transit-pm)" },
+  { id: "ds", label: "Design & Research", color: "var(--transit-ds)" },
+  { id: "ed", label: "Education", color: "var(--transit-ed)" },
 ];
 
 export default function About() {
   const pageRef = useRef(null);
-  const [activeJourneyId, setActiveJourneyId] = useState("waterloo");
-  const activeJourney = journeyItems.find((item) => item.id === activeJourneyId) ?? journeyItems[0];
+  const outletContext = useOutletContext();
+  const transition = outletContext?.transition ?? {
+    isInitialLoad: true,
+    navigationType: "POP",
+    routeKey: "/about",
+  };
+  const shouldAnimate = !transition.isInitialLoad && transition.navigationType !== "POP";
+
+  const [selectedType, setSelectedType] = useState("station"); // "station" | "line"
+  const [selectedId, setSelectedId] = useState("ibm");
+  const [mobileFilter, setMobileFilter] = useState("all");
+  const [mobileExpandedId, setMobileExpandedId] = useState("ibm");
+
   const revealTargets = useMemo(
     () => [
       { selector: ".page-reveal-about-hero", delay: 0 },
-      { selector: ".page-reveal-about-story", delay: 200 },
-      { selector: ".page-reveal-about-journey", delay: 240 },
-      { selector: ".page-reveal-about-notes", delay: 200 },
+      { selector: ".page-reveal-about-transit", delay: 180 },
     ],
     [],
   );
 
-  usePageReveal(pageRef, revealTargets);
+  usePageReveal(pageRef, revealTargets, {
+    play: shouldAnimate,
+    revealKey: transition.routeKey,
+  });
+
+  const activeLineFilter = selectedType === "line" ? selectedId : null;
+  const lineOpacity = (lineId) => {
+    if (!activeLineFilter) return lineId === "pm" ? 1 : 0.88;
+    return activeLineFilter === lineId ? 1 : 0.14;
+  };
+
+  const handleCanvasClick = () => {
+    if (selectedType === "line") {
+      setSelectedType("station");
+      setSelectedId("ibm");
+    }
+  };
+
+  const handleLineClick = (event, lineId) => {
+    event.stopPropagation();
+    if (selectedType === "line" && selectedId === lineId) {
+      setSelectedType("station");
+      setSelectedId("ibm");
+    } else {
+      setSelectedType("line");
+      setSelectedId(lineId);
+    }
+  };
+
+  const handleStationClick = (event, stationId) => {
+    event.stopPropagation();
+    setSelectedType("station");
+    setSelectedId(stationId);
+  };
+
+  const handleMobileFilterChange = (filterId) => {
+    setMobileFilter(filterId);
+    const filtered = STATIONS.filter((s) => filterId === "all" || s.lines.includes(filterId)).sort(
+      (a, b) => b.order - a.order,
+    );
+    if (!filtered.some((s) => s.id === mobileExpandedId) && filtered.length) {
+      setMobileExpandedId(filtered[0].id);
+    }
+  };
+
+  const handleKeyActivate = (event, callback) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      callback(event);
+    }
+  };
+
+  const activeStation = STATIONS.find((s) => s.id === selectedId) ?? STATIONS[3];
+  const activeLine = LINES[selectedId];
+  const mobileStations = useMemo(
+    () =>
+      STATIONS.filter((s) => mobileFilter === "all" || s.lines.includes(mobileFilter)).sort(
+        (a, b) => b.order - a.order,
+      ),
+    [mobileFilter],
+  );
+
+  const heroClassName = shouldAnimate
+    ? "intro page-reveal-target page-reveal-grid page-reveal-about-hero"
+    : "intro page-reveal-about-hero";
+  const bodyClassName = shouldAnimate
+    ? "page-reveal-target page-reveal-grid page-reveal-about-transit"
+    : "page-reveal-about-transit";
+  const revealStyle = shouldAnimate
+    ? { "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }
+    : undefined;
+
+  const pmOp = lineOpacity("pm");
+  const dsOp = lineOpacity("ds");
+  const edOp = lineOpacity("ed");
 
   return (
-    <section ref={pageRef} className="about-page">
-      <header
-        className="intro page-reveal-target page-reveal-grid page-reveal-about-hero"
-        style={{ "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }}
-      >
-        <h1>Hi! I&apos;m Christal ◡̈</h1>
-        <p>From pixels to people, I build products with innovation and heart.</p>
+    <section ref={pageRef} className="about-transit-page">
+      <header className={heroClassName} style={revealStyle}>
+        <h1>Christal Lyu</h1>
+        <p>Product Manager @IBM Data, AI &amp; Automation</p>
       </header>
 
-      <div
-        className="about-story page-reveal-target page-reveal-grid page-reveal-about-story"
-        style={{ "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }}
-      >
-        <div className="about-copy">
-          <p>
-            I think good products start with paying attention — to people, to context, and to the little things.
-          </p>
-          <p>
-            When things feel unclear, I slow down, ask questions, and help bring some order to the chaos. I
-            like to map out the logic before jumping to conclusions, which helps me spot what users need and
-            catch gaps the team might miss.
-          </p>
-          <p>
-            When I&apos;m not building products, I&apos;m dancing in empty gyms, tripping over tennis balls,
-            picking up golf, or filming vlogs I rarely edit. I&apos;m always chasing new hobbies, sometimes
-            successfully, sometimes chaotically, but always with curiosity.
-          </p>
-        </div>
+      <div className={bodyClassName} style={revealStyle}>
+        {/* DESKTOP: Horizontal MTR Transit Map */}
+        <section className="transit-desktop" aria-label="Experience transit map">
+          <div className="transit-map-scroll">
+            <svg
+              className="transit-svg"
+              viewBox="0 0 1100 400"
+              role="img"
+              aria-label="Chronological career and education transit map"
+            >
+              <rect x="0" y="0" width="1100" height="400" fill="transparent" onClick={handleCanvasClick} />
 
-        <figure className="about-portrait">
-          <img
-            src={assetPath("/assets/about-waterfront.jpg")}
-            alt="Christal standing by the waterfront"
-            loading="eager"
-            decoding="async"
-          />
-        </figure>
-      </div>
-
-      <section
-        className="journey-section page-reveal-target page-reveal-grid page-reveal-about-journey"
-        style={{ "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }}
-        aria-label="Career journey"
-      >
-        <div
-          className="journey-map"
-          role="tablist"
-          aria-label="Career journey"
-          style={{ "--journey-count": journeyItems.length }}
-        >
-          <div className="journey-line" aria-hidden="true"></div>
-          <div className="journey-axis-years" aria-hidden="true">
-            {journeyYearMarkers.map((marker) => (
-              <span
-                className="journey-axis-year"
-                key={marker.label}
-                style={{ "--year-position": marker.position }}
+              {/* Education Line (Olive Green) */}
+              <path
+                className="transit-track"
+                d="M 212 330 L 535 330 Q 553 330 566 317 L 585 298 Q 598 285 616 285 L 765 285"
+                fill="none"
+                stroke="var(--transit-ed)"
+                strokeWidth="3.8"
+                strokeOpacity={edOp}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <line
+                className="transit-track"
+                x1="765"
+                y1="285"
+                x2="1055"
+                y2="285"
+                stroke="var(--transit-ed)"
+                strokeWidth="3"
+                strokeOpacity={edOp * 0.52}
+                strokeDasharray="6 7"
+                strokeLinecap="round"
+              />
+              <text
+                x="945"
+                y="307"
+                textAnchor="middle"
+                fill="var(--transit-muted)"
+                fillOpacity={edOp * 0.85}
+                fontSize="12"
+                fontWeight="500"
               >
-                {marker.label}
-              </span>
+                on leave
+              </text>
+
+              {/* Design & Research Line (Editorial Rose-Plum) */}
+              <path
+                className="transit-track"
+                d="M 152 229 L 522 229 Q 538 229 548 219 L 558 202 Q 568 192 584 192 L 764 192 Q 780 192 792 180 L 804 168 Q 816 156 832 156 L 845 156"
+                fill="none"
+                stroke="var(--transit-ds)"
+                strokeWidth="3.8"
+                strokeOpacity={dsOp}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {/* Product & AI Main Bold Line (IBM Blue) */}
+              <path
+                className="transit-track"
+                d="M 526 136 L 606 136 Q 620 136 630 126 L 637 118 Q 647 108 662 108 L 714 108 Q 728 108 738 98 L 740 96 Q 750 86 766 86 L 945 86"
+                fill="none"
+                stroke="var(--transit-pm)"
+                strokeWidth="6"
+                strokeOpacity={pmOp}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {/* Dashed connector from IBM into Hollow Orange Star */}
+              <path
+                className="transit-track"
+                d="M 945 86 L 976 86 Q 994 86 1008 74 L 1026 65"
+                fill="none"
+                stroke="var(--transit-star)"
+                strokeWidth="3.8"
+                strokeOpacity={pmOp * 0.88}
+                strokeDasharray="5 6"
+                strokeLinecap="round"
+              />
+
+              {/* Clickable Full-Name Line Pills */}
+              <g
+                className="transit-badge"
+                style={{ opacity: pmOp }}
+                role="button"
+                tabIndex={0}
+                aria-label="Select Product and AI line"
+                aria-pressed={activeLineFilter === "pm"}
+                onClick={(e) => handleLineClick(e, "pm")}
+                onKeyDown={(e) => handleKeyActivate(e, (ev) => handleLineClick(ev, "pm"))}
+              >
+                <g className="transit-badge-inner">
+                  {activeLineFilter === "pm" ? (
+                    <rect
+                      x="421"
+                      y="118"
+                      width="112"
+                      height="36"
+                      rx="6"
+                      fill="var(--transit-pm)"
+                      fillOpacity="0.18"
+                    />
+                  ) : null}
+                  <rect x="425" y="122" width="104" height="28" rx="4" fill="var(--transit-pm)" />
+                  <text x="477" y="140.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+                    Product &amp; AI
+                  </text>
+                </g>
+              </g>
+
+              <g
+                className="transit-badge"
+                style={{ opacity: dsOp }}
+                role="button"
+                tabIndex={0}
+                aria-label="Select Design and Research line"
+                aria-pressed={activeLineFilter === "ds"}
+                onClick={(e) => handleLineClick(e, "ds")}
+                onKeyDown={(e) => handleKeyActivate(e, (ev) => handleLineClick(ev, "ds"))}
+              >
+                <g className="transit-badge-inner">
+                  {activeLineFilter === "ds" ? (
+                    <rect
+                      x="12"
+                      y="211"
+                      width="146"
+                      height="36"
+                      rx="6"
+                      fill="var(--transit-ds)"
+                      fillOpacity="0.18"
+                    />
+                  ) : null}
+                  <rect x="16" y="215" width="138" height="28" rx="4" fill="var(--transit-ds)" />
+                  <text x="85" y="233.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+                    Design &amp; Research
+                  </text>
+                </g>
+              </g>
+
+              <g
+                className="transit-badge"
+                style={{ opacity: edOp }}
+                role="button"
+                tabIndex={0}
+                aria-label="Select Education line"
+                aria-pressed={activeLineFilter === "ed"}
+                onClick={(e) => handleLineClick(e, "ed")}
+                onKeyDown={(e) => handleKeyActivate(e, (ev) => handleLineClick(ev, "ed"))}
+              >
+                <g className="transit-badge-inner">
+                  {activeLineFilter === "ed" ? (
+                    <rect
+                      x="124"
+                      y="312"
+                      width="94"
+                      height="36"
+                      rx="6"
+                      fill="var(--transit-ed)"
+                      fillOpacity="0.18"
+                    />
+                  ) : null}
+                  <rect x="128" y="316" width="86" height="28" rx="4" fill="var(--transit-ed)" />
+                  <text x="171" y="334.5" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">
+                    Education
+                  </text>
+                </g>
+              </g>
+
+              {/* Stations */}
+              {STATIONS.map((s) => {
+                const isSelected = selectedType === "station" && selectedId === s.id;
+                const matchesLine = !activeLineFilter || s.lines.includes(activeLineFilter);
+                const groupOpacity = matchesLine ? 1 : 0.16;
+                const primaryCol = LINES[s.lines[0]].cssVar;
+
+                if (s.type === "spark") {
+                  return (
+                    <g
+                      key={s.id}
+                      className="transit-station"
+                      style={{ opacity: groupOpacity }}
+                      role="button"
+                      tabIndex={0}
+                      aria-label="What comes next"
+                      aria-pressed={isSelected}
+                      onClick={(e) => handleStationClick(e, s.id)}
+                      onKeyDown={(e) => handleKeyActivate(e, (ev) => handleStationClick(ev, s.id))}
+                    >
+                      <g transform={`translate(${s.x}, ${s.y})`}>
+                        <circle cx="0" cy="0" r="30" fill="transparent" />
+                        <g className="transit-star-halo">
+                          <path
+                            d="M 0 -22 C 2.5 -7.5, 7.5 -2.5, 22 0 C 7.5 2.5, 2.5 7.5, 0 22 C -2.5 7.5, -7.5 2.5, -22 0 C -7.5 -2.5, -2.5 -7.5, 0 -22 Z"
+                            fill="var(--transit-star)"
+                            fillOpacity="0.22"
+                          />
+                        </g>
+                        <g className="transit-star-inner">
+                          <path
+                            d="M 0 -16 C 1.8 -5.4, 5.4 -1.8, 16 0 C 5.4 1.8, 1.8 5.4, 0 16 C -1.8 5.4, -5.4 1.8, -16 0 C -5.4 -1.8, -1.8 -5.4, 0 -16 Z"
+                            fill={isSelected ? "var(--transit-star)" : "var(--bg)"}
+                            stroke="var(--transit-star)"
+                            strokeWidth={isSelected ? 3 : 2.6}
+                            strokeLinejoin="round"
+                          />
+                        </g>
+                      </g>
+                    </g>
+                  );
+                }
+
+                const pillTop = s.type === "interchange" ? s.y - 12 : 0;
+                const pillH = s.type === "interchange" ? s.interchangeToY - s.y + 24 : 0;
+                const baseLabelY =
+                  s.labelPos === "top"
+                    ? s.type === "interchange"
+                      ? s.y - 24
+                      : s.y - 22
+                    : s.y + 28;
+
+                return (
+                  <g
+                    key={s.id}
+                    className="transit-station"
+                    style={{ opacity: groupOpacity }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={s.fullTitle}
+                    aria-pressed={isSelected}
+                    onClick={(e) => handleStationClick(e, s.id)}
+                    onKeyDown={(e) => handleKeyActivate(e, (ev) => handleStationClick(ev, s.id))}
+                  >
+                    <circle cx={s.x} cy={s.y} r="24" fill="transparent" />
+                    {s.interchangeToY ? (
+                      <rect
+                        x={s.x - 18}
+                        y={s.y - 16}
+                        width="36"
+                        height={s.interchangeToY - s.y + 32}
+                        fill="transparent"
+                      />
+                    ) : null}
+
+                    {s.type === "interchange" ? (
+                      <>
+                        {isSelected ? (
+                          <rect
+                            x={s.x - 16}
+                            y={pillTop - 5}
+                            width="32"
+                            height={pillH + 10}
+                            rx="16"
+                            fill="var(--text)"
+                            fillOpacity="0.12"
+                          />
+                        ) : null}
+                        <g className="transit-node-core">
+                          <rect
+                            x={s.x - 11}
+                            y={pillTop}
+                            width="22"
+                            height={pillH}
+                            rx="11"
+                            fill={isSelected ? "var(--text)" : "var(--bg)"}
+                            stroke="var(--text)"
+                            strokeWidth="2.2"
+                          />
+                          <line
+                            x1={s.x}
+                            y1={s.y + 8}
+                            x2={s.x}
+                            y2={s.interchangeToY - 8}
+                            stroke={isSelected ? "var(--bg)" : "var(--line)"}
+                            strokeOpacity={isSelected ? 0.35 : 1}
+                            strokeWidth="2"
+                            strokeDasharray="3 3"
+                          />
+                          <circle
+                            cx={s.x}
+                            cy={s.y}
+                            r="5.2"
+                            fill="var(--transit-pm)"
+                            stroke={isSelected ? "var(--bg)" : "none"}
+                            strokeWidth="1.5"
+                          />
+                          <circle
+                            cx={s.x}
+                            cy={s.interchangeToY}
+                            r="4.6"
+                            fill="var(--transit-ds)"
+                            stroke={isSelected ? "var(--bg)" : "none"}
+                            strokeWidth="1.5"
+                          />
+                        </g>
+                      </>
+                    ) : s.type === "current" ? (
+                      <>
+                        {isSelected ? (
+                          <circle
+                            cx={s.x}
+                            cy={s.y}
+                            r="18"
+                            fill="none"
+                            stroke="var(--transit-pm)"
+                            strokeWidth="2"
+                            strokeOpacity="0.45"
+                          />
+                        ) : null}
+                        <circle
+                          cx={s.x}
+                          cy={s.y}
+                          r={isSelected ? 15 : 14}
+                          fill="var(--transit-pm)"
+                          fillOpacity={isSelected ? 0.16 : 0.1}
+                        />
+                        <circle
+                          className="transit-node-core"
+                          cx={s.x}
+                          cy={s.y}
+                          r="10"
+                          fill="var(--transit-pm)"
+                          stroke="var(--bg)"
+                          strokeWidth="2.8"
+                        />
+                        <text
+                          x={s.x}
+                          y={s.y + 28}
+                          textAnchor="middle"
+                          fill="var(--transit-pm)"
+                          fontSize="12"
+                          fontWeight="700"
+                          letterSpacing="0.05em"
+                        >
+                          NOW
+                        </text>
+                      </>
+                    ) : isSelected ? (
+                      <>
+                        <circle
+                          cx={s.x}
+                          cy={s.y}
+                          r="15"
+                          fill="none"
+                          stroke={primaryCol}
+                          strokeWidth="1.8"
+                          strokeOpacity="0.45"
+                        />
+                        <circle
+                          className="transit-node-core"
+                          cx={s.x}
+                          cy={s.y}
+                          r="9.5"
+                          fill={primaryCol}
+                          stroke="var(--bg)"
+                          strokeWidth="2.5"
+                        />
+                      </>
+                    ) : (
+                      <circle
+                        className="transit-node-core"
+                        cx={s.x}
+                        cy={s.y}
+                        r="7.5"
+                        fill="var(--bg)"
+                        stroke={primaryCol}
+                        strokeWidth="2.8"
+                      />
+                    )}
+
+                    {s.mapLines.map((lineText, idx) => {
+                      const yPos =
+                        s.labelPos === "top"
+                          ? baseLabelY - (s.mapLines.length - 1 - idx) * 16
+                          : baseLabelY + idx * 17;
+                      const isMajor = s.type === "interchange" || s.type === "current";
+                      return (
+                        <text
+                          key={`${s.id}-${lineText}`}
+                          x={s.x}
+                          y={yPos}
+                          textAnchor="middle"
+                          fill={isSelected ? primaryCol : "var(--text)"}
+                          fontSize={isMajor ? 14 : 13.5}
+                          fontWeight={isSelected || isMajor ? "700" : "600"}
+                        >
+                          {lineText}
+                        </text>
+                      );
+                    })}
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          {/* Fixed-Height Detail Panel */}
+          <div className="transit-detail" aria-live="polite">
+            {selectedType === "line" && activeLine ? (
+              <>
+                <div className="transit-detail-head">
+                  <div className="transit-detail-title-wrap">
+                    <span className="transit-line-pill" style={{ background: activeLine.cssVar }}>
+                      {activeLine.name}
+                    </span>
+                    <h2>{activeLine.name} Line</h2>
+                  </div>
+                  <span className="transit-detail-meta">{activeLine.span}</span>
+                </div>
+                <p className="transit-detail-sub">{activeLine.subtitle}</p>
+                <p className="transit-detail-desc">{activeLine.summary}</p>
+                <div className="transit-detail-links" />
+              </>
+            ) : (
+              <>
+                <div className="transit-detail-head">
+                  <div className="transit-detail-title-wrap">
+                    {activeStation.lines.map((lid) => {
+                      const lineObj = LINES[lid];
+                      const bg = activeStation.type === "spark" ? "var(--transit-star)" : lineObj.cssVar;
+                      const label = activeStation.type === "spark" ? "Next" : lineObj.name;
+                      return (
+                        <span key={lid} className="transit-line-pill" style={{ background: bg }}>
+                          {label}
+                        </span>
+                      );
+                    })}
+                    <h2>{activeStation.fullTitle}</h2>
+                  </div>
+                  <span className="transit-detail-meta">{activeStation.meta}</span>
+                </div>
+                <p className="transit-detail-sub">{activeStation.subtitle}</p>
+                <p className="transit-detail-desc">{activeStation.desc}</p>
+                <div className="transit-detail-links">
+                  {activeStation.links.map((item) => (
+                    <a
+                      key={item.label}
+                      className="case-inline-link"
+                      href={item.href}
+                      target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                    >
+                      {item.label}
+                      <ArrowIcon />
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* MOBILE: Vertical Transit Rail + Inline Accordion */}
+        <section className="transit-mobile" aria-label="Experience transit list">
+          <div className="transit-m-filters" role="tablist" aria-label="Filter experience by line">
+            {MOBILE_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={mobileFilter === f.id}
+                className={`transit-m-filter-btn${mobileFilter === f.id ? " is-active" : ""}`}
+                onClick={() => handleMobileFilterChange(f.id)}
+              >
+                {f.color ? <span className="transit-m-swatch" style={{ background: f.color }} /> : null}
+                <span>{f.label}</span>
+              </button>
             ))}
           </div>
-          {journeyItems.map((item) => (
-            <button
-              className={`journey-node ${item.major ? "is-major" : "is-secondary"} is-${item.align} type-${item.type} ${
-                item.logo ? "has-logo" : "has-wordmark"
-              } ${
-                activeJourney.id === item.id ? "is-active" : ""
-              }`}
-              key={item.id}
-              type="button"
-              style={{
-                "--node-position": item.position,
-                "--label-x": item.labelX ?? "0px",
-                "--label-y": item.labelY ?? "0px",
-              }}
-              role="tab"
-              aria-selected={activeJourney.id === item.id}
-              aria-controls="journey-story"
-              onClick={() => setActiveJourneyId(item.id)}
-            >
-              <span className="journey-node-card">
-                {item.logo ? (
-                  <span className={`journey-logo ${item.logoClass ?? ""}`} aria-hidden="true">
-                    <img src={item.logo} alt="" loading="lazy" decoding="async" />
-                  </span>
-                ) : null}
-                <span className="journey-node-copy">
-                  <strong>{item.title}</strong>
-                  <small>{item.role}</small>
-                </span>
-              </span>
-              <span className="journey-stem" aria-hidden="true"></span>
-              <span className="journey-dot" aria-hidden="true"></span>
-            </button>
-          ))}
-        </div>
 
-        <article className="journey-story" id="journey-story" aria-live="polite" key={activeJourney.id}>
-          <div className="journey-story-copy">
-            <p className="journey-story-meta">
-              {activeJourney.date} · {activeJourney.location}
-            </p>
-            <h3>{activeJourney.title}</h3>
-            <p className="journey-story-role">{activeJourney.role}</p>
-            <p>{activeJourney.description}</p>
+          <div className="transit-m-rail">
+            {mobileStations.map((s, idx) => {
+              const isFirst = idx === 0;
+              const isLast = idx === mobileStations.length - 1;
+              const isOpen = mobileExpandedId === s.id;
+              const activeColor =
+                mobileFilter !== "all"
+                  ? LINES[mobileFilter].cssVar
+                  : s.type === "spark"
+                    ? "var(--transit-star)"
+                    : LINES[s.lines[0]].cssVar;
+
+              const topStyle = isFirst
+                ? { background: "transparent" }
+                : {
+                    background: s.type === "spark" ? "transparent" : activeColor,
+                    opacity: 0.65,
+                  };
+              const botStyle = isLast
+                ? { background: "transparent" }
+                : s.type === "spark"
+                  ? { borderLeft: "3px dashed var(--transit-star)", width: 0, opacity: 0.75 }
+                  : { background: activeColor, opacity: 0.65 };
+
+              const tagText = s.type === "current" ? "NOW" : s.id === "ubc" ? "On leave" : "";
+
+              return (
+                <div key={s.id} className="transit-m-station">
+                  <div className="transit-m-track-col" aria-hidden="true">
+                    <div className="transit-m-line-top" style={topStyle} />
+                    {s.type === "spark" ? (
+                      <span className="transit-m-star">
+                        <svg viewBox="0 0 28 28" width="22" height="22">
+                          <path
+                            d="M14 2 C15.4 10, 18 12.6, 26 14 C18 15.4, 15.4 18, 14 26 C12.6 18, 10 15.4, 2 14 C10 12.6, 12.6 10, 14 2 Z"
+                            fill={isOpen ? "var(--transit-star)" : "var(--bg)"}
+                            stroke="var(--transit-star)"
+                            strokeWidth="2.4"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    ) : s.type === "current" ? (
+                      <span className="transit-m-current" />
+                    ) : s.type === "interchange" && mobileFilter === "all" ? (
+                      <span className={`transit-m-interchange${isOpen ? " is-open" : ""}`}>
+                        <i style={{ background: "var(--transit-pm)" }} />
+                        <i style={{ background: "var(--transit-ds)" }} />
+                      </span>
+                    ) : (
+                      <span
+                        className="transit-m-circle"
+                        style={{
+                          borderColor: activeColor,
+                          background: isOpen ? activeColor : "var(--bg)",
+                        }}
+                      />
+                    )}
+                    <div className="transit-m-line-bot" style={botStyle} />
+                  </div>
+
+                  <div>
+                    <button
+                      type="button"
+                      className="transit-m-row-btn"
+                      aria-expanded={isOpen}
+                      onClick={() => setMobileExpandedId((cur) => (cur === s.id ? null : s.id))}
+                    >
+                      <div className="transit-m-row-head">
+                        <span className="transit-m-row-name">{s.fullTitle}</span>
+                        {tagText ? (
+                          <span
+                            className="transit-m-row-tag"
+                            style={s.type === "current" ? { color: "var(--transit-pm)" } : undefined}
+                          >
+                            {tagText}
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="transit-m-row-sub">{s.subtitle}</div>
+                    </button>
+
+                    {isOpen ? (
+                      <div className="transit-m-expanded">
+                        <div className="transit-m-expanded-meta">{s.meta}</div>
+                        <div>{s.desc}</div>
+                        {s.links.length ? (
+                          <div className="transit-m-expanded-links">
+                            {s.links.map((item) => (
+                              <a
+                                key={item.label}
+                                className="case-inline-link"
+                                href={item.href}
+                                target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                                rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                              >
+                                {item.label}
+                                <ArrowIcon />
+                              </a>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-
-          <div className={`journey-artifacts journey-artifacts-${activeJourney.images.length}`}>
-            {activeJourney.images.map((image) => (
-              <figure className="journey-artifact" key={`${activeJourney.id}-${image.src}`}>
-                <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-                {image.caption ? <figcaption>{image.caption}</figcaption> : null}
-              </figure>
-            ))}
-          </div>
-        </article>
-      </section>
-
-      <section
-        className="blog-section page-reveal-target page-reveal-grid page-reveal-about-notes"
-        style={{ "--page-reveal-y": "200px", "--page-reveal-duration": "1000ms" }}
-        aria-labelledby="about-notes-title"
-      >
-        <h2 id="about-notes-title">My Blogs</h2>
-        <p>Outside of work, I share thoughts on the things I build, life, and whatever else I am up to. You&apos;ll find some of them here!</p>
-
-        <div className="blog-grid">
-          {notes.map((note) => (
-            <a
-              key={note.title}
-              className="blog-card"
-              href={note.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="blog-cover" aria-hidden="true">
-                <img className="blog-image blog-image-cover blog-image-light" src={note.coverLight} alt="" loading="eager" decoding="async" />
-                <img className="blog-image blog-image-cover blog-image-dark" src={note.coverDark} alt="" loading="eager" decoding="async" />
-                <img className="blog-image blog-image-hover blog-image-light" src={note.hoverLight} alt="" loading="eager" decoding="async" />
-                <img className="blog-image blog-image-hover blog-image-dark" src={note.hoverDark} alt="" loading="eager" decoding="async" />
-              </div>
-              <h3>{note.title}</h3>
-              <p>{note.description}</p>
-            </a>
-          ))}
-        </div>
-      </section>
+        </section>
+      </div>
     </section>
   );
 }
