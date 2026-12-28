@@ -196,7 +196,7 @@
   gap: 12px;
 }
 
-/* Solid dark button for idle Play tour so it reads unmistakably */
+/* Soft translucent neutral button for idle Play tour (clearly clickable without competing with the map) */
 .transit-tour-control {
   appearance: none;
   display: inline-flex;
@@ -206,23 +206,37 @@
   min-width: 108px;
   height: 34px;
   padding: 0 14px;
-  border: 1px solid var(--text);
+  border: 1px solid rgba(51, 51, 51, 0.14);
   border-radius: 6px;
-  background: var(--text);
-  color: var(--bg);
+  background: rgba(51, 51, 51, 0.06);
+  color: var(--text);
   font: inherit;
   font-size: 14px;
   line-height: 1;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: opacity 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .transit-tour-control:hover,
 .transit-tour-control:focus-visible {
-  opacity: 0.84;
+  background: rgba(51, 51, 51, 0.11);
+  border-color: rgba(51, 51, 51, 0.24);
   outline: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .transit-tour-control {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .transit-tour-control:hover,
+  .transit-tour-control:focus-visible {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.26);
+  }
 }
 
 /* Quiet, understated Stop button while tour is playing (never screams for attention if cursor stays on it) */
@@ -234,17 +248,16 @@
 
 .transit-tour-control.is-playing:hover,
 .transit-tour-control.is-playing:focus-visible {
-  opacity: 1;
   background: rgba(51, 51, 51, 0.05);
-  border-color: rgba(51, 51, 51, 0.25);
+  border-color: rgba(51, 51, 51, 0.22);
   color: var(--text);
 }
 
 @media (prefers-color-scheme: dark) {
   .transit-tour-control.is-playing:hover,
   .transit-tour-control.is-playing:focus-visible {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 }
 
