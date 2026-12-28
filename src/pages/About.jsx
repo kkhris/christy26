@@ -153,9 +153,9 @@ const STATIONS = [
     lines: ["pm"],
     mapLines: [],
     fullTitle: "What comes next",
-    subtitle: "Always building. Drop a work email and I'll send over my resume.",
+    subtitle: "Always building. Drop a work email and I'll send over my résumé.",
     meta: "TBD",
-    desc: "Drop a work email and I'll send over my resume.",
+    desc: "Drop a work email and I'll send over my résumé.",
     x: 1046,
     y: 58,
     labelPos: "none",
@@ -1161,7 +1161,7 @@ export default function About() {
                 className="transit-footer-resume-link"
                 onClick={(e) => handleStationClick(e, "future")}
               >
-                <span>Resume by email</span>
+                <span>Résumé by email</span>
                 <ArrowIcon />
               </button>
             </div>
