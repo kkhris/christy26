@@ -1189,10 +1189,7 @@ export default function About() {
                       >
                         <path
                           d="M 0 -13 C 1.6 -4.5, 4.5 -1.6, 13 0 C 4.5 1.6, 1.6 4.5, 0 13 C -1.6 4.5, -4.5 1.6, -13 0 C -4.5 -1.6, -1.6 -4.5, 0 -13 Z"
-                          fill="var(--bg)"
-                          stroke="var(--transit-star)"
-                          strokeWidth="2.8"
-                          strokeLinejoin="round"
+                          fill="var(--transit-star)"
                         />
                       </svg>
                     </div>
