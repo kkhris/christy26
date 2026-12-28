@@ -79,7 +79,7 @@ const STATIONS = [
     fullTitle: "Sun Life, Healthtech AI",
     subtitle: "Product Manager (Capstone)",
     meta: "Waterloo, ON · Jan–Apr 2024",
-    desc: "Led 6 sprints building an AI app for maternal wellness and presented it to 100+ industry partners and 15+ executives.",
+    desc: "Led product strategy and prototyping for an AI mobile health app across 6 sprints, presenting to 100+ partners and 15+ executives.",
     x: 735,
     y: 108,
     labelPos: "top",
