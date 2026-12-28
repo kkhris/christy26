@@ -50,7 +50,21 @@ const STATIONS = [
     fullTitle: "Blue Guardian",
     subtitle: "Founding Product Designer",
     meta: "London, ON · Nov 2023–Jun 2024",
-    desc: "Led the design of a mental health AI chatbot from first prototype to launch, reaching 300+ users.",
+    desc: (
+      <>
+        Led the 0 to 1 design of a mental health AI chatbot for a{" "}
+        <a
+          className="case-inline-link"
+          href="https://macleans.ca/society/the-prospect-meet-the-22-year-old-ceo-using-ai-to-boost-kids-mental-health/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Maclean&apos;s
+          <ArrowIcon />
+        </a>
+        -featured startup, reaching 300+ users.
+      </>
+    ),
     x: 668,
     y: 136,
     interchangeToY: 192,
