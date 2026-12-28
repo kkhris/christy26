@@ -155,11 +155,11 @@ const STATIONS = [
     lines: ["ds"],
     mapLines: ["KAVYAR"],
     fullTitle: "KAVYAR",
-    subtitle: "Photographer",
+    subtitle: "Published Photographer",
     meta: "Vancouver, BC · Sep 2018 to May 2023",
     desc: (
       <>
-        Exhibited at{" "}
+        My work was exhibited at{" "}
         <a
           className="case-inline-link"
           href="https://thepolygon.ca/exhibition/chester-fields-2019/"
@@ -169,7 +169,7 @@ const STATIONS = [
           The Polygon Gallery
           <ArrowIcon />
         </a>{" "}
-        and published in Marika Magazine and Shuba Magazine.
+        and published in Marika (118k) and Shuba (106k).
       </>
     ),
     x: 190,
