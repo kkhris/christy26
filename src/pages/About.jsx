@@ -143,9 +143,9 @@ const STATIONS = [
     lines: ["pm"],
     mapLines: [],
     fullTitle: "What comes next",
-    subtitle: "Always building. Drop a work email and I'll send over my résumé.",
-    meta: "TBD",
-    desc: "Drop a work email and I'll send over my résumé.",
+    subtitle: "Hiring or just curious? Drop a work email and get a copy of my résumé.",
+    meta: "",
+    desc: "Drop a work email and get a copy of my résumé.",
     x: 1046,
     y: 58,
     labelPos: "none",
@@ -1186,7 +1186,6 @@ export default function About() {
                         <h2>{activeStation.fullTitle}</h2>
                         <span className="transit-detail-role">{activeStation.subtitle}</span>
                       </div>
-                      <span className="transit-detail-meta">{activeStation.meta}</span>
                     </div>
                     <div className="transit-resume-row">
                       <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
@@ -1202,7 +1201,8 @@ export default function About() {
                           }}
                         />
                         <button type="submit" className="transit-resume-btn">
-                          Send
+                          <span>Send</span>
+                          <ArrowIcon />
                         </button>
                       </form>
                       {resumeStatus ? (
@@ -1346,7 +1346,7 @@ export default function About() {
 
                     {isOpen ? (
                       <div className="transit-m-expanded">
-                        <div className="transit-m-expanded-meta">{s.meta}</div>
+                        {s.meta ? <div className="transit-m-expanded-meta">{s.meta}</div> : null}
                         {s.id === "future" ? (
                           <div className="transit-resume-row">
                             <form className="transit-resume-form" onSubmit={handleResumeSubmit} noValidate>
@@ -1362,7 +1362,8 @@ export default function About() {
                                 }}
                               />
                               <button type="submit" className="transit-resume-btn">
-                                Send
+                                <span>Send</span>
+                                <ArrowIcon />
                               </button>
                             </form>
                             {resumeStatus ? (
